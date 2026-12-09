@@ -16,6 +16,21 @@ import (
 //
 // A template is written the same way as `EscalationPath`, as a flat map of named node sequences, with two additions. It declares `params`, and a level or notifyChannel target may carry a `binding` to one of them instead of naming an `id`. An `EscalationPath` built from the template sets `kind = "templated"` and `templateId`, and binds each parameter in `paramBindings`, and the template's nodes, working hours and repeat config apply to every path built from it.
 //
+// ## Deprecation of escalation priority and notification urgency
+//
+// Priority on escalations has been replaced with escalation urgency, and notification urgency
+// has been renamed to interruption level. Accordingly, `priorityOneOf` on branches and
+// (notification) `urgency` on targets have been deprecated.
+//
+// Replace `priorityOneOf` with `urgencyOneOf` on branches. Any priorities created
+// before the switch to escalation urgency will have a corresponding urgency with the same ID.
+//
+// Replace (notification) `urgency` on targets with `interruptionLevel`. It accepts the
+// same `high` / `low` values.
+//
+// The above changes must be applied to each escalation path or template all at once, a path or
+// template which mixes them will be rejected.
+//
 // ## Beta, and what happens next
 //
 // This resource is new in this version, so its schema may still change in ways that are not backwards compatible. Pin the provider version if that matters to you.
@@ -57,8 +72,8 @@ import (
 //								Level: &incident.EscalationPathTemplateSequencesNodeLevelArgs{
 //									Targets: incident.EscalationPathTemplateSequencesNodeLevelTargetArray{
 //										&incident.EscalationPathTemplateSequencesNodeLevelTargetArgs{
-//											Type:    pulumi.String("schedule"),
-//											Urgency: pulumi.String("high"),
+//											Type:              pulumi.String("schedule"),
+//											InterruptionLevel: pulumi.String("high"),
 //											Binding: &incident.EscalationPathTemplateSequencesNodeLevelTargetBindingArgs{
 //												ValueReference: pulumi.String("primary_schedule"),
 //											},
@@ -71,8 +86,8 @@ import (
 //								Level: &incident.EscalationPathTemplateSequencesNodeLevelArgs{
 //									Targets: incident.EscalationPathTemplateSequencesNodeLevelTargetArray{
 //										&incident.EscalationPathTemplateSequencesNodeLevelTargetArgs{
-//											Type:    pulumi.String("user"),
-//											Urgency: pulumi.String("high"),
+//											Type:              pulumi.String("user"),
+//											InterruptionLevel: pulumi.String("high"),
 //											Binding: &incident.EscalationPathTemplateSequencesNodeLevelTargetBindingArgs{
 //												ValueReference: pulumi.String("backup"),
 //											},
@@ -174,9 +189,9 @@ import (
 //								Level: &incident.EscalationPathTemplateSequencesNodeLevelArgs{
 //									Targets: incident.EscalationPathTemplateSequencesNodeLevelTargetArray{
 //										&incident.EscalationPathTemplateSequencesNodeLevelTargetArgs{
-//											Type:         pulumi.String("schedule"),
-//											Urgency:      pulumi.String("high"),
-//											ScheduleMode: pulumi.String("currently_on_call_for_rota"),
+//											Type:              pulumi.String("schedule"),
+//											InterruptionLevel: pulumi.String("high"),
+//											ScheduleMode:      pulumi.String("currently_on_call_for_rota"),
 //											Binding: &incident.EscalationPathTemplateSequencesNodeLevelTargetBindingArgs{
 //												ExpressionRef: pulumi.String("primary_rotation"),
 //											},

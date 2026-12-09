@@ -380,6 +380,21 @@ class EscalationPath(pulumi.CustomResource):
 
         We'd generally recommend building escalation paths in our [web dashboard](https://app.incident.io/~/on-call/escalation-paths) and using the 'Export' flow to generate your Terraform.
 
+        ## Deprecation of escalation priority and notification urgency
+
+        Priority on escalations has been replaced with escalation urgency, and notification urgency
+        has been renamed to interruption level. Accordingly, `priority_one_of` on branches and
+        (notification) `urgency` on targets have been deprecated.
+
+        Replace `priority_one_of` with `urgency_one_of` on branches. Any priorities created
+        before the switch to escalation urgency will have a corresponding urgency with the same ID.
+
+        Replace (notification) `urgency` on targets with `interruption_level`. It accepts the
+        same `high` / `low` values.
+
+        The above changes must be applied to each escalation path or template all at once, a path or
+        template which mixes them will be rejected.
+
         ## Upgrading from v6
 
         Before v7 this resource nested a branch's nodes inside it, as `if_else.then_path` and
@@ -422,20 +437,23 @@ class EscalationPath(pulumi.CustomResource):
         # A last resort path, which the path below hands over to out of hours.
         fallback = incident.EscalationPath("fallback",
             name="Fallback",
-            path=[{
-                "type": "level",
-                "level": {
-                    "targets": [{
-                        "type": "user",
-                        "id": on_call.id,
-                        "urgency": "high",
+            start="main",
+            sequences={
+                "main": {
+                    "nodes": [{
+                        "level": {
+                            "targets": [{
+                                "type": "user",
+                                "id": on_call.id,
+                                "interruption_level": "high",
+                            }],
+                            "time_to_ack_seconds": 300,
+                        },
                     }],
-                    "timeToAckSeconds": 300,
                 },
-            }])
-        # The same escalation path as the incident_escalation_path example, written as a
-        # flat map of sequences: if in working hours, page with high urgency; otherwise
-        # page with low urgency.
+            })
+        # An escalation path written as a flat map of sequences: if in working hours, page
+        # with a high interruption level; otherwise page with a low one.
         urgent_support = incident.EscalationPath("urgent_support",
             name="Urgent support",
             start="main",
@@ -459,7 +477,7 @@ class EscalationPath(pulumi.CustomResource):
                                 "targets": [{
                                     "type": "user",
                                     "id": on_call.id,
-                                    "urgency": "high",
+                                    "interruption_level": "high",
                                 }],
                                 "time_to_ack_seconds": 300,
                             },
@@ -484,7 +502,7 @@ class EscalationPath(pulumi.CustomResource):
                                 "targets": [{
                                     "type": "user",
                                     "id": on_call.id,
-                                    "urgency": "low",
+                                    "interruption_level": "low",
                                 }],
                                 "time_to_ack_seconds": 300,
                             },
@@ -536,6 +554,21 @@ class EscalationPath(pulumi.CustomResource):
 
         We'd generally recommend building escalation paths in our [web dashboard](https://app.incident.io/~/on-call/escalation-paths) and using the 'Export' flow to generate your Terraform.
 
+        ## Deprecation of escalation priority and notification urgency
+
+        Priority on escalations has been replaced with escalation urgency, and notification urgency
+        has been renamed to interruption level. Accordingly, `priority_one_of` on branches and
+        (notification) `urgency` on targets have been deprecated.
+
+        Replace `priority_one_of` with `urgency_one_of` on branches. Any priorities created
+        before the switch to escalation urgency will have a corresponding urgency with the same ID.
+
+        Replace (notification) `urgency` on targets with `interruption_level`. It accepts the
+        same `high` / `low` values.
+
+        The above changes must be applied to each escalation path or template all at once, a path or
+        template which mixes them will be rejected.
+
         ## Upgrading from v6
 
         Before v7 this resource nested a branch's nodes inside it, as `if_else.then_path` and
@@ -578,20 +611,23 @@ class EscalationPath(pulumi.CustomResource):
         # A last resort path, which the path below hands over to out of hours.
         fallback = incident.EscalationPath("fallback",
             name="Fallback",
-            path=[{
-                "type": "level",
-                "level": {
-                    "targets": [{
-                        "type": "user",
-                        "id": on_call.id,
-                        "urgency": "high",
+            start="main",
+            sequences={
+                "main": {
+                    "nodes": [{
+                        "level": {
+                            "targets": [{
+                                "type": "user",
+                                "id": on_call.id,
+                                "interruption_level": "high",
+                            }],
+                            "time_to_ack_seconds": 300,
+                        },
                     }],
-                    "timeToAckSeconds": 300,
                 },
-            }])
-        # The same escalation path as the incident_escalation_path example, written as a
-        # flat map of sequences: if in working hours, page with high urgency; otherwise
-        # page with low urgency.
+            })
+        # An escalation path written as a flat map of sequences: if in working hours, page
+        # with a high interruption level; otherwise page with a low one.
         urgent_support = incident.EscalationPath("urgent_support",
             name="Urgent support",
             start="main",
@@ -615,7 +651,7 @@ class EscalationPath(pulumi.CustomResource):
                                 "targets": [{
                                     "type": "user",
                                     "id": on_call.id,
-                                    "urgency": "high",
+                                    "interruption_level": "high",
                                 }],
                                 "time_to_ack_seconds": 300,
                             },
@@ -640,7 +676,7 @@ class EscalationPath(pulumi.CustomResource):
                                 "targets": [{
                                     "type": "user",
                                     "id": on_call.id,
-                                    "urgency": "low",
+                                    "interruption_level": "low",
                                 }],
                                 "time_to_ack_seconds": 300,
                             },

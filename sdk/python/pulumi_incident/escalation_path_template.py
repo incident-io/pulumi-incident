@@ -343,6 +343,21 @@ class EscalationPathTemplate(pulumi.CustomResource):
 
         A template is written the same way as `EscalationPath`, as a flat map of named node sequences, with two additions. It declares `params`, and a level or notify_channel target may carry a `binding` to one of them instead of naming an `id`. An `EscalationPath` built from the template sets `kind = "templated"` and `template_id`, and binds each parameter in `param_bindings`, and the template's nodes, working hours and repeat config apply to every path built from it.
 
+        ## Deprecation of escalation priority and notification urgency
+
+        Priority on escalations has been replaced with escalation urgency, and notification urgency
+        has been renamed to interruption level. Accordingly, `priority_one_of` on branches and
+        (notification) `urgency` on targets have been deprecated.
+
+        Replace `priority_one_of` with `urgency_one_of` on branches. Any priorities created
+        before the switch to escalation urgency will have a corresponding urgency with the same ID.
+
+        Replace (notification) `urgency` on targets with `interruption_level`. It accepts the
+        same `high` / `low` values.
+
+        The above changes must be applied to each escalation path or template all at once, a path or
+        template which mixes them will be rejected.
+
         ## Beta, and what happens next
 
         This resource is new in this version, so its schema may still change in ways that are not backwards compatible. Pin the provider version if that matters to you.
@@ -376,7 +391,7 @@ class EscalationPathTemplate(pulumi.CustomResource):
                             "level": {
                                 "targets": [{
                                     "type": "schedule",
-                                    "urgency": "high",
+                                    "interruption_level": "high",
                                     "binding": {
                                         "value_reference": "primary_schedule",
                                     },
@@ -388,7 +403,7 @@ class EscalationPathTemplate(pulumi.CustomResource):
                             "level": {
                                 "targets": [{
                                     "type": "user",
-                                    "urgency": "high",
+                                    "interruption_level": "high",
                                     "binding": {
                                         "value_reference": "backup",
                                     },
@@ -463,7 +478,7 @@ class EscalationPathTemplate(pulumi.CustomResource):
                         "level": {
                             "targets": [{
                                 "type": "schedule",
-                                "urgency": "high",
+                                "interruption_level": "high",
                                 "schedule_mode": "currently_on_call_for_rota",
                                 "binding": {
                                     "expression_ref": "primary_rotation",
@@ -515,6 +530,21 @@ class EscalationPathTemplate(pulumi.CustomResource):
 
         A template is written the same way as `EscalationPath`, as a flat map of named node sequences, with two additions. It declares `params`, and a level or notify_channel target may carry a `binding` to one of them instead of naming an `id`. An `EscalationPath` built from the template sets `kind = "templated"` and `template_id`, and binds each parameter in `param_bindings`, and the template's nodes, working hours and repeat config apply to every path built from it.
 
+        ## Deprecation of escalation priority and notification urgency
+
+        Priority on escalations has been replaced with escalation urgency, and notification urgency
+        has been renamed to interruption level. Accordingly, `priority_one_of` on branches and
+        (notification) `urgency` on targets have been deprecated.
+
+        Replace `priority_one_of` with `urgency_one_of` on branches. Any priorities created
+        before the switch to escalation urgency will have a corresponding urgency with the same ID.
+
+        Replace (notification) `urgency` on targets with `interruption_level`. It accepts the
+        same `high` / `low` values.
+
+        The above changes must be applied to each escalation path or template all at once, a path or
+        template which mixes them will be rejected.
+
         ## Beta, and what happens next
 
         This resource is new in this version, so its schema may still change in ways that are not backwards compatible. Pin the provider version if that matters to you.
@@ -548,7 +578,7 @@ class EscalationPathTemplate(pulumi.CustomResource):
                             "level": {
                                 "targets": [{
                                     "type": "schedule",
-                                    "urgency": "high",
+                                    "interruption_level": "high",
                                     "binding": {
                                         "value_reference": "primary_schedule",
                                     },
@@ -560,7 +590,7 @@ class EscalationPathTemplate(pulumi.CustomResource):
                             "level": {
                                 "targets": [{
                                     "type": "user",
-                                    "urgency": "high",
+                                    "interruption_level": "high",
                                     "binding": {
                                         "value_reference": "backup",
                                     },
@@ -635,7 +665,7 @@ class EscalationPathTemplate(pulumi.CustomResource):
                         "level": {
                             "targets": [{
                                 "type": "schedule",
-                                "urgency": "high",
+                                "interruption_level": "high",
                                 "schedule_mode": "currently_on_call_for_rota",
                                 "binding": {
                                     "expression_ref": "primary_rotation",

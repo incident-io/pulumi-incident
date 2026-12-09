@@ -530,6 +530,14 @@ class Policy(pulumi.CustomResource):
         config, and so on. `vacation_conflict` and `shift_conflict` policies have no
         configuration of their own, so their blocks are empty objects.
 
+        ## Deprecation of notification urgency
+
+        Notification urgency has been renamed to interruption level. Accordingly, `high_urgency` and
+        `low_urgency` in `on_call_readiness` have been deprecated.
+
+        Replace `high_urgency` with `high_interruption_level`, and `low_urgency` with
+        `low_interruption_level`. They take the same rules.
+
         ## Example - Require a post-mortem within five working days
 
         ```python
@@ -742,14 +750,14 @@ class Policy(pulumi.CustomResource):
                 },
             },
             on_call_readiness={
-                "high_urgencies": [{
+                "high_interruption_levels": [{
                     "method_types": [
                         "phone",
                         "sms",
                     ],
                     "max_delay_seconds": 300,
                 }],
-                "low_urgencies": [{
+                "low_interruption_levels": [{
                     "method_types": ["email"],
                     "max_delay_seconds": 900,
                 }],
@@ -850,6 +858,14 @@ class Policy(pulumi.CustomResource):
         config, and so on. `vacation_conflict` and `shift_conflict` policies have no
         configuration of their own, so their blocks are empty objects.
 
+        ## Deprecation of notification urgency
+
+        Notification urgency has been renamed to interruption level. Accordingly, `high_urgency` and
+        `low_urgency` in `on_call_readiness` have been deprecated.
+
+        Replace `high_urgency` with `high_interruption_level`, and `low_urgency` with
+        `low_interruption_level`. They take the same rules.
+
         ## Example - Require a post-mortem within five working days
 
         ```python
@@ -1062,14 +1078,14 @@ class Policy(pulumi.CustomResource):
                 },
             },
             on_call_readiness={
-                "high_urgencies": [{
+                "high_interruption_levels": [{
                     "method_types": [
                         "phone",
                         "sms",
                     ],
                     "max_delay_seconds": 300,
                 }],
-                "low_urgencies": [{
+                "low_interruption_levels": [{
                     "method_types": ["email"],
                     "max_delay_seconds": 900,
                 }],

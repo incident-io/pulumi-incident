@@ -17,6 +17,21 @@ import (
 //
 // We'd generally recommend building escalation paths in our [web dashboard](https://app.incident.io/~/on-call/escalation-paths) and using the 'Export' flow to generate your Terraform.
 //
+// ## Deprecation of escalation priority and notification urgency
+//
+// Priority on escalations has been replaced with escalation urgency, and notification urgency
+// has been renamed to interruption level. Accordingly, `priorityOneOf` on branches and
+// (notification) `urgency` on targets have been deprecated.
+//
+// Replace `priorityOneOf` with `urgencyOneOf` on branches. Any priorities created
+// before the switch to escalation urgency will have a corresponding urgency with the same ID.
+//
+// Replace (notification) `urgency` on targets with `interruptionLevel`. It accepts the
+// same `high` / `low` values.
+//
+// The above changes must be applied to each escalation path or template all at once, a path or
+// template which mixes them will be rejected.
+//
 // ## Upgrading from v6
 //
 // Before v7 this resource nested a branch's nodes inside it, as `if_else.then_path` and
@@ -71,19 +86,23 @@ import (
 //			}
 //			// A last resort path, which the path below hands over to out of hours.
 //			fallback, err := incident.NewEscalationPath(ctx, "fallback", &incident.EscalationPathArgs{
-//				Name: pulumi.String("Fallback"),
-//				Path: []map[string]interface{}{
-//					map[string]interface{}{
-//						"type": "level",
-//						"level": map[string]interface{}{
-//							"targets": []map[string]interface{}{
-//								map[string]interface{}{
-//									"type":    "user",
-//									"id":      onCall.Id,
-//									"urgency": "high",
+//				Name:  pulumi.String("Fallback"),
+//				Start: pulumi.String("main"),
+//				Sequences: incident.EscalationPathSequencesMap{
+//					"main": &incident.EscalationPathSequencesArgs{
+//						Nodes: incident.EscalationPathSequencesNodeArray{
+//							&incident.EscalationPathSequencesNodeArgs{
+//								Level: &incident.EscalationPathSequencesNodeLevelArgs{
+//									Targets: incident.EscalationPathSequencesNodeLevelTargetArray{
+//										&incident.EscalationPathSequencesNodeLevelTargetArgs{
+//											Type:              pulumi.String("user"),
+//											Id:                pulumi.String(onCall.Id),
+//											InterruptionLevel: pulumi.String("high"),
+//										},
+//									},
+//									TimeToAckSeconds: pulumi.Int(300),
 //								},
 //							},
-//							"timeToAckSeconds": 300,
 //						},
 //					},
 //				},
@@ -91,9 +110,8 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			// The same escalation path as the incident_escalation_path example, written as a
-//			// flat map of sequences: if in working hours, page with high urgency; otherwise
-//			// page with low urgency.
+//			// An escalation path written as a flat map of sequences: if in working hours, page
+//			// with a high interruption level; otherwise page with a low one.
 //			_, err = incident.NewEscalationPath(ctx, "urgent_support", &incident.EscalationPathArgs{
 //				Name:  pulumi.String("Urgent support"),
 //				Start: pulumi.String("main"),
@@ -118,9 +136,9 @@ import (
 //								Level: &incident.EscalationPathSequencesNodeLevelArgs{
 //									Targets: incident.EscalationPathSequencesNodeLevelTargetArray{
 //										&incident.EscalationPathSequencesNodeLevelTargetArgs{
-//											Type:    pulumi.String("user"),
-//											Id:      pulumi.String(onCall.Id),
-//											Urgency: pulumi.String("high"),
+//											Type:              pulumi.String("user"),
+//											Id:                pulumi.String(onCall.Id),
+//											InterruptionLevel: pulumi.String("high"),
 //										},
 //									},
 //									TimeToAckSeconds: pulumi.Int(300),
@@ -145,9 +163,9 @@ import (
 //								Level: &incident.EscalationPathSequencesNodeLevelArgs{
 //									Targets: incident.EscalationPathSequencesNodeLevelTargetArray{
 //										&incident.EscalationPathSequencesNodeLevelTargetArgs{
-//											Type:    pulumi.String("user"),
-//											Id:      pulumi.String(onCall.Id),
-//											Urgency: pulumi.String("low"),
+//											Type:              pulumi.String("user"),
+//											Id:                pulumi.String(onCall.Id),
+//											InterruptionLevel: pulumi.String("low"),
 //										},
 //									},
 //									TimeToAckSeconds: pulumi.Int(300),

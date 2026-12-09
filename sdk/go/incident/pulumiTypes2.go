@@ -2910,9 +2910,13 @@ func (o EscalationPathTemplateSequencesNodeBranchPtrOutput) Then() pulumi.String
 }
 
 type EscalationPathTemplateSequencesNodeBranchIf struct {
-	// Alert priority ids, met when the escalation came in at one of them.
+	// Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgencyOneOf` instead.
+	//
+	// Deprecated: Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priorityOneOf with urgency_one_of. Change every target and branch in the escalation path at the same time.
 	PriorityOneOfs []string `pulumi:"priorityOneOfs"`
-	// The `id` of one of this escalation path's `workingHours`, met while those hours are active.
+	// Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+	UrgencyOneOfs []string `pulumi:"urgencyOneOfs"`
+	// Branch on working hours. This condition will be met when the working hours this ID refers to are active.
 	WorkingHoursActive *string `pulumi:"workingHoursActive"`
 }
 
@@ -2928,9 +2932,13 @@ type EscalationPathTemplateSequencesNodeBranchIfInput interface {
 }
 
 type EscalationPathTemplateSequencesNodeBranchIfArgs struct {
-	// Alert priority ids, met when the escalation came in at one of them.
+	// Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgencyOneOf` instead.
+	//
+	// Deprecated: Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priorityOneOf with urgency_one_of. Change every target and branch in the escalation path at the same time.
 	PriorityOneOfs pulumi.StringArrayInput `pulumi:"priorityOneOfs"`
-	// The `id` of one of this escalation path's `workingHours`, met while those hours are active.
+	// Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+	UrgencyOneOfs pulumi.StringArrayInput `pulumi:"urgencyOneOfs"`
+	// Branch on working hours. This condition will be met when the working hours this ID refers to are active.
 	WorkingHoursActive pulumi.StringPtrInput `pulumi:"workingHoursActive"`
 }
 
@@ -3011,12 +3019,19 @@ func (o EscalationPathTemplateSequencesNodeBranchIfOutput) ToEscalationPathTempl
 	}).(EscalationPathTemplateSequencesNodeBranchIfPtrOutput)
 }
 
-// Alert priority ids, met when the escalation came in at one of them.
+// Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgencyOneOf` instead.
+//
+// Deprecated: Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priorityOneOf with urgency_one_of. Change every target and branch in the escalation path at the same time.
 func (o EscalationPathTemplateSequencesNodeBranchIfOutput) PriorityOneOfs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v EscalationPathTemplateSequencesNodeBranchIf) []string { return v.PriorityOneOfs }).(pulumi.StringArrayOutput)
 }
 
-// The `id` of one of this escalation path's `workingHours`, met while those hours are active.
+// Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+func (o EscalationPathTemplateSequencesNodeBranchIfOutput) UrgencyOneOfs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v EscalationPathTemplateSequencesNodeBranchIf) []string { return v.UrgencyOneOfs }).(pulumi.StringArrayOutput)
+}
+
+// Branch on working hours. This condition will be met when the working hours this ID refers to are active.
 func (o EscalationPathTemplateSequencesNodeBranchIfOutput) WorkingHoursActive() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPathTemplateSequencesNodeBranchIf) *string { return v.WorkingHoursActive }).(pulumi.StringPtrOutput)
 }
@@ -3045,7 +3060,9 @@ func (o EscalationPathTemplateSequencesNodeBranchIfPtrOutput) Elem() EscalationP
 	}).(EscalationPathTemplateSequencesNodeBranchIfOutput)
 }
 
-// Alert priority ids, met when the escalation came in at one of them.
+// Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgencyOneOf` instead.
+//
+// Deprecated: Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priorityOneOf with urgency_one_of. Change every target and branch in the escalation path at the same time.
 func (o EscalationPathTemplateSequencesNodeBranchIfPtrOutput) PriorityOneOfs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *EscalationPathTemplateSequencesNodeBranchIf) []string {
 		if v == nil {
@@ -3055,7 +3072,17 @@ func (o EscalationPathTemplateSequencesNodeBranchIfPtrOutput) PriorityOneOfs() p
 	}).(pulumi.StringArrayOutput)
 }
 
-// The `id` of one of this escalation path's `workingHours`, met while those hours are active.
+// Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+func (o EscalationPathTemplateSequencesNodeBranchIfPtrOutput) UrgencyOneOfs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *EscalationPathTemplateSequencesNodeBranchIf) []string {
+		if v == nil {
+			return nil
+		}
+		return v.UrgencyOneOfs
+	}).(pulumi.StringArrayOutput)
+}
+
+// Branch on working hours. This condition will be met when the working hours this ID refers to are active.
 func (o EscalationPathTemplateSequencesNodeBranchIfPtrOutput) WorkingHoursActive() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EscalationPathTemplateSequencesNodeBranchIf) *string {
 		if v == nil {
@@ -3943,14 +3970,18 @@ type EscalationPathTemplateSequencesNodeLevelTarget struct {
 	Binding *EscalationPathTemplateSequencesNodeLevelTargetBinding `pulumi:"binding"`
 	// Uniquely identifies a concrete target. Omitted when binding is set. Set exactly one of `id` and `binding`.
 	Id *string `pulumi:"id"`
+	// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+	InterruptionLevel *string `pulumi:"interruptionLevel"`
 	// Only set for schedule targets, this specifies which users to fetch from the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 	ScheduleMode *string `pulumi:"scheduleMode"`
 	// For a schedule target with a rota-scoped `scheduleMode`, the rota to page. A bound target can leave this unset and bind to an expression that navigates the schedule's `rotations` and filters them by name instead.
 	SelectedRotaId *string `pulumi:"selectedRotaId"`
 	// Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slackChannel`, `msteamsChannel`.
 	Type string `pulumi:"type"`
-	// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-	Urgency string `pulumi:"urgency"`
+	// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+	//
+	// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+	Urgency *string `pulumi:"urgency"`
 }
 
 // EscalationPathTemplateSequencesNodeLevelTargetInput is an input type that accepts EscalationPathTemplateSequencesNodeLevelTargetArgs and EscalationPathTemplateSequencesNodeLevelTargetOutput values.
@@ -3969,14 +4000,18 @@ type EscalationPathTemplateSequencesNodeLevelTargetArgs struct {
 	Binding EscalationPathTemplateSequencesNodeLevelTargetBindingPtrInput `pulumi:"binding"`
 	// Uniquely identifies a concrete target. Omitted when binding is set. Set exactly one of `id` and `binding`.
 	Id pulumi.StringPtrInput `pulumi:"id"`
+	// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+	InterruptionLevel pulumi.StringPtrInput `pulumi:"interruptionLevel"`
 	// Only set for schedule targets, this specifies which users to fetch from the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 	ScheduleMode pulumi.StringPtrInput `pulumi:"scheduleMode"`
 	// For a schedule target with a rota-scoped `scheduleMode`, the rota to page. A bound target can leave this unset and bind to an expression that navigates the schedule's `rotations` and filters them by name instead.
 	SelectedRotaId pulumi.StringPtrInput `pulumi:"selectedRotaId"`
 	// Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slackChannel`, `msteamsChannel`.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-	Urgency pulumi.StringInput `pulumi:"urgency"`
+	// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+	//
+	// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+	Urgency pulumi.StringPtrInput `pulumi:"urgency"`
 }
 
 func (EscalationPathTemplateSequencesNodeLevelTargetArgs) ElementType() reflect.Type {
@@ -4042,6 +4077,11 @@ func (o EscalationPathTemplateSequencesNodeLevelTargetOutput) Id() pulumi.String
 	return o.ApplyT(func(v EscalationPathTemplateSequencesNodeLevelTarget) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
+// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+func (o EscalationPathTemplateSequencesNodeLevelTargetOutput) InterruptionLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EscalationPathTemplateSequencesNodeLevelTarget) *string { return v.InterruptionLevel }).(pulumi.StringPtrOutput)
+}
+
 // Only set for schedule targets, this specifies which users to fetch from the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 func (o EscalationPathTemplateSequencesNodeLevelTargetOutput) ScheduleMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPathTemplateSequencesNodeLevelTarget) *string { return v.ScheduleMode }).(pulumi.StringPtrOutput)
@@ -4057,9 +4097,11 @@ func (o EscalationPathTemplateSequencesNodeLevelTargetOutput) Type() pulumi.Stri
 	return o.ApplyT(func(v EscalationPathTemplateSequencesNodeLevelTarget) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-func (o EscalationPathTemplateSequencesNodeLevelTargetOutput) Urgency() pulumi.StringOutput {
-	return o.ApplyT(func(v EscalationPathTemplateSequencesNodeLevelTarget) string { return v.Urgency }).(pulumi.StringOutput)
+// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+//
+// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+func (o EscalationPathTemplateSequencesNodeLevelTargetOutput) Urgency() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EscalationPathTemplateSequencesNodeLevelTarget) *string { return v.Urgency }).(pulumi.StringPtrOutput)
 }
 
 type EscalationPathTemplateSequencesNodeLevelTargetArrayOutput struct{ *pulumi.OutputState }
@@ -4939,14 +4981,18 @@ type EscalationPathTemplateSequencesNodeNotifyChannelTarget struct {
 	Binding *EscalationPathTemplateSequencesNodeNotifyChannelTargetBinding `pulumi:"binding"`
 	// Uniquely identifies a concrete target. Omitted when binding is set. Set exactly one of `id` and `binding`.
 	Id *string `pulumi:"id"`
+	// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+	InterruptionLevel *string `pulumi:"interruptionLevel"`
 	// Only set for schedule targets, this specifies which users to fetch from the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 	ScheduleMode *string `pulumi:"scheduleMode"`
 	// For a schedule target with a rota-scoped `scheduleMode`, the rota to page. A bound target can leave this unset and bind to an expression that navigates the schedule's `rotations` and filters them by name instead.
 	SelectedRotaId *string `pulumi:"selectedRotaId"`
 	// Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slackChannel`, `msteamsChannel`.
 	Type string `pulumi:"type"`
-	// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-	Urgency string `pulumi:"urgency"`
+	// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+	//
+	// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+	Urgency *string `pulumi:"urgency"`
 }
 
 // EscalationPathTemplateSequencesNodeNotifyChannelTargetInput is an input type that accepts EscalationPathTemplateSequencesNodeNotifyChannelTargetArgs and EscalationPathTemplateSequencesNodeNotifyChannelTargetOutput values.
@@ -4965,14 +5011,18 @@ type EscalationPathTemplateSequencesNodeNotifyChannelTargetArgs struct {
 	Binding EscalationPathTemplateSequencesNodeNotifyChannelTargetBindingPtrInput `pulumi:"binding"`
 	// Uniquely identifies a concrete target. Omitted when binding is set. Set exactly one of `id` and `binding`.
 	Id pulumi.StringPtrInput `pulumi:"id"`
+	// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+	InterruptionLevel pulumi.StringPtrInput `pulumi:"interruptionLevel"`
 	// Only set for schedule targets, this specifies which users to fetch from the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 	ScheduleMode pulumi.StringPtrInput `pulumi:"scheduleMode"`
 	// For a schedule target with a rota-scoped `scheduleMode`, the rota to page. A bound target can leave this unset and bind to an expression that navigates the schedule's `rotations` and filters them by name instead.
 	SelectedRotaId pulumi.StringPtrInput `pulumi:"selectedRotaId"`
 	// Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slackChannel`, `msteamsChannel`.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-	Urgency pulumi.StringInput `pulumi:"urgency"`
+	// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+	//
+	// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+	Urgency pulumi.StringPtrInput `pulumi:"urgency"`
 }
 
 func (EscalationPathTemplateSequencesNodeNotifyChannelTargetArgs) ElementType() reflect.Type {
@@ -5038,6 +5088,11 @@ func (o EscalationPathTemplateSequencesNodeNotifyChannelTargetOutput) Id() pulum
 	return o.ApplyT(func(v EscalationPathTemplateSequencesNodeNotifyChannelTarget) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
+// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+func (o EscalationPathTemplateSequencesNodeNotifyChannelTargetOutput) InterruptionLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EscalationPathTemplateSequencesNodeNotifyChannelTarget) *string { return v.InterruptionLevel }).(pulumi.StringPtrOutput)
+}
+
 // Only set for schedule targets, this specifies which users to fetch from the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 func (o EscalationPathTemplateSequencesNodeNotifyChannelTargetOutput) ScheduleMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPathTemplateSequencesNodeNotifyChannelTarget) *string { return v.ScheduleMode }).(pulumi.StringPtrOutput)
@@ -5053,9 +5108,11 @@ func (o EscalationPathTemplateSequencesNodeNotifyChannelTargetOutput) Type() pul
 	return o.ApplyT(func(v EscalationPathTemplateSequencesNodeNotifyChannelTarget) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-func (o EscalationPathTemplateSequencesNodeNotifyChannelTargetOutput) Urgency() pulumi.StringOutput {
-	return o.ApplyT(func(v EscalationPathTemplateSequencesNodeNotifyChannelTarget) string { return v.Urgency }).(pulumi.StringOutput)
+// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+//
+// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+func (o EscalationPathTemplateSequencesNodeNotifyChannelTargetOutput) Urgency() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EscalationPathTemplateSequencesNodeNotifyChannelTarget) *string { return v.Urgency }).(pulumi.StringPtrOutput)
 }
 
 type EscalationPathTemplateSequencesNodeNotifyChannelTargetArrayOutput struct{ *pulumi.OutputState }
@@ -31060,9 +31117,17 @@ func (o PolicyFollowUpRequirementConditionParamBindingValuePtrOutput) Reference(
 type PolicyOnCallReadiness struct {
 	// advisory reports only; blocking also prevents users saving non-compliant notification rules. Defaults to advisory. Possible values are: `advisory`, `blocking`.
 	Enforcement *string `pulumi:"enforcement"`
-	// Rules that must be satisfied for high urgency notifications
+	// Rules that must be satisfied for high interruption level notifications
+	HighInterruptionLevels []PolicyOnCallReadinessHighInterruptionLevel `pulumi:"highInterruptionLevels"`
+	// Deprecated: notification urgency has been renamed to interruption level. Use `highInterruptionLevel` instead.
+	//
+	// Deprecated: Notification urgency has been renamed to interruption level. Please use `highInterruptionLevel` instead.
 	HighUrgencies []PolicyOnCallReadinessHighUrgency `pulumi:"highUrgencies"`
-	// Rules that must be satisfied for low urgency notifications
+	// Rules that must be satisfied for low interruption level notifications
+	LowInterruptionLevels []PolicyOnCallReadinessLowInterruptionLevel `pulumi:"lowInterruptionLevels"`
+	// Deprecated: notification urgency has been renamed to interruption level. Use `lowInterruptionLevel` instead.
+	//
+	// Deprecated: Notification urgency has been renamed to interruption level. Please use `lowInterruptionLevel` instead.
 	LowUrgencies []PolicyOnCallReadinessLowUrgency `pulumi:"lowUrgencies"`
 }
 
@@ -31080,9 +31145,17 @@ type PolicyOnCallReadinessInput interface {
 type PolicyOnCallReadinessArgs struct {
 	// advisory reports only; blocking also prevents users saving non-compliant notification rules. Defaults to advisory. Possible values are: `advisory`, `blocking`.
 	Enforcement pulumi.StringPtrInput `pulumi:"enforcement"`
-	// Rules that must be satisfied for high urgency notifications
+	// Rules that must be satisfied for high interruption level notifications
+	HighInterruptionLevels PolicyOnCallReadinessHighInterruptionLevelArrayInput `pulumi:"highInterruptionLevels"`
+	// Deprecated: notification urgency has been renamed to interruption level. Use `highInterruptionLevel` instead.
+	//
+	// Deprecated: Notification urgency has been renamed to interruption level. Please use `highInterruptionLevel` instead.
 	HighUrgencies PolicyOnCallReadinessHighUrgencyArrayInput `pulumi:"highUrgencies"`
-	// Rules that must be satisfied for low urgency notifications
+	// Rules that must be satisfied for low interruption level notifications
+	LowInterruptionLevels PolicyOnCallReadinessLowInterruptionLevelArrayInput `pulumi:"lowInterruptionLevels"`
+	// Deprecated: notification urgency has been renamed to interruption level. Use `lowInterruptionLevel` instead.
+	//
+	// Deprecated: Notification urgency has been renamed to interruption level. Please use `lowInterruptionLevel` instead.
 	LowUrgencies PolicyOnCallReadinessLowUrgencyArrayInput `pulumi:"lowUrgencies"`
 }
 
@@ -31168,12 +31241,30 @@ func (o PolicyOnCallReadinessOutput) Enforcement() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PolicyOnCallReadiness) *string { return v.Enforcement }).(pulumi.StringPtrOutput)
 }
 
-// Rules that must be satisfied for high urgency notifications
+// Rules that must be satisfied for high interruption level notifications
+func (o PolicyOnCallReadinessOutput) HighInterruptionLevels() PolicyOnCallReadinessHighInterruptionLevelArrayOutput {
+	return o.ApplyT(func(v PolicyOnCallReadiness) []PolicyOnCallReadinessHighInterruptionLevel {
+		return v.HighInterruptionLevels
+	}).(PolicyOnCallReadinessHighInterruptionLevelArrayOutput)
+}
+
+// Deprecated: notification urgency has been renamed to interruption level. Use `highInterruptionLevel` instead.
+//
+// Deprecated: Notification urgency has been renamed to interruption level. Please use `highInterruptionLevel` instead.
 func (o PolicyOnCallReadinessOutput) HighUrgencies() PolicyOnCallReadinessHighUrgencyArrayOutput {
 	return o.ApplyT(func(v PolicyOnCallReadiness) []PolicyOnCallReadinessHighUrgency { return v.HighUrgencies }).(PolicyOnCallReadinessHighUrgencyArrayOutput)
 }
 
-// Rules that must be satisfied for low urgency notifications
+// Rules that must be satisfied for low interruption level notifications
+func (o PolicyOnCallReadinessOutput) LowInterruptionLevels() PolicyOnCallReadinessLowInterruptionLevelArrayOutput {
+	return o.ApplyT(func(v PolicyOnCallReadiness) []PolicyOnCallReadinessLowInterruptionLevel {
+		return v.LowInterruptionLevels
+	}).(PolicyOnCallReadinessLowInterruptionLevelArrayOutput)
+}
+
+// Deprecated: notification urgency has been renamed to interruption level. Use `lowInterruptionLevel` instead.
+//
+// Deprecated: Notification urgency has been renamed to interruption level. Please use `lowInterruptionLevel` instead.
 func (o PolicyOnCallReadinessOutput) LowUrgencies() PolicyOnCallReadinessLowUrgencyArrayOutput {
 	return o.ApplyT(func(v PolicyOnCallReadiness) []PolicyOnCallReadinessLowUrgency { return v.LowUrgencies }).(PolicyOnCallReadinessLowUrgencyArrayOutput)
 }
@@ -31212,7 +31303,19 @@ func (o PolicyOnCallReadinessPtrOutput) Enforcement() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Rules that must be satisfied for high urgency notifications
+// Rules that must be satisfied for high interruption level notifications
+func (o PolicyOnCallReadinessPtrOutput) HighInterruptionLevels() PolicyOnCallReadinessHighInterruptionLevelArrayOutput {
+	return o.ApplyT(func(v *PolicyOnCallReadiness) []PolicyOnCallReadinessHighInterruptionLevel {
+		if v == nil {
+			return nil
+		}
+		return v.HighInterruptionLevels
+	}).(PolicyOnCallReadinessHighInterruptionLevelArrayOutput)
+}
+
+// Deprecated: notification urgency has been renamed to interruption level. Use `highInterruptionLevel` instead.
+//
+// Deprecated: Notification urgency has been renamed to interruption level. Please use `highInterruptionLevel` instead.
 func (o PolicyOnCallReadinessPtrOutput) HighUrgencies() PolicyOnCallReadinessHighUrgencyArrayOutput {
 	return o.ApplyT(func(v *PolicyOnCallReadiness) []PolicyOnCallReadinessHighUrgency {
 		if v == nil {
@@ -31222,7 +31325,19 @@ func (o PolicyOnCallReadinessPtrOutput) HighUrgencies() PolicyOnCallReadinessHig
 	}).(PolicyOnCallReadinessHighUrgencyArrayOutput)
 }
 
-// Rules that must be satisfied for low urgency notifications
+// Rules that must be satisfied for low interruption level notifications
+func (o PolicyOnCallReadinessPtrOutput) LowInterruptionLevels() PolicyOnCallReadinessLowInterruptionLevelArrayOutput {
+	return o.ApplyT(func(v *PolicyOnCallReadiness) []PolicyOnCallReadinessLowInterruptionLevel {
+		if v == nil {
+			return nil
+		}
+		return v.LowInterruptionLevels
+	}).(PolicyOnCallReadinessLowInterruptionLevelArrayOutput)
+}
+
+// Deprecated: notification urgency has been renamed to interruption level. Use `lowInterruptionLevel` instead.
+//
+// Deprecated: Notification urgency has been renamed to interruption level. Please use `lowInterruptionLevel` instead.
 func (o PolicyOnCallReadinessPtrOutput) LowUrgencies() PolicyOnCallReadinessLowUrgencyArrayOutput {
 	return o.ApplyT(func(v *PolicyOnCallReadiness) []PolicyOnCallReadinessLowUrgency {
 		if v == nil {
@@ -31230,6 +31345,112 @@ func (o PolicyOnCallReadinessPtrOutput) LowUrgencies() PolicyOnCallReadinessLowU
 		}
 		return v.LowUrgencies
 	}).(PolicyOnCallReadinessLowUrgencyArrayOutput)
+}
+
+type PolicyOnCallReadinessHighInterruptionLevel struct {
+	// How quickly the method must fire to count
+	MaxDelaySeconds *int `pulumi:"maxDelaySeconds"`
+	// The notification methods that satisfy this rule. Possible values are: `slack`, `email`, `app`, `sms`, `phone`, `liveCall`, `slackChannel`, `microsoftTeams`, `microsoftTeamsChannel`, `whatsappMessage`.
+	MethodTypes []string `pulumi:"methodTypes"`
+}
+
+// PolicyOnCallReadinessHighInterruptionLevelInput is an input type that accepts PolicyOnCallReadinessHighInterruptionLevelArgs and PolicyOnCallReadinessHighInterruptionLevelOutput values.
+// You can construct a concrete instance of `PolicyOnCallReadinessHighInterruptionLevelInput` via:
+//
+//	PolicyOnCallReadinessHighInterruptionLevelArgs{...}
+type PolicyOnCallReadinessHighInterruptionLevelInput interface {
+	pulumi.Input
+
+	ToPolicyOnCallReadinessHighInterruptionLevelOutput() PolicyOnCallReadinessHighInterruptionLevelOutput
+	ToPolicyOnCallReadinessHighInterruptionLevelOutputWithContext(context.Context) PolicyOnCallReadinessHighInterruptionLevelOutput
+}
+
+type PolicyOnCallReadinessHighInterruptionLevelArgs struct {
+	// How quickly the method must fire to count
+	MaxDelaySeconds pulumi.IntPtrInput `pulumi:"maxDelaySeconds"`
+	// The notification methods that satisfy this rule. Possible values are: `slack`, `email`, `app`, `sms`, `phone`, `liveCall`, `slackChannel`, `microsoftTeams`, `microsoftTeamsChannel`, `whatsappMessage`.
+	MethodTypes pulumi.StringArrayInput `pulumi:"methodTypes"`
+}
+
+func (PolicyOnCallReadinessHighInterruptionLevelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyOnCallReadinessHighInterruptionLevel)(nil)).Elem()
+}
+
+func (i PolicyOnCallReadinessHighInterruptionLevelArgs) ToPolicyOnCallReadinessHighInterruptionLevelOutput() PolicyOnCallReadinessHighInterruptionLevelOutput {
+	return i.ToPolicyOnCallReadinessHighInterruptionLevelOutputWithContext(context.Background())
+}
+
+func (i PolicyOnCallReadinessHighInterruptionLevelArgs) ToPolicyOnCallReadinessHighInterruptionLevelOutputWithContext(ctx context.Context) PolicyOnCallReadinessHighInterruptionLevelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyOnCallReadinessHighInterruptionLevelOutput)
+}
+
+// PolicyOnCallReadinessHighInterruptionLevelArrayInput is an input type that accepts PolicyOnCallReadinessHighInterruptionLevelArray and PolicyOnCallReadinessHighInterruptionLevelArrayOutput values.
+// You can construct a concrete instance of `PolicyOnCallReadinessHighInterruptionLevelArrayInput` via:
+//
+//	PolicyOnCallReadinessHighInterruptionLevelArray{ PolicyOnCallReadinessHighInterruptionLevelArgs{...} }
+type PolicyOnCallReadinessHighInterruptionLevelArrayInput interface {
+	pulumi.Input
+
+	ToPolicyOnCallReadinessHighInterruptionLevelArrayOutput() PolicyOnCallReadinessHighInterruptionLevelArrayOutput
+	ToPolicyOnCallReadinessHighInterruptionLevelArrayOutputWithContext(context.Context) PolicyOnCallReadinessHighInterruptionLevelArrayOutput
+}
+
+type PolicyOnCallReadinessHighInterruptionLevelArray []PolicyOnCallReadinessHighInterruptionLevelInput
+
+func (PolicyOnCallReadinessHighInterruptionLevelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PolicyOnCallReadinessHighInterruptionLevel)(nil)).Elem()
+}
+
+func (i PolicyOnCallReadinessHighInterruptionLevelArray) ToPolicyOnCallReadinessHighInterruptionLevelArrayOutput() PolicyOnCallReadinessHighInterruptionLevelArrayOutput {
+	return i.ToPolicyOnCallReadinessHighInterruptionLevelArrayOutputWithContext(context.Background())
+}
+
+func (i PolicyOnCallReadinessHighInterruptionLevelArray) ToPolicyOnCallReadinessHighInterruptionLevelArrayOutputWithContext(ctx context.Context) PolicyOnCallReadinessHighInterruptionLevelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyOnCallReadinessHighInterruptionLevelArrayOutput)
+}
+
+type PolicyOnCallReadinessHighInterruptionLevelOutput struct{ *pulumi.OutputState }
+
+func (PolicyOnCallReadinessHighInterruptionLevelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyOnCallReadinessHighInterruptionLevel)(nil)).Elem()
+}
+
+func (o PolicyOnCallReadinessHighInterruptionLevelOutput) ToPolicyOnCallReadinessHighInterruptionLevelOutput() PolicyOnCallReadinessHighInterruptionLevelOutput {
+	return o
+}
+
+func (o PolicyOnCallReadinessHighInterruptionLevelOutput) ToPolicyOnCallReadinessHighInterruptionLevelOutputWithContext(ctx context.Context) PolicyOnCallReadinessHighInterruptionLevelOutput {
+	return o
+}
+
+// How quickly the method must fire to count
+func (o PolicyOnCallReadinessHighInterruptionLevelOutput) MaxDelaySeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PolicyOnCallReadinessHighInterruptionLevel) *int { return v.MaxDelaySeconds }).(pulumi.IntPtrOutput)
+}
+
+// The notification methods that satisfy this rule. Possible values are: `slack`, `email`, `app`, `sms`, `phone`, `liveCall`, `slackChannel`, `microsoftTeams`, `microsoftTeamsChannel`, `whatsappMessage`.
+func (o PolicyOnCallReadinessHighInterruptionLevelOutput) MethodTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PolicyOnCallReadinessHighInterruptionLevel) []string { return v.MethodTypes }).(pulumi.StringArrayOutput)
+}
+
+type PolicyOnCallReadinessHighInterruptionLevelArrayOutput struct{ *pulumi.OutputState }
+
+func (PolicyOnCallReadinessHighInterruptionLevelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PolicyOnCallReadinessHighInterruptionLevel)(nil)).Elem()
+}
+
+func (o PolicyOnCallReadinessHighInterruptionLevelArrayOutput) ToPolicyOnCallReadinessHighInterruptionLevelArrayOutput() PolicyOnCallReadinessHighInterruptionLevelArrayOutput {
+	return o
+}
+
+func (o PolicyOnCallReadinessHighInterruptionLevelArrayOutput) ToPolicyOnCallReadinessHighInterruptionLevelArrayOutputWithContext(ctx context.Context) PolicyOnCallReadinessHighInterruptionLevelArrayOutput {
+	return o
+}
+
+func (o PolicyOnCallReadinessHighInterruptionLevelArrayOutput) Index(i pulumi.IntInput) PolicyOnCallReadinessHighInterruptionLevelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PolicyOnCallReadinessHighInterruptionLevel {
+		return vs[0].([]PolicyOnCallReadinessHighInterruptionLevel)[vs[1].(int)]
+	}).(PolicyOnCallReadinessHighInterruptionLevelOutput)
 }
 
 type PolicyOnCallReadinessHighUrgency struct {
@@ -31336,6 +31557,112 @@ func (o PolicyOnCallReadinessHighUrgencyArrayOutput) Index(i pulumi.IntInput) Po
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PolicyOnCallReadinessHighUrgency {
 		return vs[0].([]PolicyOnCallReadinessHighUrgency)[vs[1].(int)]
 	}).(PolicyOnCallReadinessHighUrgencyOutput)
+}
+
+type PolicyOnCallReadinessLowInterruptionLevel struct {
+	// How quickly the method must fire to count
+	MaxDelaySeconds *int `pulumi:"maxDelaySeconds"`
+	// The notification methods that satisfy this rule. Possible values are: `slack`, `email`, `app`, `sms`, `phone`, `liveCall`, `slackChannel`, `microsoftTeams`, `microsoftTeamsChannel`, `whatsappMessage`.
+	MethodTypes []string `pulumi:"methodTypes"`
+}
+
+// PolicyOnCallReadinessLowInterruptionLevelInput is an input type that accepts PolicyOnCallReadinessLowInterruptionLevelArgs and PolicyOnCallReadinessLowInterruptionLevelOutput values.
+// You can construct a concrete instance of `PolicyOnCallReadinessLowInterruptionLevelInput` via:
+//
+//	PolicyOnCallReadinessLowInterruptionLevelArgs{...}
+type PolicyOnCallReadinessLowInterruptionLevelInput interface {
+	pulumi.Input
+
+	ToPolicyOnCallReadinessLowInterruptionLevelOutput() PolicyOnCallReadinessLowInterruptionLevelOutput
+	ToPolicyOnCallReadinessLowInterruptionLevelOutputWithContext(context.Context) PolicyOnCallReadinessLowInterruptionLevelOutput
+}
+
+type PolicyOnCallReadinessLowInterruptionLevelArgs struct {
+	// How quickly the method must fire to count
+	MaxDelaySeconds pulumi.IntPtrInput `pulumi:"maxDelaySeconds"`
+	// The notification methods that satisfy this rule. Possible values are: `slack`, `email`, `app`, `sms`, `phone`, `liveCall`, `slackChannel`, `microsoftTeams`, `microsoftTeamsChannel`, `whatsappMessage`.
+	MethodTypes pulumi.StringArrayInput `pulumi:"methodTypes"`
+}
+
+func (PolicyOnCallReadinessLowInterruptionLevelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyOnCallReadinessLowInterruptionLevel)(nil)).Elem()
+}
+
+func (i PolicyOnCallReadinessLowInterruptionLevelArgs) ToPolicyOnCallReadinessLowInterruptionLevelOutput() PolicyOnCallReadinessLowInterruptionLevelOutput {
+	return i.ToPolicyOnCallReadinessLowInterruptionLevelOutputWithContext(context.Background())
+}
+
+func (i PolicyOnCallReadinessLowInterruptionLevelArgs) ToPolicyOnCallReadinessLowInterruptionLevelOutputWithContext(ctx context.Context) PolicyOnCallReadinessLowInterruptionLevelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyOnCallReadinessLowInterruptionLevelOutput)
+}
+
+// PolicyOnCallReadinessLowInterruptionLevelArrayInput is an input type that accepts PolicyOnCallReadinessLowInterruptionLevelArray and PolicyOnCallReadinessLowInterruptionLevelArrayOutput values.
+// You can construct a concrete instance of `PolicyOnCallReadinessLowInterruptionLevelArrayInput` via:
+//
+//	PolicyOnCallReadinessLowInterruptionLevelArray{ PolicyOnCallReadinessLowInterruptionLevelArgs{...} }
+type PolicyOnCallReadinessLowInterruptionLevelArrayInput interface {
+	pulumi.Input
+
+	ToPolicyOnCallReadinessLowInterruptionLevelArrayOutput() PolicyOnCallReadinessLowInterruptionLevelArrayOutput
+	ToPolicyOnCallReadinessLowInterruptionLevelArrayOutputWithContext(context.Context) PolicyOnCallReadinessLowInterruptionLevelArrayOutput
+}
+
+type PolicyOnCallReadinessLowInterruptionLevelArray []PolicyOnCallReadinessLowInterruptionLevelInput
+
+func (PolicyOnCallReadinessLowInterruptionLevelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PolicyOnCallReadinessLowInterruptionLevel)(nil)).Elem()
+}
+
+func (i PolicyOnCallReadinessLowInterruptionLevelArray) ToPolicyOnCallReadinessLowInterruptionLevelArrayOutput() PolicyOnCallReadinessLowInterruptionLevelArrayOutput {
+	return i.ToPolicyOnCallReadinessLowInterruptionLevelArrayOutputWithContext(context.Background())
+}
+
+func (i PolicyOnCallReadinessLowInterruptionLevelArray) ToPolicyOnCallReadinessLowInterruptionLevelArrayOutputWithContext(ctx context.Context) PolicyOnCallReadinessLowInterruptionLevelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyOnCallReadinessLowInterruptionLevelArrayOutput)
+}
+
+type PolicyOnCallReadinessLowInterruptionLevelOutput struct{ *pulumi.OutputState }
+
+func (PolicyOnCallReadinessLowInterruptionLevelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyOnCallReadinessLowInterruptionLevel)(nil)).Elem()
+}
+
+func (o PolicyOnCallReadinessLowInterruptionLevelOutput) ToPolicyOnCallReadinessLowInterruptionLevelOutput() PolicyOnCallReadinessLowInterruptionLevelOutput {
+	return o
+}
+
+func (o PolicyOnCallReadinessLowInterruptionLevelOutput) ToPolicyOnCallReadinessLowInterruptionLevelOutputWithContext(ctx context.Context) PolicyOnCallReadinessLowInterruptionLevelOutput {
+	return o
+}
+
+// How quickly the method must fire to count
+func (o PolicyOnCallReadinessLowInterruptionLevelOutput) MaxDelaySeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PolicyOnCallReadinessLowInterruptionLevel) *int { return v.MaxDelaySeconds }).(pulumi.IntPtrOutput)
+}
+
+// The notification methods that satisfy this rule. Possible values are: `slack`, `email`, `app`, `sms`, `phone`, `liveCall`, `slackChannel`, `microsoftTeams`, `microsoftTeamsChannel`, `whatsappMessage`.
+func (o PolicyOnCallReadinessLowInterruptionLevelOutput) MethodTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PolicyOnCallReadinessLowInterruptionLevel) []string { return v.MethodTypes }).(pulumi.StringArrayOutput)
+}
+
+type PolicyOnCallReadinessLowInterruptionLevelArrayOutput struct{ *pulumi.OutputState }
+
+func (PolicyOnCallReadinessLowInterruptionLevelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PolicyOnCallReadinessLowInterruptionLevel)(nil)).Elem()
+}
+
+func (o PolicyOnCallReadinessLowInterruptionLevelArrayOutput) ToPolicyOnCallReadinessLowInterruptionLevelArrayOutput() PolicyOnCallReadinessLowInterruptionLevelArrayOutput {
+	return o
+}
+
+func (o PolicyOnCallReadinessLowInterruptionLevelArrayOutput) ToPolicyOnCallReadinessLowInterruptionLevelArrayOutputWithContext(ctx context.Context) PolicyOnCallReadinessLowInterruptionLevelArrayOutput {
+	return o
+}
+
+func (o PolicyOnCallReadinessLowInterruptionLevelArrayOutput) Index(i pulumi.IntInput) PolicyOnCallReadinessLowInterruptionLevelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PolicyOnCallReadinessLowInterruptionLevel {
+		return vs[0].([]PolicyOnCallReadinessLowInterruptionLevel)[vs[1].(int)]
+	}).(PolicyOnCallReadinessLowInterruptionLevelOutput)
 }
 
 type PolicyOnCallReadinessLowUrgency struct {
@@ -62585,281 +62912,6 @@ func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayO
 	}).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput)
 }
 
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupCondition struct {
-	// How the subject is tested.
-	Operation string `pulumi:"operation"`
-	// Positional parameters for the operation.
-	Params []GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParam `pulumi:"params"`
-	// The reference this condition tests.
-	Subject string `pulumi:"subject"`
-}
-
-// GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionInput is an input type that accepts GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArgs and GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput values.
-// You can construct a concrete instance of `GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionInput` via:
-//
-//	GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArgs{...}
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionInput interface {
-	pulumi.Input
-
-	ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput
-	ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutputWithContext(context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput
-}
-
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArgs struct {
-	// How the subject is tested.
-	Operation pulumi.StringInput `pulumi:"operation"`
-	// Positional parameters for the operation.
-	Params GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayInput `pulumi:"params"`
-	// The reference this condition tests.
-	Subject pulumi.StringInput `pulumi:"subject"`
-}
-
-func (GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupCondition)(nil)).Elem()
-}
-
-func (i GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArgs) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput {
-	return i.ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutputWithContext(context.Background())
-}
-
-func (i GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArgs) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutputWithContext(ctx context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput)
-}
-
-// GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayInput is an input type that accepts GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArray and GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput values.
-// You can construct a concrete instance of `GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayInput` via:
-//
-//	GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArray{ GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArgs{...} }
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayInput interface {
-	pulumi.Input
-
-	ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput
-	ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutputWithContext(context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput
-}
-
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArray []GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionInput
-
-func (GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupCondition)(nil)).Elem()
-}
-
-func (i GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArray) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput {
-	return i.ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutputWithContext(context.Background())
-}
-
-func (i GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArray) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutputWithContext(ctx context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput)
-}
-
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput struct{ *pulumi.OutputState }
-
-func (GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupCondition)(nil)).Elem()
-}
-
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput {
-	return o
-}
-
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutputWithContext(ctx context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput {
-	return o
-}
-
-// How the subject is tested.
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput) Operation() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupCondition) string {
-		return v.Operation
-	}).(pulumi.StringOutput)
-}
-
-// Positional parameters for the operation.
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput) Params() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput {
-	return o.ApplyT(func(v GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupCondition) []GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParam {
-		return v.Params
-	}).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput)
-}
-
-// The reference this condition tests.
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput) Subject() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupCondition) string {
-		return v.Subject
-	}).(pulumi.StringOutput)
-}
-
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupCondition)(nil)).Elem()
-}
-
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput {
-	return o
-}
-
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutputWithContext(ctx context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput {
-	return o
-}
-
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput) Index(i pulumi.IntInput) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupCondition {
-		return vs[0].([]GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupCondition)[vs[1].(int)]
-	}).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput)
-}
-
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParam struct {
-	// Several values, spelled out. Needed when they mix fixed values and references.
-	ArrayValues []GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayValue `pulumi:"arrayValues"`
-	// The name of a namedExpression in this resource, whose result becomes the value.
-	ExpressionRef string `pulumi:"expressionRef"`
-	// One value, spelled out. `valueLiteral` and `valueReference` are shorthand for this.
-	Value GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamValue `pulumi:"value"`
-	// A fixed value. A catalog entry ID is a literal, not a reference.
-	ValueLiteral string `pulumi:"valueLiteral"`
-	// A reference into the scope, such as `payload.team`.
-	ValueReference string `pulumi:"valueReference"`
-	// Several fixed values. For a mix of fixed values and references, use array_value.
-	Values []string `pulumi:"values"`
-}
-
-// GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamInput is an input type that accepts GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArgs and GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput values.
-// You can construct a concrete instance of `GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamInput` via:
-//
-//	GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArgs{...}
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamInput interface {
-	pulumi.Input
-
-	ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput
-	ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutputWithContext(context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput
-}
-
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArgs struct {
-	// Several values, spelled out. Needed when they mix fixed values and references.
-	ArrayValues GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayValueArrayInput `pulumi:"arrayValues"`
-	// The name of a namedExpression in this resource, whose result becomes the value.
-	ExpressionRef pulumi.StringInput `pulumi:"expressionRef"`
-	// One value, spelled out. `valueLiteral` and `valueReference` are shorthand for this.
-	Value GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamValueInput `pulumi:"value"`
-	// A fixed value. A catalog entry ID is a literal, not a reference.
-	ValueLiteral pulumi.StringInput `pulumi:"valueLiteral"`
-	// A reference into the scope, such as `payload.team`.
-	ValueReference pulumi.StringInput `pulumi:"valueReference"`
-	// Several fixed values. For a mix of fixed values and references, use array_value.
-	Values pulumi.StringArrayInput `pulumi:"values"`
-}
-
-func (GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParam)(nil)).Elem()
-}
-
-func (i GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArgs) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput {
-	return i.ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutputWithContext(context.Background())
-}
-
-func (i GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArgs) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutputWithContext(ctx context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput)
-}
-
-// GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayInput is an input type that accepts GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArray and GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput values.
-// You can construct a concrete instance of `GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayInput` via:
-//
-//	GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArray{ GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArgs{...} }
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayInput interface {
-	pulumi.Input
-
-	ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput
-	ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutputWithContext(context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput
-}
-
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArray []GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamInput
-
-func (GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParam)(nil)).Elem()
-}
-
-func (i GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArray) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput {
-	return i.ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutputWithContext(context.Background())
-}
-
-func (i GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArray) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutputWithContext(ctx context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput)
-}
-
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput struct{ *pulumi.OutputState }
-
-func (GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParam)(nil)).Elem()
-}
-
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput {
-	return o
-}
-
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutputWithContext(ctx context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput {
-	return o
-}
-
-// Several values, spelled out. Needed when they mix fixed values and references.
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput) ArrayValues() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayValueArrayOutput {
-	return o.ApplyT(func(v GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParam) []GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayValue {
-		return v.ArrayValues
-	}).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayValueArrayOutput)
-}
-
-// The name of a namedExpression in this resource, whose result becomes the value.
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput) ExpressionRef() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParam) string {
-		return v.ExpressionRef
-	}).(pulumi.StringOutput)
-}
-
-// One value, spelled out. `valueLiteral` and `valueReference` are shorthand for this.
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput) Value() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamValueOutput {
-	return o.ApplyT(func(v GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParam) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamValue {
-		return v.Value
-	}).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamValueOutput)
-}
-
-// A fixed value. A catalog entry ID is a literal, not a reference.
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput) ValueLiteral() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParam) string {
-		return v.ValueLiteral
-	}).(pulumi.StringOutput)
-}
-
-// A reference into the scope, such as `payload.team`.
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput) ValueReference() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParam) string {
-		return v.ValueReference
-	}).(pulumi.StringOutput)
-}
-
-// Several fixed values. For a mix of fixed values and references, use array_value.
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput) Values() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParam) []string {
-		return v.Values
-	}).(pulumi.StringArrayOutput)
-}
-
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParam)(nil)).Elem()
-}
-
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput {
-	return o
-}
-
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutputWithContext(ctx context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput {
-	return o
-}
-
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput) Index(i pulumi.IntInput) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParam {
-		return vs[0].([]GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParam)[vs[1].(int)]
-	}).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*EscalationPathTemplateExpressionOperationBranchesBranchResultInput)(nil)).Elem(), EscalationPathTemplateExpressionOperationBranchesBranchResultArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EscalationPathTemplateExpressionOperationBranchesBranchResultArrayValueInput)(nil)).Elem(), EscalationPathTemplateExpressionOperationBranchesBranchResultArrayValueArgs{})
@@ -63290,8 +63342,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyFollowUpRequirementConditionParamBindingValuePtrInput)(nil)).Elem(), PolicyFollowUpRequirementConditionParamBindingValueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyOnCallReadinessInput)(nil)).Elem(), PolicyOnCallReadinessArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyOnCallReadinessPtrInput)(nil)).Elem(), PolicyOnCallReadinessArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyOnCallReadinessHighInterruptionLevelInput)(nil)).Elem(), PolicyOnCallReadinessHighInterruptionLevelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyOnCallReadinessHighInterruptionLevelArrayInput)(nil)).Elem(), PolicyOnCallReadinessHighInterruptionLevelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyOnCallReadinessHighUrgencyInput)(nil)).Elem(), PolicyOnCallReadinessHighUrgencyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyOnCallReadinessHighUrgencyArrayInput)(nil)).Elem(), PolicyOnCallReadinessHighUrgencyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyOnCallReadinessLowInterruptionLevelInput)(nil)).Elem(), PolicyOnCallReadinessLowInterruptionLevelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyOnCallReadinessLowInterruptionLevelArrayInput)(nil)).Elem(), PolicyOnCallReadinessLowInterruptionLevelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyOnCallReadinessLowUrgencyInput)(nil)).Elem(), PolicyOnCallReadinessLowUrgencyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyOnCallReadinessLowUrgencyArrayInput)(nil)).Elem(), PolicyOnCallReadinessLowUrgencyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyPostMortemInput)(nil)).Elem(), PolicyPostMortemArgs{})
@@ -63765,10 +63821,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionArrayInput)(nil)).Elem(), GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupInput)(nil)).Elem(), GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayInput)(nil)).Elem(), GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionInput)(nil)).Elem(), GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayInput)(nil)).Elem(), GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamInput)(nil)).Elem(), GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayInput)(nil)).Elem(), GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArray{})
 	pulumi.RegisterOutputType(EscalationPathTemplateExpressionOperationBranchesBranchResultOutput{})
 	pulumi.RegisterOutputType(EscalationPathTemplateExpressionOperationBranchesBranchResultArrayValueOutput{})
 	pulumi.RegisterOutputType(EscalationPathTemplateExpressionOperationBranchesBranchResultArrayValueArrayOutput{})
@@ -64198,8 +64250,12 @@ func init() {
 	pulumi.RegisterOutputType(PolicyFollowUpRequirementConditionParamBindingValuePtrOutput{})
 	pulumi.RegisterOutputType(PolicyOnCallReadinessOutput{})
 	pulumi.RegisterOutputType(PolicyOnCallReadinessPtrOutput{})
+	pulumi.RegisterOutputType(PolicyOnCallReadinessHighInterruptionLevelOutput{})
+	pulumi.RegisterOutputType(PolicyOnCallReadinessHighInterruptionLevelArrayOutput{})
 	pulumi.RegisterOutputType(PolicyOnCallReadinessHighUrgencyOutput{})
 	pulumi.RegisterOutputType(PolicyOnCallReadinessHighUrgencyArrayOutput{})
+	pulumi.RegisterOutputType(PolicyOnCallReadinessLowInterruptionLevelOutput{})
+	pulumi.RegisterOutputType(PolicyOnCallReadinessLowInterruptionLevelArrayOutput{})
 	pulumi.RegisterOutputType(PolicyOnCallReadinessLowUrgencyOutput{})
 	pulumi.RegisterOutputType(PolicyOnCallReadinessLowUrgencyArrayOutput{})
 	pulumi.RegisterOutputType(PolicyPostMortemOutput{})
@@ -64673,8 +64729,4 @@ func init() {
 	pulumi.RegisterOutputType(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput{})
 	pulumi.RegisterOutputType(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput{})
-	pulumi.RegisterOutputType(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput{})
-	pulumi.RegisterOutputType(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput{})
-	pulumi.RegisterOutputType(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput{})
-	pulumi.RegisterOutputType(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArrayOutput{})
 }

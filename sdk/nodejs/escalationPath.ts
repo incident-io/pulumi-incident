@@ -13,6 +13,21 @@ import * as utilities from "./utilities";
  *
  * We'd generally recommend building escalation paths in our [web dashboard](https://app.incident.io/~/on-call/escalation-paths) and using the 'Export' flow to generate your Terraform.
  *
+ * ## Deprecation of escalation priority and notification urgency
+ *
+ * Priority on escalations has been replaced with escalation urgency, and notification urgency
+ * has been renamed to interruption level. Accordingly, `priorityOneOf` on branches and
+ * (notification) `urgency` on targets have been deprecated.
+ *
+ * Replace `priorityOneOf` with `urgencyOneOf` on branches. Any priorities created
+ * before the switch to escalation urgency will have a corresponding urgency with the same ID.
+ *
+ * Replace (notification) `urgency` on targets with `interruptionLevel`. It accepts the
+ * same `high` / `low` values.
+ *
+ * The above changes must be applied to each escalation path or template all at once, a path or
+ * template which mixes them will be rejected.
+ *
  * ## Upgrading from v6
  *
  * Before v7 this resource nested a branch's nodes inside it, as `if_else.then_path` and
@@ -57,21 +72,24 @@ import * as utilities from "./utilities";
  * // A last resort path, which the path below hands over to out of hours.
  * const fallback = new incident.EscalationPath("fallback", {
  *     name: "Fallback",
- *     path: [{
- *         type: "level",
- *         level: {
- *             targets: [{
- *                 type: "user",
- *                 id: onCall.then(onCall => onCall.id),
- *                 urgency: "high",
+ *     start: "main",
+ *     sequences: {
+ *         main: {
+ *             nodes: [{
+ *                 level: {
+ *                     targets: [{
+ *                         type: "user",
+ *                         id: onCall.then(onCall => onCall.id),
+ *                         interruptionLevel: "high",
+ *                     }],
+ *                     timeToAckSeconds: 300,
+ *                 },
  *             }],
- *             timeToAckSeconds: 300,
  *         },
- *     }],
+ *     },
  * });
- * // The same escalation path as the incident_escalation_path example, written as a
- * // flat map of sequences: if in working hours, page with high urgency; otherwise
- * // page with low urgency.
+ * // An escalation path written as a flat map of sequences: if in working hours, page
+ * // with a high interruption level; otherwise page with a low one.
  * const urgentSupport = new incident.EscalationPath("urgent_support", {
  *     name: "Urgent support",
  *     start: "main",
@@ -95,7 +113,7 @@ import * as utilities from "./utilities";
  *                         targets: [{
  *                             type: "user",
  *                             id: onCall.then(onCall => onCall.id),
- *                             urgency: "high",
+ *                             interruptionLevel: "high",
  *                         }],
  *                         timeToAckSeconds: 300,
  *                     },
@@ -120,7 +138,7 @@ import * as utilities from "./utilities";
  *                         targets: [{
  *                             type: "user",
  *                             id: onCall.then(onCall => onCall.id),
- *                             urgency: "low",
+ *                             interruptionLevel: "low",
  *                         }],
  *                         timeToAckSeconds: 300,
  *                     },

@@ -65468,9 +65468,13 @@ func (o EscalationPathBetaSequencesNodeBranchPtrOutput) Then() pulumi.StringPtrO
 }
 
 type EscalationPathBetaSequencesNodeBranchIf struct {
-	// Alert priority ids, met when the escalation came in at one of them.
+	// Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgencyOneOf` instead.
+	//
+	// Deprecated: Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priorityOneOf with urgency_one_of. Change every target and branch in the escalation path at the same time.
 	PriorityOneOfs []string `pulumi:"priorityOneOfs"`
-	// The `id` of one of this escalation path's `workingHours`, met while those hours are active.
+	// Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+	UrgencyOneOfs []string `pulumi:"urgencyOneOfs"`
+	// Branch on working hours. This condition will be met when the working hours this ID refers to are active.
 	WorkingHoursActive *string `pulumi:"workingHoursActive"`
 }
 
@@ -65486,9 +65490,13 @@ type EscalationPathBetaSequencesNodeBranchIfInput interface {
 }
 
 type EscalationPathBetaSequencesNodeBranchIfArgs struct {
-	// Alert priority ids, met when the escalation came in at one of them.
+	// Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgencyOneOf` instead.
+	//
+	// Deprecated: Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priorityOneOf with urgency_one_of. Change every target and branch in the escalation path at the same time.
 	PriorityOneOfs pulumi.StringArrayInput `pulumi:"priorityOneOfs"`
-	// The `id` of one of this escalation path's `workingHours`, met while those hours are active.
+	// Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+	UrgencyOneOfs pulumi.StringArrayInput `pulumi:"urgencyOneOfs"`
+	// Branch on working hours. This condition will be met when the working hours this ID refers to are active.
 	WorkingHoursActive pulumi.StringPtrInput `pulumi:"workingHoursActive"`
 }
 
@@ -65569,12 +65577,19 @@ func (o EscalationPathBetaSequencesNodeBranchIfOutput) ToEscalationPathBetaSeque
 	}).(EscalationPathBetaSequencesNodeBranchIfPtrOutput)
 }
 
-// Alert priority ids, met when the escalation came in at one of them.
+// Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgencyOneOf` instead.
+//
+// Deprecated: Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priorityOneOf with urgency_one_of. Change every target and branch in the escalation path at the same time.
 func (o EscalationPathBetaSequencesNodeBranchIfOutput) PriorityOneOfs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v EscalationPathBetaSequencesNodeBranchIf) []string { return v.PriorityOneOfs }).(pulumi.StringArrayOutput)
 }
 
-// The `id` of one of this escalation path's `workingHours`, met while those hours are active.
+// Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+func (o EscalationPathBetaSequencesNodeBranchIfOutput) UrgencyOneOfs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v EscalationPathBetaSequencesNodeBranchIf) []string { return v.UrgencyOneOfs }).(pulumi.StringArrayOutput)
+}
+
+// Branch on working hours. This condition will be met when the working hours this ID refers to are active.
 func (o EscalationPathBetaSequencesNodeBranchIfOutput) WorkingHoursActive() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPathBetaSequencesNodeBranchIf) *string { return v.WorkingHoursActive }).(pulumi.StringPtrOutput)
 }
@@ -65603,7 +65618,9 @@ func (o EscalationPathBetaSequencesNodeBranchIfPtrOutput) Elem() EscalationPathB
 	}).(EscalationPathBetaSequencesNodeBranchIfOutput)
 }
 
-// Alert priority ids, met when the escalation came in at one of them.
+// Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgencyOneOf` instead.
+//
+// Deprecated: Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priorityOneOf with urgency_one_of. Change every target and branch in the escalation path at the same time.
 func (o EscalationPathBetaSequencesNodeBranchIfPtrOutput) PriorityOneOfs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *EscalationPathBetaSequencesNodeBranchIf) []string {
 		if v == nil {
@@ -65613,7 +65630,17 @@ func (o EscalationPathBetaSequencesNodeBranchIfPtrOutput) PriorityOneOfs() pulum
 	}).(pulumi.StringArrayOutput)
 }
 
-// The `id` of one of this escalation path's `workingHours`, met while those hours are active.
+// Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+func (o EscalationPathBetaSequencesNodeBranchIfPtrOutput) UrgencyOneOfs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *EscalationPathBetaSequencesNodeBranchIf) []string {
+		if v == nil {
+			return nil
+		}
+		return v.UrgencyOneOfs
+	}).(pulumi.StringArrayOutput)
+}
+
+// Branch on working hours. This condition will be met when the working hours this ID refers to are active.
 func (o EscalationPathBetaSequencesNodeBranchIfPtrOutput) WorkingHoursActive() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EscalationPathBetaSequencesNodeBranchIf) *string {
 		if v == nil {
@@ -66499,14 +66526,18 @@ func (o EscalationPathBetaSequencesNodeLevelRoundRobinConfigPtrOutput) RotateAft
 type EscalationPathBetaSequencesNodeLevelTarget struct {
 	// Uniquely identifies an entity of this type
 	Id string `pulumi:"id"`
+	// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+	InterruptionLevel *string `pulumi:"interruptionLevel"`
 	// Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 	ScheduleMode *string `pulumi:"scheduleMode"`
 	// For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
 	SelectedRotaId *string `pulumi:"selectedRotaId"`
 	// Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slackChannel`, `msteamsChannel`.
 	Type string `pulumi:"type"`
-	// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-	Urgency string `pulumi:"urgency"`
+	// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+	//
+	// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+	Urgency *string `pulumi:"urgency"`
 }
 
 // EscalationPathBetaSequencesNodeLevelTargetInput is an input type that accepts EscalationPathBetaSequencesNodeLevelTargetArgs and EscalationPathBetaSequencesNodeLevelTargetOutput values.
@@ -66523,14 +66554,18 @@ type EscalationPathBetaSequencesNodeLevelTargetInput interface {
 type EscalationPathBetaSequencesNodeLevelTargetArgs struct {
 	// Uniquely identifies an entity of this type
 	Id pulumi.StringInput `pulumi:"id"`
+	// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+	InterruptionLevel pulumi.StringPtrInput `pulumi:"interruptionLevel"`
 	// Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 	ScheduleMode pulumi.StringPtrInput `pulumi:"scheduleMode"`
 	// For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
 	SelectedRotaId pulumi.StringPtrInput `pulumi:"selectedRotaId"`
 	// Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slackChannel`, `msteamsChannel`.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-	Urgency pulumi.StringInput `pulumi:"urgency"`
+	// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+	//
+	// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+	Urgency pulumi.StringPtrInput `pulumi:"urgency"`
 }
 
 func (EscalationPathBetaSequencesNodeLevelTargetArgs) ElementType() reflect.Type {
@@ -66589,6 +66624,11 @@ func (o EscalationPathBetaSequencesNodeLevelTargetOutput) Id() pulumi.StringOutp
 	return o.ApplyT(func(v EscalationPathBetaSequencesNodeLevelTarget) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+func (o EscalationPathBetaSequencesNodeLevelTargetOutput) InterruptionLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EscalationPathBetaSequencesNodeLevelTarget) *string { return v.InterruptionLevel }).(pulumi.StringPtrOutput)
+}
+
 // Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 func (o EscalationPathBetaSequencesNodeLevelTargetOutput) ScheduleMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPathBetaSequencesNodeLevelTarget) *string { return v.ScheduleMode }).(pulumi.StringPtrOutput)
@@ -66604,9 +66644,11 @@ func (o EscalationPathBetaSequencesNodeLevelTargetOutput) Type() pulumi.StringOu
 	return o.ApplyT(func(v EscalationPathBetaSequencesNodeLevelTarget) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-func (o EscalationPathBetaSequencesNodeLevelTargetOutput) Urgency() pulumi.StringOutput {
-	return o.ApplyT(func(v EscalationPathBetaSequencesNodeLevelTarget) string { return v.Urgency }).(pulumi.StringOutput)
+// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+//
+// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+func (o EscalationPathBetaSequencesNodeLevelTargetOutput) Urgency() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EscalationPathBetaSequencesNodeLevelTarget) *string { return v.Urgency }).(pulumi.StringPtrOutput)
 }
 
 type EscalationPathBetaSequencesNodeLevelTargetArrayOutput struct{ *pulumi.OutputState }
@@ -66986,14 +67028,18 @@ func (o EscalationPathBetaSequencesNodeNotifyChannelPtrOutput) TimeToAckWeekdayI
 type EscalationPathBetaSequencesNodeNotifyChannelTarget struct {
 	// Uniquely identifies an entity of this type
 	Id string `pulumi:"id"`
+	// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+	InterruptionLevel *string `pulumi:"interruptionLevel"`
 	// Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 	ScheduleMode *string `pulumi:"scheduleMode"`
 	// For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
 	SelectedRotaId *string `pulumi:"selectedRotaId"`
 	// Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slackChannel`, `msteamsChannel`.
 	Type string `pulumi:"type"`
-	// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-	Urgency string `pulumi:"urgency"`
+	// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+	//
+	// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+	Urgency *string `pulumi:"urgency"`
 }
 
 // EscalationPathBetaSequencesNodeNotifyChannelTargetInput is an input type that accepts EscalationPathBetaSequencesNodeNotifyChannelTargetArgs and EscalationPathBetaSequencesNodeNotifyChannelTargetOutput values.
@@ -67010,14 +67056,18 @@ type EscalationPathBetaSequencesNodeNotifyChannelTargetInput interface {
 type EscalationPathBetaSequencesNodeNotifyChannelTargetArgs struct {
 	// Uniquely identifies an entity of this type
 	Id pulumi.StringInput `pulumi:"id"`
+	// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+	InterruptionLevel pulumi.StringPtrInput `pulumi:"interruptionLevel"`
 	// Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 	ScheduleMode pulumi.StringPtrInput `pulumi:"scheduleMode"`
 	// For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
 	SelectedRotaId pulumi.StringPtrInput `pulumi:"selectedRotaId"`
 	// Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slackChannel`, `msteamsChannel`.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-	Urgency pulumi.StringInput `pulumi:"urgency"`
+	// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+	//
+	// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+	Urgency pulumi.StringPtrInput `pulumi:"urgency"`
 }
 
 func (EscalationPathBetaSequencesNodeNotifyChannelTargetArgs) ElementType() reflect.Type {
@@ -67076,6 +67126,11 @@ func (o EscalationPathBetaSequencesNodeNotifyChannelTargetOutput) Id() pulumi.St
 	return o.ApplyT(func(v EscalationPathBetaSequencesNodeNotifyChannelTarget) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+func (o EscalationPathBetaSequencesNodeNotifyChannelTargetOutput) InterruptionLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EscalationPathBetaSequencesNodeNotifyChannelTarget) *string { return v.InterruptionLevel }).(pulumi.StringPtrOutput)
+}
+
 // Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 func (o EscalationPathBetaSequencesNodeNotifyChannelTargetOutput) ScheduleMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPathBetaSequencesNodeNotifyChannelTarget) *string { return v.ScheduleMode }).(pulumi.StringPtrOutput)
@@ -67091,9 +67146,11 @@ func (o EscalationPathBetaSequencesNodeNotifyChannelTargetOutput) Type() pulumi.
 	return o.ApplyT(func(v EscalationPathBetaSequencesNodeNotifyChannelTarget) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-func (o EscalationPathBetaSequencesNodeNotifyChannelTargetOutput) Urgency() pulumi.StringOutput {
-	return o.ApplyT(func(v EscalationPathBetaSequencesNodeNotifyChannelTarget) string { return v.Urgency }).(pulumi.StringOutput)
+// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+//
+// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+func (o EscalationPathBetaSequencesNodeNotifyChannelTargetOutput) Urgency() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EscalationPathBetaSequencesNodeNotifyChannelTarget) *string { return v.Urgency }).(pulumi.StringPtrOutput)
 }
 
 type EscalationPathBetaSequencesNodeNotifyChannelTargetArrayOutput struct{ *pulumi.OutputState }
@@ -68331,9 +68388,13 @@ func (o EscalationPathSequencesNodeBranchPtrOutput) Then() pulumi.StringPtrOutpu
 }
 
 type EscalationPathSequencesNodeBranchIf struct {
-	// Alert priority ids, met when the escalation came in at one of them.
+	// Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgencyOneOf` instead.
+	//
+	// Deprecated: Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priorityOneOf with urgency_one_of. Change every target and branch in the escalation path at the same time.
 	PriorityOneOfs []string `pulumi:"priorityOneOfs"`
-	// The `id` of one of this escalation path's `workingHours`, met while those hours are active.
+	// Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+	UrgencyOneOfs []string `pulumi:"urgencyOneOfs"`
+	// Branch on working hours. This condition will be met when the working hours this ID refers to are active.
 	WorkingHoursActive *string `pulumi:"workingHoursActive"`
 }
 
@@ -68349,9 +68410,13 @@ type EscalationPathSequencesNodeBranchIfInput interface {
 }
 
 type EscalationPathSequencesNodeBranchIfArgs struct {
-	// Alert priority ids, met when the escalation came in at one of them.
+	// Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgencyOneOf` instead.
+	//
+	// Deprecated: Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priorityOneOf with urgency_one_of. Change every target and branch in the escalation path at the same time.
 	PriorityOneOfs pulumi.StringArrayInput `pulumi:"priorityOneOfs"`
-	// The `id` of one of this escalation path's `workingHours`, met while those hours are active.
+	// Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+	UrgencyOneOfs pulumi.StringArrayInput `pulumi:"urgencyOneOfs"`
+	// Branch on working hours. This condition will be met when the working hours this ID refers to are active.
 	WorkingHoursActive pulumi.StringPtrInput `pulumi:"workingHoursActive"`
 }
 
@@ -68432,12 +68497,19 @@ func (o EscalationPathSequencesNodeBranchIfOutput) ToEscalationPathSequencesNode
 	}).(EscalationPathSequencesNodeBranchIfPtrOutput)
 }
 
-// Alert priority ids, met when the escalation came in at one of them.
+// Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgencyOneOf` instead.
+//
+// Deprecated: Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priorityOneOf with urgency_one_of. Change every target and branch in the escalation path at the same time.
 func (o EscalationPathSequencesNodeBranchIfOutput) PriorityOneOfs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v EscalationPathSequencesNodeBranchIf) []string { return v.PriorityOneOfs }).(pulumi.StringArrayOutput)
 }
 
-// The `id` of one of this escalation path's `workingHours`, met while those hours are active.
+// Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+func (o EscalationPathSequencesNodeBranchIfOutput) UrgencyOneOfs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v EscalationPathSequencesNodeBranchIf) []string { return v.UrgencyOneOfs }).(pulumi.StringArrayOutput)
+}
+
+// Branch on working hours. This condition will be met when the working hours this ID refers to are active.
 func (o EscalationPathSequencesNodeBranchIfOutput) WorkingHoursActive() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPathSequencesNodeBranchIf) *string { return v.WorkingHoursActive }).(pulumi.StringPtrOutput)
 }
@@ -68466,7 +68538,9 @@ func (o EscalationPathSequencesNodeBranchIfPtrOutput) Elem() EscalationPathSeque
 	}).(EscalationPathSequencesNodeBranchIfOutput)
 }
 
-// Alert priority ids, met when the escalation came in at one of them.
+// Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgencyOneOf` instead.
+//
+// Deprecated: Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priorityOneOf with urgency_one_of. Change every target and branch in the escalation path at the same time.
 func (o EscalationPathSequencesNodeBranchIfPtrOutput) PriorityOneOfs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *EscalationPathSequencesNodeBranchIf) []string {
 		if v == nil {
@@ -68476,7 +68550,17 @@ func (o EscalationPathSequencesNodeBranchIfPtrOutput) PriorityOneOfs() pulumi.St
 	}).(pulumi.StringArrayOutput)
 }
 
-// The `id` of one of this escalation path's `workingHours`, met while those hours are active.
+// Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+func (o EscalationPathSequencesNodeBranchIfPtrOutput) UrgencyOneOfs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *EscalationPathSequencesNodeBranchIf) []string {
+		if v == nil {
+			return nil
+		}
+		return v.UrgencyOneOfs
+	}).(pulumi.StringArrayOutput)
+}
+
+// Branch on working hours. This condition will be met when the working hours this ID refers to are active.
 func (o EscalationPathSequencesNodeBranchIfPtrOutput) WorkingHoursActive() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EscalationPathSequencesNodeBranchIf) *string {
 		if v == nil {
@@ -69360,14 +69444,18 @@ func (o EscalationPathSequencesNodeLevelRoundRobinConfigPtrOutput) RotateAfterSe
 type EscalationPathSequencesNodeLevelTarget struct {
 	// Uniquely identifies an entity of this type
 	Id string `pulumi:"id"`
+	// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+	InterruptionLevel *string `pulumi:"interruptionLevel"`
 	// Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 	ScheduleMode *string `pulumi:"scheduleMode"`
 	// For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
 	SelectedRotaId *string `pulumi:"selectedRotaId"`
 	// Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slackChannel`, `msteamsChannel`.
 	Type string `pulumi:"type"`
-	// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-	Urgency string `pulumi:"urgency"`
+	// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+	//
+	// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+	Urgency *string `pulumi:"urgency"`
 }
 
 // EscalationPathSequencesNodeLevelTargetInput is an input type that accepts EscalationPathSequencesNodeLevelTargetArgs and EscalationPathSequencesNodeLevelTargetOutput values.
@@ -69384,14 +69472,18 @@ type EscalationPathSequencesNodeLevelTargetInput interface {
 type EscalationPathSequencesNodeLevelTargetArgs struct {
 	// Uniquely identifies an entity of this type
 	Id pulumi.StringInput `pulumi:"id"`
+	// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+	InterruptionLevel pulumi.StringPtrInput `pulumi:"interruptionLevel"`
 	// Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 	ScheduleMode pulumi.StringPtrInput `pulumi:"scheduleMode"`
 	// For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
 	SelectedRotaId pulumi.StringPtrInput `pulumi:"selectedRotaId"`
 	// Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slackChannel`, `msteamsChannel`.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-	Urgency pulumi.StringInput `pulumi:"urgency"`
+	// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+	//
+	// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+	Urgency pulumi.StringPtrInput `pulumi:"urgency"`
 }
 
 func (EscalationPathSequencesNodeLevelTargetArgs) ElementType() reflect.Type {
@@ -69450,6 +69542,11 @@ func (o EscalationPathSequencesNodeLevelTargetOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v EscalationPathSequencesNodeLevelTarget) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+func (o EscalationPathSequencesNodeLevelTargetOutput) InterruptionLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EscalationPathSequencesNodeLevelTarget) *string { return v.InterruptionLevel }).(pulumi.StringPtrOutput)
+}
+
 // Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 func (o EscalationPathSequencesNodeLevelTargetOutput) ScheduleMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPathSequencesNodeLevelTarget) *string { return v.ScheduleMode }).(pulumi.StringPtrOutput)
@@ -69465,9 +69562,11 @@ func (o EscalationPathSequencesNodeLevelTargetOutput) Type() pulumi.StringOutput
 	return o.ApplyT(func(v EscalationPathSequencesNodeLevelTarget) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-func (o EscalationPathSequencesNodeLevelTargetOutput) Urgency() pulumi.StringOutput {
-	return o.ApplyT(func(v EscalationPathSequencesNodeLevelTarget) string { return v.Urgency }).(pulumi.StringOutput)
+// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+//
+// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+func (o EscalationPathSequencesNodeLevelTargetOutput) Urgency() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EscalationPathSequencesNodeLevelTarget) *string { return v.Urgency }).(pulumi.StringPtrOutput)
 }
 
 type EscalationPathSequencesNodeLevelTargetArrayOutput struct{ *pulumi.OutputState }
@@ -69845,14 +69944,18 @@ func (o EscalationPathSequencesNodeNotifyChannelPtrOutput) TimeToAckWeekdayInter
 type EscalationPathSequencesNodeNotifyChannelTarget struct {
 	// Uniquely identifies an entity of this type
 	Id string `pulumi:"id"`
+	// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+	InterruptionLevel *string `pulumi:"interruptionLevel"`
 	// Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 	ScheduleMode *string `pulumi:"scheduleMode"`
 	// For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
 	SelectedRotaId *string `pulumi:"selectedRotaId"`
 	// Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slackChannel`, `msteamsChannel`.
 	Type string `pulumi:"type"`
-	// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-	Urgency string `pulumi:"urgency"`
+	// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+	//
+	// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+	Urgency *string `pulumi:"urgency"`
 }
 
 // EscalationPathSequencesNodeNotifyChannelTargetInput is an input type that accepts EscalationPathSequencesNodeNotifyChannelTargetArgs and EscalationPathSequencesNodeNotifyChannelTargetOutput values.
@@ -69869,14 +69972,18 @@ type EscalationPathSequencesNodeNotifyChannelTargetInput interface {
 type EscalationPathSequencesNodeNotifyChannelTargetArgs struct {
 	// Uniquely identifies an entity of this type
 	Id pulumi.StringInput `pulumi:"id"`
+	// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+	InterruptionLevel pulumi.StringPtrInput `pulumi:"interruptionLevel"`
 	// Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 	ScheduleMode pulumi.StringPtrInput `pulumi:"scheduleMode"`
 	// For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
 	SelectedRotaId pulumi.StringPtrInput `pulumi:"selectedRotaId"`
 	// Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slackChannel`, `msteamsChannel`.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-	Urgency pulumi.StringInput `pulumi:"urgency"`
+	// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+	//
+	// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+	Urgency pulumi.StringPtrInput `pulumi:"urgency"`
 }
 
 func (EscalationPathSequencesNodeNotifyChannelTargetArgs) ElementType() reflect.Type {
@@ -69935,6 +70042,11 @@ func (o EscalationPathSequencesNodeNotifyChannelTargetOutput) Id() pulumi.String
 	return o.ApplyT(func(v EscalationPathSequencesNodeNotifyChannelTarget) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+func (o EscalationPathSequencesNodeNotifyChannelTargetOutput) InterruptionLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EscalationPathSequencesNodeNotifyChannelTarget) *string { return v.InterruptionLevel }).(pulumi.StringPtrOutput)
+}
+
 // Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
 func (o EscalationPathSequencesNodeNotifyChannelTargetOutput) ScheduleMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPathSequencesNodeNotifyChannelTarget) *string { return v.ScheduleMode }).(pulumi.StringPtrOutput)
@@ -69950,9 +70062,11 @@ func (o EscalationPathSequencesNodeNotifyChannelTargetOutput) Type() pulumi.Stri
 	return o.ApplyT(func(v EscalationPathSequencesNodeNotifyChannelTarget) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-func (o EscalationPathSequencesNodeNotifyChannelTargetOutput) Urgency() pulumi.StringOutput {
-	return o.ApplyT(func(v EscalationPathSequencesNodeNotifyChannelTarget) string { return v.Urgency }).(pulumi.StringOutput)
+// Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+//
+// Deprecated: Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
+func (o EscalationPathSequencesNodeNotifyChannelTargetOutput) Urgency() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EscalationPathSequencesNodeNotifyChannelTarget) *string { return v.Urgency }).(pulumi.StringPtrOutput)
 }
 
 type EscalationPathSequencesNodeNotifyChannelTargetArrayOutput struct{ *pulumi.OutputState }

@@ -22,6 +22,14 @@ import (
 // config, and so on. `vacationConflict` and `shiftConflict` policies have no
 // configuration of their own, so their blocks are empty objects.
 //
+// ## Deprecation of notification urgency
+//
+// Notification urgency has been renamed to interruption level. Accordingly, `highUrgency` and
+// `lowUrgency` in `onCallReadiness` have been deprecated.
+//
+// Replace `highUrgency` with `highInterruptionLevel`, and `lowUrgency` with
+// `lowInterruptionLevel`. They take the same rules.
+//
 // ## Example - Require a post-mortem within five working days
 //
 // ```go
@@ -385,8 +393,8 @@ import (
 //					},
 //				},
 //				OnCallReadiness: &incident.PolicyOnCallReadinessArgs{
-//					HighUrgencies: incident.PolicyOnCallReadinessHighUrgencyArray{
-//						&incident.PolicyOnCallReadinessHighUrgencyArgs{
+//					HighInterruptionLevels: incident.PolicyOnCallReadinessHighInterruptionLevelArray{
+//						&incident.PolicyOnCallReadinessHighInterruptionLevelArgs{
 //							MethodTypes: pulumi.StringArray{
 //								pulumi.String("phone"),
 //								pulumi.String("sms"),
@@ -394,8 +402,8 @@ import (
 //							MaxDelaySeconds: pulumi.Int(300),
 //						},
 //					},
-//					LowUrgencies: incident.PolicyOnCallReadinessLowUrgencyArray{
-//						&incident.PolicyOnCallReadinessLowUrgencyArgs{
+//					LowInterruptionLevels: incident.PolicyOnCallReadinessLowInterruptionLevelArray{
+//						&incident.PolicyOnCallReadinessLowInterruptionLevelArgs{
 //							MethodTypes: pulumi.StringArray{
 //								pulumi.String("email"),
 //							},

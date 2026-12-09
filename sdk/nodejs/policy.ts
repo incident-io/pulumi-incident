@@ -17,6 +17,14 @@ import * as utilities from "./utilities";
  * config, and so on. `vacationConflict` and `shiftConflict` policies have no
  * configuration of their own, so their blocks are empty objects.
  *
+ * ## Deprecation of notification urgency
+ *
+ * Notification urgency has been renamed to interruption level. Accordingly, `highUrgency` and
+ * `lowUrgency` in `onCallReadiness` have been deprecated.
+ *
+ * Replace `highUrgency` with `highInterruptionLevel`, and `lowUrgency` with
+ * `lowInterruptionLevel`. They take the same rules.
+ *
  * ## Example - Require a post-mortem within five working days
  *
  * ```typescript
@@ -247,14 +255,14 @@ import * as utilities from "./utilities";
  *         },
  *     },
  *     onCallReadiness: {
- *         highUrgencies: [{
+ *         highInterruptionLevels: [{
  *             methodTypes: [
  *                 "phone",
  *                 "sms",
  *             ],
  *             maxDelaySeconds: 300,
  *         }],
- *         lowUrgencies: [{
+ *         lowInterruptionLevels: [{
  *             methodTypes: ["email"],
  *             maxDelaySeconds: 900,
  *         }],

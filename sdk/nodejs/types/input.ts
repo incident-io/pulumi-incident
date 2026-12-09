@@ -14087,11 +14087,17 @@ export interface EscalationPathBetaSequencesNodeBranch {
 
 export interface EscalationPathBetaSequencesNodeBranchIf {
     /**
-     * Alert priority ids, met when the escalation came in at one of them.
+     * Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgencyOneOf` instead.
+     *
+     * @deprecated Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priorityOneOf with urgency_one_of. Change every target and branch in the escalation path at the same time.
      */
     priorityOneOfs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The `id` of one of this escalation path's `workingHours`, met while those hours are active.
+     * Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+     */
+    urgencyOneOfs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Branch on working hours. This condition will be met when the working hours this ID refers to are active.
      */
     workingHoursActive?: pulumi.Input<string | undefined>;
 }
@@ -14171,6 +14177,10 @@ export interface EscalationPathBetaSequencesNodeLevelTarget {
      */
     id: pulumi.Input<string>;
     /**
+     * How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+     */
+    interruptionLevel?: pulumi.Input<string | undefined>;
+    /**
      * Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
      */
     scheduleMode?: pulumi.Input<string | undefined>;
@@ -14183,9 +14193,11 @@ export interface EscalationPathBetaSequencesNodeLevelTarget {
      */
     type: pulumi.Input<string>;
     /**
-     * The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+     * Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+     *
+     * @deprecated Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
      */
-    urgency: pulumi.Input<string>;
+    urgency?: pulumi.Input<string | undefined>;
 }
 
 export interface EscalationPathBetaSequencesNodeLoop {
@@ -14224,6 +14236,10 @@ export interface EscalationPathBetaSequencesNodeNotifyChannelTarget {
      */
     id: pulumi.Input<string>;
     /**
+     * How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+     */
+    interruptionLevel?: pulumi.Input<string | undefined>;
+    /**
      * Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
      */
     scheduleMode?: pulumi.Input<string | undefined>;
@@ -14236,9 +14252,11 @@ export interface EscalationPathBetaSequencesNodeNotifyChannelTarget {
      */
     type: pulumi.Input<string>;
     /**
-     * The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+     * Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+     *
+     * @deprecated Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
      */
-    urgency: pulumi.Input<string>;
+    urgency?: pulumi.Input<string | undefined>;
 }
 
 export interface EscalationPathBetaWorkingHour {
@@ -14378,11 +14396,17 @@ export interface EscalationPathSequencesNodeBranch {
 
 export interface EscalationPathSequencesNodeBranchIf {
     /**
-     * Alert priority ids, met when the escalation came in at one of them.
+     * Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgencyOneOf` instead.
+     *
+     * @deprecated Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priorityOneOf with urgency_one_of. Change every target and branch in the escalation path at the same time.
      */
     priorityOneOfs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The `id` of one of this escalation path's `workingHours`, met while those hours are active.
+     * Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+     */
+    urgencyOneOfs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Branch on working hours. This condition will be met when the working hours this ID refers to are active.
      */
     workingHoursActive?: pulumi.Input<string | undefined>;
 }
@@ -14462,6 +14486,10 @@ export interface EscalationPathSequencesNodeLevelTarget {
      */
     id: pulumi.Input<string>;
     /**
+     * How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+     */
+    interruptionLevel?: pulumi.Input<string | undefined>;
+    /**
      * Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
      */
     scheduleMode?: pulumi.Input<string | undefined>;
@@ -14474,9 +14502,11 @@ export interface EscalationPathSequencesNodeLevelTarget {
      */
     type: pulumi.Input<string>;
     /**
-     * The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+     * Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+     *
+     * @deprecated Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
      */
-    urgency: pulumi.Input<string>;
+    urgency?: pulumi.Input<string | undefined>;
 }
 
 export interface EscalationPathSequencesNodeLoop {
@@ -14515,6 +14545,10 @@ export interface EscalationPathSequencesNodeNotifyChannelTarget {
      */
     id: pulumi.Input<string>;
     /**
+     * How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+     */
+    interruptionLevel?: pulumi.Input<string | undefined>;
+    /**
      * Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
      */
     scheduleMode?: pulumi.Input<string | undefined>;
@@ -14527,9 +14561,11 @@ export interface EscalationPathSequencesNodeNotifyChannelTarget {
      */
     type: pulumi.Input<string>;
     /**
-     * The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+     * Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+     *
+     * @deprecated Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
      */
-    urgency: pulumi.Input<string>;
+    urgency?: pulumi.Input<string | undefined>;
 }
 
 export interface EscalationPathTemplateExpression {
@@ -15004,11 +15040,17 @@ export interface EscalationPathTemplateSequencesNodeBranch {
 
 export interface EscalationPathTemplateSequencesNodeBranchIf {
     /**
-     * Alert priority ids, met when the escalation came in at one of them.
+     * Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgencyOneOf` instead.
+     *
+     * @deprecated Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priorityOneOf with urgency_one_of. Change every target and branch in the escalation path at the same time.
      */
     priorityOneOfs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The `id` of one of this escalation path's `workingHours`, met while those hours are active.
+     * Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+     */
+    urgencyOneOfs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Branch on working hours. This condition will be met when the working hours this ID refers to are active.
      */
     workingHoursActive?: pulumi.Input<string | undefined>;
 }
@@ -15092,6 +15134,10 @@ export interface EscalationPathTemplateSequencesNodeLevelTarget {
      */
     id?: pulumi.Input<string | undefined>;
     /**
+     * How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+     */
+    interruptionLevel?: pulumi.Input<string | undefined>;
+    /**
      * Only set for schedule targets, this specifies which users to fetch from the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
      */
     scheduleMode?: pulumi.Input<string | undefined>;
@@ -15104,9 +15150,11 @@ export interface EscalationPathTemplateSequencesNodeLevelTarget {
      */
     type: pulumi.Input<string>;
     /**
-     * The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+     * Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+     *
+     * @deprecated Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
      */
-    urgency: pulumi.Input<string>;
+    urgency?: pulumi.Input<string | undefined>;
 }
 
 export interface EscalationPathTemplateSequencesNodeLevelTargetBinding {
@@ -15198,6 +15246,10 @@ export interface EscalationPathTemplateSequencesNodeNotifyChannelTarget {
      */
     id?: pulumi.Input<string | undefined>;
     /**
+     * How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+     */
+    interruptionLevel?: pulumi.Input<string | undefined>;
+    /**
      * Only set for schedule targets, this specifies which users to fetch from the schedule. Possible values are: `currentlyOnCall`, `allUsersForRota`, `allUsers`, `currentlyOnCallForRota`, `nextOnCallForRota`, `nextOnCall`.
      */
     scheduleMode?: pulumi.Input<string | undefined>;
@@ -15210,9 +15262,11 @@ export interface EscalationPathTemplateSequencesNodeNotifyChannelTarget {
      */
     type: pulumi.Input<string>;
     /**
-     * The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+     * Deprecated: notification urgency has been renamed to interruption level. Use `interruptionLevel` instead.
+     *
+     * @deprecated Notification urgency has been renamed to interruption level. Please use interruptionLevel instead. Change every target and branch in the escalation path at the same time.
      */
-    urgency: pulumi.Input<string>;
+    urgency?: pulumi.Input<string | undefined>;
 }
 
 export interface EscalationPathTemplateSequencesNodeNotifyChannelTargetBinding {
@@ -29997,16 +30051,50 @@ export interface PolicyOnCallReadiness {
      */
     enforcement?: pulumi.Input<string | undefined>;
     /**
-     * Rules that must be satisfied for high urgency notifications
+     * Rules that must be satisfied for high interruption level notifications
+     */
+    highInterruptionLevels?: pulumi.Input<pulumi.Input<inputs.PolicyOnCallReadinessHighInterruptionLevel>[] | undefined>;
+    /**
+     * Deprecated: notification urgency has been renamed to interruption level. Use `highInterruptionLevel` instead.
+     *
+     * @deprecated Notification urgency has been renamed to interruption level. Please use `highInterruptionLevel` instead.
      */
     highUrgencies?: pulumi.Input<pulumi.Input<inputs.PolicyOnCallReadinessHighUrgency>[] | undefined>;
     /**
-     * Rules that must be satisfied for low urgency notifications
+     * Rules that must be satisfied for low interruption level notifications
+     */
+    lowInterruptionLevels?: pulumi.Input<pulumi.Input<inputs.PolicyOnCallReadinessLowInterruptionLevel>[] | undefined>;
+    /**
+     * Deprecated: notification urgency has been renamed to interruption level. Use `lowInterruptionLevel` instead.
+     *
+     * @deprecated Notification urgency has been renamed to interruption level. Please use `lowInterruptionLevel` instead.
      */
     lowUrgencies?: pulumi.Input<pulumi.Input<inputs.PolicyOnCallReadinessLowUrgency>[] | undefined>;
 }
 
+export interface PolicyOnCallReadinessHighInterruptionLevel {
+    /**
+     * How quickly the method must fire to count
+     */
+    maxDelaySeconds?: pulumi.Input<number | undefined>;
+    /**
+     * The notification methods that satisfy this rule. Possible values are: `slack`, `email`, `app`, `sms`, `phone`, `liveCall`, `slackChannel`, `microsoftTeams`, `microsoftTeamsChannel`, `whatsappMessage`.
+     */
+    methodTypes: pulumi.Input<pulumi.Input<string>[]>;
+}
+
 export interface PolicyOnCallReadinessHighUrgency {
+    /**
+     * How quickly the method must fire to count
+     */
+    maxDelaySeconds?: pulumi.Input<number | undefined>;
+    /**
+     * The notification methods that satisfy this rule. Possible values are: `slack`, `email`, `app`, `sms`, `phone`, `liveCall`, `slackChannel`, `microsoftTeams`, `microsoftTeamsChannel`, `whatsappMessage`.
+     */
+    methodTypes: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface PolicyOnCallReadinessLowInterruptionLevel {
     /**
      * How quickly the method must fire to count
      */

@@ -4069,6 +4069,9 @@
                                                         "fields": {
                                                             "priority_one_of": {
                                                                 "maxItemsOne": false
+                                                            },
+                                                            "urgency_one_of": {
+                                                                "maxItemsOne": false
                                                             }
                                                         }
                                                     }
@@ -4137,6 +4140,9 @@
                                                     "if": {
                                                         "fields": {
                                                             "priority_one_of": {
+                                                                "maxItemsOne": false
+                                                            },
+                                                            "urgency_one_of": {
                                                                 "maxItemsOne": false
                                                             }
                                                         }
@@ -4301,6 +4307,9 @@
                                                     "if": {
                                                         "fields": {
                                                             "priority_one_of": {
+                                                                "maxItemsOne": false
+                                                            },
+                                                            "urgency_one_of": {
                                                                 "maxItemsOne": false
                                                             }
                                                         }
@@ -5092,7 +5101,27 @@
                     },
                     "on_call_readiness": {
                         "fields": {
+                            "high_interruption_level": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "method_types": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            },
                             "high_urgency": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "method_types": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            },
+                            "low_interruption_level": {
                                 "maxItemsOne": false,
                                 "elem": {
                                     "fields": {
@@ -7880,6 +7909,9 @@
                                                         "fields": {
                                                             "priority_one_of": {
                                                                 "maxItemsOne": false
+                                                            },
+                                                            "urgency_one_of": {
+                                                                "maxItemsOne": false
                                                             }
                                                         }
                                                     }
@@ -7948,6 +7980,9 @@
                                                     "if": {
                                                         "fields": {
                                                             "priority_one_of": {
+                                                                "maxItemsOne": false
+                                                            },
+                                                            "urgency_one_of": {
                                                                 "maxItemsOne": false
                                                             }
                                                         }
@@ -8112,6 +8147,9 @@
                                                     "if": {
                                                         "fields": {
                                                             "priority_one_of": {
+                                                                "maxItemsOne": false
+                                                            },
+                                                            "urgency_one_of": {
                                                                 "maxItemsOne": false
                                                             }
                                                         }

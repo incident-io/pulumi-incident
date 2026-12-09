@@ -1233,7 +1233,9 @@ __all__ = [
     'PolicyFollowUpRequirementConditionParamBindingArrayValue',
     'PolicyFollowUpRequirementConditionParamBindingValue',
     'PolicyOnCallReadiness',
+    'PolicyOnCallReadinessHighInterruptionLevel',
     'PolicyOnCallReadinessHighUrgency',
+    'PolicyOnCallReadinessLowInterruptionLevel',
     'PolicyOnCallReadinessLowUrgency',
     'PolicyPostMortem',
     'PolicyPostMortemDueDateConfig',
@@ -49404,6 +49406,8 @@ class EscalationPathBetaSequencesNodeBranchIf(dict):
         suggest = None
         if key == "priorityOneOfs":
             suggest = "priority_one_ofs"
+        elif key == "urgencyOneOfs":
+            suggest = "urgency_one_ofs"
         elif key == "workingHoursActive":
             suggest = "working_hours_active"
 
@@ -49420,29 +49424,42 @@ class EscalationPathBetaSequencesNodeBranchIf(dict):
 
     def __init__(__self__, *,
                  priority_one_ofs: Optional[Sequence[_builtins.str]] = None,
+                 urgency_one_ofs: Optional[Sequence[_builtins.str]] = None,
                  working_hours_active: Optional[_builtins.str] = None):
         """
-        :param Sequence[_builtins.str] priority_one_ofs: Alert priority ids, met when the escalation came in at one of them.
-        :param _builtins.str working_hours_active: The `id` of one of this escalation path's `working_hours`, met while those hours are active.
+        :param Sequence[_builtins.str] priority_one_ofs: Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead.
+        :param Sequence[_builtins.str] urgency_one_ofs: Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+        :param _builtins.str working_hours_active: Branch on working hours. This condition will be met when the working hours this ID refers to are active.
         """
         if priority_one_ofs is not None:
             pulumi.set(__self__, "priority_one_ofs", priority_one_ofs)
+        if urgency_one_ofs is not None:
+            pulumi.set(__self__, "urgency_one_ofs", urgency_one_ofs)
         if working_hours_active is not None:
             pulumi.set(__self__, "working_hours_active", working_hours_active)
 
     @_builtins.property
     @pulumi.getter(name="priorityOneOfs")
+    @_utilities.deprecated("""Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priority_one_of with urgency_one_of. Change every target and branch in the escalation path at the same time.""")
     def priority_one_ofs(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Alert priority ids, met when the escalation came in at one of them.
+        Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead.
         """
         return pulumi.get(self, "priority_one_ofs")
+
+    @_builtins.property
+    @pulumi.getter(name="urgencyOneOfs")
+    def urgency_one_ofs(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+        """
+        return pulumi.get(self, "urgency_one_ofs")
 
     @_builtins.property
     @pulumi.getter(name="workingHoursActive")
     def working_hours_active(self) -> Optional[_builtins.str]:
         """
-        The `id` of one of this escalation path's `working_hours`, met while those hours are active.
+        Branch on working hours. This condition will be met when the working hours this ID refers to are active.
         """
         return pulumi.get(self, "working_hours_active")
 
@@ -49753,7 +49770,9 @@ class EscalationPathBetaSequencesNodeLevelTarget(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "scheduleMode":
+        if key == "interruptionLevel":
+            suggest = "interruption_level"
+        elif key == "scheduleMode":
             suggest = "schedule_mode"
         elif key == "selectedRotaId":
             suggest = "selected_rota_id"
@@ -49772,23 +49791,28 @@ class EscalationPathBetaSequencesNodeLevelTarget(dict):
     def __init__(__self__, *,
                  id: _builtins.str,
                  type: _builtins.str,
-                 urgency: _builtins.str,
+                 interruption_level: Optional[_builtins.str] = None,
                  schedule_mode: Optional[_builtins.str] = None,
-                 selected_rota_id: Optional[_builtins.str] = None):
+                 selected_rota_id: Optional[_builtins.str] = None,
+                 urgency: Optional[_builtins.str] = None):
         """
         :param _builtins.str id: Uniquely identifies an entity of this type
         :param _builtins.str type: Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
-        :param _builtins.str urgency: The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        :param _builtins.str interruption_level: How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
         :param _builtins.str schedule_mode: Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currently_on_call`, `all_users_for_rota`, `all_users`, `currently_on_call_for_rota`, `next_on_call_for_rota`, `next_on_call`.
         :param _builtins.str selected_rota_id: For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
+        :param _builtins.str urgency: Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "type", type)
-        pulumi.set(__self__, "urgency", urgency)
+        if interruption_level is not None:
+            pulumi.set(__self__, "interruption_level", interruption_level)
         if schedule_mode is not None:
             pulumi.set(__self__, "schedule_mode", schedule_mode)
         if selected_rota_id is not None:
             pulumi.set(__self__, "selected_rota_id", selected_rota_id)
+        if urgency is not None:
+            pulumi.set(__self__, "urgency", urgency)
 
     @_builtins.property
     @pulumi.getter
@@ -49807,12 +49831,12 @@ class EscalationPathBetaSequencesNodeLevelTarget(dict):
         return pulumi.get(self, "type")
 
     @_builtins.property
-    @pulumi.getter
-    def urgency(self) -> _builtins.str:
+    @pulumi.getter(name="interruptionLevel")
+    def interruption_level(self) -> Optional[_builtins.str]:
         """
-        The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
         """
-        return pulumi.get(self, "urgency")
+        return pulumi.get(self, "interruption_level")
 
     @_builtins.property
     @pulumi.getter(name="scheduleMode")
@@ -49829,6 +49853,15 @@ class EscalationPathBetaSequencesNodeLevelTarget(dict):
         For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
         """
         return pulumi.get(self, "selected_rota_id")
+
+    @_builtins.property
+    @pulumi.getter
+    @_utilities.deprecated("""Notification urgency has been renamed to interruption level. Please use interruption_level instead. Change every target and branch in the escalation path at the same time.""")
+    def urgency(self) -> Optional[_builtins.str]:
+        """
+        Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
+        """
+        return pulumi.get(self, "urgency")
 
 
 @pulumi.output_type
@@ -49957,7 +49990,9 @@ class EscalationPathBetaSequencesNodeNotifyChannelTarget(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "scheduleMode":
+        if key == "interruptionLevel":
+            suggest = "interruption_level"
+        elif key == "scheduleMode":
             suggest = "schedule_mode"
         elif key == "selectedRotaId":
             suggest = "selected_rota_id"
@@ -49976,23 +50011,28 @@ class EscalationPathBetaSequencesNodeNotifyChannelTarget(dict):
     def __init__(__self__, *,
                  id: _builtins.str,
                  type: _builtins.str,
-                 urgency: _builtins.str,
+                 interruption_level: Optional[_builtins.str] = None,
                  schedule_mode: Optional[_builtins.str] = None,
-                 selected_rota_id: Optional[_builtins.str] = None):
+                 selected_rota_id: Optional[_builtins.str] = None,
+                 urgency: Optional[_builtins.str] = None):
         """
         :param _builtins.str id: Uniquely identifies an entity of this type
         :param _builtins.str type: Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
-        :param _builtins.str urgency: The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        :param _builtins.str interruption_level: How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
         :param _builtins.str schedule_mode: Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currently_on_call`, `all_users_for_rota`, `all_users`, `currently_on_call_for_rota`, `next_on_call_for_rota`, `next_on_call`.
         :param _builtins.str selected_rota_id: For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
+        :param _builtins.str urgency: Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "type", type)
-        pulumi.set(__self__, "urgency", urgency)
+        if interruption_level is not None:
+            pulumi.set(__self__, "interruption_level", interruption_level)
         if schedule_mode is not None:
             pulumi.set(__self__, "schedule_mode", schedule_mode)
         if selected_rota_id is not None:
             pulumi.set(__self__, "selected_rota_id", selected_rota_id)
+        if urgency is not None:
+            pulumi.set(__self__, "urgency", urgency)
 
     @_builtins.property
     @pulumi.getter
@@ -50011,12 +50051,12 @@ class EscalationPathBetaSequencesNodeNotifyChannelTarget(dict):
         return pulumi.get(self, "type")
 
     @_builtins.property
-    @pulumi.getter
-    def urgency(self) -> _builtins.str:
+    @pulumi.getter(name="interruptionLevel")
+    def interruption_level(self) -> Optional[_builtins.str]:
         """
-        The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
         """
-        return pulumi.get(self, "urgency")
+        return pulumi.get(self, "interruption_level")
 
     @_builtins.property
     @pulumi.getter(name="scheduleMode")
@@ -50033,6 +50073,15 @@ class EscalationPathBetaSequencesNodeNotifyChannelTarget(dict):
         For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
         """
         return pulumi.get(self, "selected_rota_id")
+
+    @_builtins.property
+    @pulumi.getter
+    @_utilities.deprecated("""Notification urgency has been renamed to interruption level. Please use interruption_level instead. Change every target and branch in the escalation path at the same time.""")
+    def urgency(self) -> Optional[_builtins.str]:
+        """
+        Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
+        """
+        return pulumi.get(self, "urgency")
 
 
 @pulumi.output_type
@@ -50553,6 +50602,8 @@ class EscalationPathSequencesNodeBranchIf(dict):
         suggest = None
         if key == "priorityOneOfs":
             suggest = "priority_one_ofs"
+        elif key == "urgencyOneOfs":
+            suggest = "urgency_one_ofs"
         elif key == "workingHoursActive":
             suggest = "working_hours_active"
 
@@ -50569,29 +50620,42 @@ class EscalationPathSequencesNodeBranchIf(dict):
 
     def __init__(__self__, *,
                  priority_one_ofs: Optional[Sequence[_builtins.str]] = None,
+                 urgency_one_ofs: Optional[Sequence[_builtins.str]] = None,
                  working_hours_active: Optional[_builtins.str] = None):
         """
-        :param Sequence[_builtins.str] priority_one_ofs: Alert priority ids, met when the escalation came in at one of them.
-        :param _builtins.str working_hours_active: The `id` of one of this escalation path's `working_hours`, met while those hours are active.
+        :param Sequence[_builtins.str] priority_one_ofs: Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead.
+        :param Sequence[_builtins.str] urgency_one_ofs: Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+        :param _builtins.str working_hours_active: Branch on working hours. This condition will be met when the working hours this ID refers to are active.
         """
         if priority_one_ofs is not None:
             pulumi.set(__self__, "priority_one_ofs", priority_one_ofs)
+        if urgency_one_ofs is not None:
+            pulumi.set(__self__, "urgency_one_ofs", urgency_one_ofs)
         if working_hours_active is not None:
             pulumi.set(__self__, "working_hours_active", working_hours_active)
 
     @_builtins.property
     @pulumi.getter(name="priorityOneOfs")
+    @_utilities.deprecated("""Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priority_one_of with urgency_one_of. Change every target and branch in the escalation path at the same time.""")
     def priority_one_ofs(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Alert priority ids, met when the escalation came in at one of them.
+        Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead.
         """
         return pulumi.get(self, "priority_one_ofs")
+
+    @_builtins.property
+    @pulumi.getter(name="urgencyOneOfs")
+    def urgency_one_ofs(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+        """
+        return pulumi.get(self, "urgency_one_ofs")
 
     @_builtins.property
     @pulumi.getter(name="workingHoursActive")
     def working_hours_active(self) -> Optional[_builtins.str]:
         """
-        The `id` of one of this escalation path's `working_hours`, met while those hours are active.
+        Branch on working hours. This condition will be met when the working hours this ID refers to are active.
         """
         return pulumi.get(self, "working_hours_active")
 
@@ -50902,7 +50966,9 @@ class EscalationPathSequencesNodeLevelTarget(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "scheduleMode":
+        if key == "interruptionLevel":
+            suggest = "interruption_level"
+        elif key == "scheduleMode":
             suggest = "schedule_mode"
         elif key == "selectedRotaId":
             suggest = "selected_rota_id"
@@ -50921,23 +50987,28 @@ class EscalationPathSequencesNodeLevelTarget(dict):
     def __init__(__self__, *,
                  id: _builtins.str,
                  type: _builtins.str,
-                 urgency: _builtins.str,
+                 interruption_level: Optional[_builtins.str] = None,
                  schedule_mode: Optional[_builtins.str] = None,
-                 selected_rota_id: Optional[_builtins.str] = None):
+                 selected_rota_id: Optional[_builtins.str] = None,
+                 urgency: Optional[_builtins.str] = None):
         """
         :param _builtins.str id: Uniquely identifies an entity of this type
         :param _builtins.str type: Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
-        :param _builtins.str urgency: The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        :param _builtins.str interruption_level: How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
         :param _builtins.str schedule_mode: Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currently_on_call`, `all_users_for_rota`, `all_users`, `currently_on_call_for_rota`, `next_on_call_for_rota`, `next_on_call`.
         :param _builtins.str selected_rota_id: For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
+        :param _builtins.str urgency: Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "type", type)
-        pulumi.set(__self__, "urgency", urgency)
+        if interruption_level is not None:
+            pulumi.set(__self__, "interruption_level", interruption_level)
         if schedule_mode is not None:
             pulumi.set(__self__, "schedule_mode", schedule_mode)
         if selected_rota_id is not None:
             pulumi.set(__self__, "selected_rota_id", selected_rota_id)
+        if urgency is not None:
+            pulumi.set(__self__, "urgency", urgency)
 
     @_builtins.property
     @pulumi.getter
@@ -50956,12 +51027,12 @@ class EscalationPathSequencesNodeLevelTarget(dict):
         return pulumi.get(self, "type")
 
     @_builtins.property
-    @pulumi.getter
-    def urgency(self) -> _builtins.str:
+    @pulumi.getter(name="interruptionLevel")
+    def interruption_level(self) -> Optional[_builtins.str]:
         """
-        The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
         """
-        return pulumi.get(self, "urgency")
+        return pulumi.get(self, "interruption_level")
 
     @_builtins.property
     @pulumi.getter(name="scheduleMode")
@@ -50978,6 +51049,15 @@ class EscalationPathSequencesNodeLevelTarget(dict):
         For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
         """
         return pulumi.get(self, "selected_rota_id")
+
+    @_builtins.property
+    @pulumi.getter
+    @_utilities.deprecated("""Notification urgency has been renamed to interruption level. Please use interruption_level instead. Change every target and branch in the escalation path at the same time.""")
+    def urgency(self) -> Optional[_builtins.str]:
+        """
+        Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
+        """
+        return pulumi.get(self, "urgency")
 
 
 @pulumi.output_type
@@ -51106,7 +51186,9 @@ class EscalationPathSequencesNodeNotifyChannelTarget(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "scheduleMode":
+        if key == "interruptionLevel":
+            suggest = "interruption_level"
+        elif key == "scheduleMode":
             suggest = "schedule_mode"
         elif key == "selectedRotaId":
             suggest = "selected_rota_id"
@@ -51125,23 +51207,28 @@ class EscalationPathSequencesNodeNotifyChannelTarget(dict):
     def __init__(__self__, *,
                  id: _builtins.str,
                  type: _builtins.str,
-                 urgency: _builtins.str,
+                 interruption_level: Optional[_builtins.str] = None,
                  schedule_mode: Optional[_builtins.str] = None,
-                 selected_rota_id: Optional[_builtins.str] = None):
+                 selected_rota_id: Optional[_builtins.str] = None,
+                 urgency: Optional[_builtins.str] = None):
         """
         :param _builtins.str id: Uniquely identifies an entity of this type
         :param _builtins.str type: Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
-        :param _builtins.str urgency: The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        :param _builtins.str interruption_level: How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
         :param _builtins.str schedule_mode: Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currently_on_call`, `all_users_for_rota`, `all_users`, `currently_on_call_for_rota`, `next_on_call_for_rota`, `next_on_call`.
         :param _builtins.str selected_rota_id: For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
+        :param _builtins.str urgency: Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "type", type)
-        pulumi.set(__self__, "urgency", urgency)
+        if interruption_level is not None:
+            pulumi.set(__self__, "interruption_level", interruption_level)
         if schedule_mode is not None:
             pulumi.set(__self__, "schedule_mode", schedule_mode)
         if selected_rota_id is not None:
             pulumi.set(__self__, "selected_rota_id", selected_rota_id)
+        if urgency is not None:
+            pulumi.set(__self__, "urgency", urgency)
 
     @_builtins.property
     @pulumi.getter
@@ -51160,12 +51247,12 @@ class EscalationPathSequencesNodeNotifyChannelTarget(dict):
         return pulumi.get(self, "type")
 
     @_builtins.property
-    @pulumi.getter
-    def urgency(self) -> _builtins.str:
+    @pulumi.getter(name="interruptionLevel")
+    def interruption_level(self) -> Optional[_builtins.str]:
         """
-        The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
         """
-        return pulumi.get(self, "urgency")
+        return pulumi.get(self, "interruption_level")
 
     @_builtins.property
     @pulumi.getter(name="scheduleMode")
@@ -51182,6 +51269,15 @@ class EscalationPathSequencesNodeNotifyChannelTarget(dict):
         For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
         """
         return pulumi.get(self, "selected_rota_id")
+
+    @_builtins.property
+    @pulumi.getter
+    @_utilities.deprecated("""Notification urgency has been renamed to interruption level. Please use interruption_level instead. Change every target and branch in the escalation path at the same time.""")
+    def urgency(self) -> Optional[_builtins.str]:
+        """
+        Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
+        """
+        return pulumi.get(self, "urgency")
 
 
 @pulumi.output_type
@@ -52767,6 +52863,8 @@ class EscalationPathTemplateSequencesNodeBranchIf(dict):
         suggest = None
         if key == "priorityOneOfs":
             suggest = "priority_one_ofs"
+        elif key == "urgencyOneOfs":
+            suggest = "urgency_one_ofs"
         elif key == "workingHoursActive":
             suggest = "working_hours_active"
 
@@ -52783,29 +52881,42 @@ class EscalationPathTemplateSequencesNodeBranchIf(dict):
 
     def __init__(__self__, *,
                  priority_one_ofs: Optional[Sequence[_builtins.str]] = None,
+                 urgency_one_ofs: Optional[Sequence[_builtins.str]] = None,
                  working_hours_active: Optional[_builtins.str] = None):
         """
-        :param Sequence[_builtins.str] priority_one_ofs: Alert priority ids, met when the escalation came in at one of them.
-        :param _builtins.str working_hours_active: The `id` of one of this escalation path's `working_hours`, met while those hours are active.
+        :param Sequence[_builtins.str] priority_one_ofs: Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead.
+        :param Sequence[_builtins.str] urgency_one_ofs: Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+        :param _builtins.str working_hours_active: Branch on working hours. This condition will be met when the working hours this ID refers to are active.
         """
         if priority_one_ofs is not None:
             pulumi.set(__self__, "priority_one_ofs", priority_one_ofs)
+        if urgency_one_ofs is not None:
+            pulumi.set(__self__, "urgency_one_ofs", urgency_one_ofs)
         if working_hours_active is not None:
             pulumi.set(__self__, "working_hours_active", working_hours_active)
 
     @_builtins.property
     @pulumi.getter(name="priorityOneOfs")
+    @_utilities.deprecated("""Priority on escalations has been replaced with escalation urgency. Please replace escalation path conditions on priority_one_of with urgency_one_of. Change every target and branch in the escalation path at the same time.""")
     def priority_one_ofs(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Alert priority ids, met when the escalation came in at one of them.
+        Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead.
         """
         return pulumi.get(self, "priority_one_ofs")
+
+    @_builtins.property
+    @pulumi.getter(name="urgencyOneOfs")
+    def urgency_one_ofs(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+        """
+        return pulumi.get(self, "urgency_one_ofs")
 
     @_builtins.property
     @pulumi.getter(name="workingHoursActive")
     def working_hours_active(self) -> Optional[_builtins.str]:
         """
-        The `id` of one of this escalation path's `working_hours`, met while those hours are active.
+        Branch on working hours. This condition will be met when the working hours this ID refers to are active.
         """
         return pulumi.get(self, "working_hours_active")
 
@@ -53116,7 +53227,9 @@ class EscalationPathTemplateSequencesNodeLevelTarget(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "scheduleMode":
+        if key == "interruptionLevel":
+            suggest = "interruption_level"
+        elif key == "scheduleMode":
             suggest = "schedule_mode"
         elif key == "selectedRotaId":
             suggest = "selected_rota_id"
@@ -53134,29 +53247,34 @@ class EscalationPathTemplateSequencesNodeLevelTarget(dict):
 
     def __init__(__self__, *,
                  type: _builtins.str,
-                 urgency: _builtins.str,
                  binding: Optional['outputs.EscalationPathTemplateSequencesNodeLevelTargetBinding'] = None,
                  id: Optional[_builtins.str] = None,
+                 interruption_level: Optional[_builtins.str] = None,
                  schedule_mode: Optional[_builtins.str] = None,
-                 selected_rota_id: Optional[_builtins.str] = None):
+                 selected_rota_id: Optional[_builtins.str] = None,
+                 urgency: Optional[_builtins.str] = None):
         """
         :param _builtins.str type: Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
-        :param _builtins.str urgency: The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
         :param 'EscalationPathTemplateSequencesNodeLevelTargetBindingArgs' binding: Who this target resolves to, decided per templated path. `value_reference` names one of the template's `params`, and `expression_ref` one of its `expressions`. Set exactly one of `id` and `binding`.
         :param _builtins.str id: Uniquely identifies a concrete target. Omitted when binding is set. Set exactly one of `id` and `binding`.
+        :param _builtins.str interruption_level: How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
         :param _builtins.str schedule_mode: Only set for schedule targets, this specifies which users to fetch from the schedule. Possible values are: `currently_on_call`, `all_users_for_rota`, `all_users`, `currently_on_call_for_rota`, `next_on_call_for_rota`, `next_on_call`.
         :param _builtins.str selected_rota_id: For a schedule target with a rota-scoped `schedule_mode`, the rota to page. A bound target can leave this unset and bind to an expression that navigates the schedule's `rotations` and filters them by name instead.
+        :param _builtins.str urgency: Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         pulumi.set(__self__, "type", type)
-        pulumi.set(__self__, "urgency", urgency)
         if binding is not None:
             pulumi.set(__self__, "binding", binding)
         if id is not None:
             pulumi.set(__self__, "id", id)
+        if interruption_level is not None:
+            pulumi.set(__self__, "interruption_level", interruption_level)
         if schedule_mode is not None:
             pulumi.set(__self__, "schedule_mode", schedule_mode)
         if selected_rota_id is not None:
             pulumi.set(__self__, "selected_rota_id", selected_rota_id)
+        if urgency is not None:
+            pulumi.set(__self__, "urgency", urgency)
 
     @_builtins.property
     @pulumi.getter
@@ -53165,14 +53283,6 @@ class EscalationPathTemplateSequencesNodeLevelTarget(dict):
         Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
         """
         return pulumi.get(self, "type")
-
-    @_builtins.property
-    @pulumi.getter
-    def urgency(self) -> _builtins.str:
-        """
-        The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-        """
-        return pulumi.get(self, "urgency")
 
     @_builtins.property
     @pulumi.getter
@@ -53191,6 +53301,14 @@ class EscalationPathTemplateSequencesNodeLevelTarget(dict):
         return pulumi.get(self, "id")
 
     @_builtins.property
+    @pulumi.getter(name="interruptionLevel")
+    def interruption_level(self) -> Optional[_builtins.str]:
+        """
+        How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+        """
+        return pulumi.get(self, "interruption_level")
+
+    @_builtins.property
     @pulumi.getter(name="scheduleMode")
     def schedule_mode(self) -> Optional[_builtins.str]:
         """
@@ -53205,6 +53323,15 @@ class EscalationPathTemplateSequencesNodeLevelTarget(dict):
         For a schedule target with a rota-scoped `schedule_mode`, the rota to page. A bound target can leave this unset and bind to an expression that navigates the schedule's `rotations` and filters them by name instead.
         """
         return pulumi.get(self, "selected_rota_id")
+
+    @_builtins.property
+    @pulumi.getter
+    @_utilities.deprecated("""Notification urgency has been renamed to interruption level. Please use interruption_level instead. Change every target and branch in the escalation path at the same time.""")
+    def urgency(self) -> Optional[_builtins.str]:
+        """
+        Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
+        """
+        return pulumi.get(self, "urgency")
 
 
 @pulumi.output_type
@@ -53497,7 +53624,9 @@ class EscalationPathTemplateSequencesNodeNotifyChannelTarget(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "scheduleMode":
+        if key == "interruptionLevel":
+            suggest = "interruption_level"
+        elif key == "scheduleMode":
             suggest = "schedule_mode"
         elif key == "selectedRotaId":
             suggest = "selected_rota_id"
@@ -53515,29 +53644,34 @@ class EscalationPathTemplateSequencesNodeNotifyChannelTarget(dict):
 
     def __init__(__self__, *,
                  type: _builtins.str,
-                 urgency: _builtins.str,
                  binding: Optional['outputs.EscalationPathTemplateSequencesNodeNotifyChannelTargetBinding'] = None,
                  id: Optional[_builtins.str] = None,
+                 interruption_level: Optional[_builtins.str] = None,
                  schedule_mode: Optional[_builtins.str] = None,
-                 selected_rota_id: Optional[_builtins.str] = None):
+                 selected_rota_id: Optional[_builtins.str] = None,
+                 urgency: Optional[_builtins.str] = None):
         """
         :param _builtins.str type: Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
-        :param _builtins.str urgency: The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
         :param 'EscalationPathTemplateSequencesNodeNotifyChannelTargetBindingArgs' binding: Who this target resolves to, decided per templated path. `value_reference` names one of the template's `params`, and `expression_ref` one of its `expressions`. Set exactly one of `id` and `binding`.
         :param _builtins.str id: Uniquely identifies a concrete target. Omitted when binding is set. Set exactly one of `id` and `binding`.
+        :param _builtins.str interruption_level: How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
         :param _builtins.str schedule_mode: Only set for schedule targets, this specifies which users to fetch from the schedule. Possible values are: `currently_on_call`, `all_users_for_rota`, `all_users`, `currently_on_call_for_rota`, `next_on_call_for_rota`, `next_on_call`.
         :param _builtins.str selected_rota_id: For a schedule target with a rota-scoped `schedule_mode`, the rota to page. A bound target can leave this unset and bind to an expression that navigates the schedule's `rotations` and filters them by name instead.
+        :param _builtins.str urgency: Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         pulumi.set(__self__, "type", type)
-        pulumi.set(__self__, "urgency", urgency)
         if binding is not None:
             pulumi.set(__self__, "binding", binding)
         if id is not None:
             pulumi.set(__self__, "id", id)
+        if interruption_level is not None:
+            pulumi.set(__self__, "interruption_level", interruption_level)
         if schedule_mode is not None:
             pulumi.set(__self__, "schedule_mode", schedule_mode)
         if selected_rota_id is not None:
             pulumi.set(__self__, "selected_rota_id", selected_rota_id)
+        if urgency is not None:
+            pulumi.set(__self__, "urgency", urgency)
 
     @_builtins.property
     @pulumi.getter
@@ -53546,14 +53680,6 @@ class EscalationPathTemplateSequencesNodeNotifyChannelTarget(dict):
         Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
         """
         return pulumi.get(self, "type")
-
-    @_builtins.property
-    @pulumi.getter
-    def urgency(self) -> _builtins.str:
-        """
-        The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
-        """
-        return pulumi.get(self, "urgency")
 
     @_builtins.property
     @pulumi.getter
@@ -53572,6 +53698,14 @@ class EscalationPathTemplateSequencesNodeNotifyChannelTarget(dict):
         return pulumi.get(self, "id")
 
     @_builtins.property
+    @pulumi.getter(name="interruptionLevel")
+    def interruption_level(self) -> Optional[_builtins.str]:
+        """
+        How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
+        """
+        return pulumi.get(self, "interruption_level")
+
+    @_builtins.property
     @pulumi.getter(name="scheduleMode")
     def schedule_mode(self) -> Optional[_builtins.str]:
         """
@@ -53586,6 +53720,15 @@ class EscalationPathTemplateSequencesNodeNotifyChannelTarget(dict):
         For a schedule target with a rota-scoped `schedule_mode`, the rota to page. A bound target can leave this unset and bind to an expression that navigates the schedule's `rotations` and filters them by name instead.
         """
         return pulumi.get(self, "selected_rota_id")
+
+    @_builtins.property
+    @pulumi.getter
+    @_utilities.deprecated("""Notification urgency has been renamed to interruption level. Please use interruption_level instead. Change every target and branch in the escalation path at the same time.""")
+    def urgency(self) -> Optional[_builtins.str]:
+        """
+        Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
+        """
+        return pulumi.get(self, "urgency")
 
 
 @pulumi.output_type
@@ -62608,8 +62751,12 @@ class PolicyOnCallReadiness(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "highUrgencies":
+        if key == "highInterruptionLevels":
+            suggest = "high_interruption_levels"
+        elif key == "highUrgencies":
             suggest = "high_urgencies"
+        elif key == "lowInterruptionLevels":
+            suggest = "low_interruption_levels"
         elif key == "lowUrgencies":
             suggest = "low_urgencies"
 
@@ -62626,17 +62773,25 @@ class PolicyOnCallReadiness(dict):
 
     def __init__(__self__, *,
                  enforcement: Optional[_builtins.str] = None,
+                 high_interruption_levels: Optional[Sequence['outputs.PolicyOnCallReadinessHighInterruptionLevel']] = None,
                  high_urgencies: Optional[Sequence['outputs.PolicyOnCallReadinessHighUrgency']] = None,
+                 low_interruption_levels: Optional[Sequence['outputs.PolicyOnCallReadinessLowInterruptionLevel']] = None,
                  low_urgencies: Optional[Sequence['outputs.PolicyOnCallReadinessLowUrgency']] = None):
         """
         :param _builtins.str enforcement: advisory reports only; blocking also prevents users saving non-compliant notification rules. Defaults to advisory. Possible values are: `advisory`, `blocking`.
-        :param Sequence['PolicyOnCallReadinessHighUrgencyArgs'] high_urgencies: Rules that must be satisfied for high urgency notifications
-        :param Sequence['PolicyOnCallReadinessLowUrgencyArgs'] low_urgencies: Rules that must be satisfied for low urgency notifications
+        :param Sequence['PolicyOnCallReadinessHighInterruptionLevelArgs'] high_interruption_levels: Rules that must be satisfied for high interruption level notifications
+        :param Sequence['PolicyOnCallReadinessHighUrgencyArgs'] high_urgencies: Deprecated: notification urgency has been renamed to interruption level. Use `high_interruption_level` instead.
+        :param Sequence['PolicyOnCallReadinessLowInterruptionLevelArgs'] low_interruption_levels: Rules that must be satisfied for low interruption level notifications
+        :param Sequence['PolicyOnCallReadinessLowUrgencyArgs'] low_urgencies: Deprecated: notification urgency has been renamed to interruption level. Use `low_interruption_level` instead.
         """
         if enforcement is not None:
             pulumi.set(__self__, "enforcement", enforcement)
+        if high_interruption_levels is not None:
+            pulumi.set(__self__, "high_interruption_levels", high_interruption_levels)
         if high_urgencies is not None:
             pulumi.set(__self__, "high_urgencies", high_urgencies)
+        if low_interruption_levels is not None:
+            pulumi.set(__self__, "low_interruption_levels", low_interruption_levels)
         if low_urgencies is not None:
             pulumi.set(__self__, "low_urgencies", low_urgencies)
 
@@ -62649,20 +62804,87 @@ class PolicyOnCallReadiness(dict):
         return pulumi.get(self, "enforcement")
 
     @_builtins.property
+    @pulumi.getter(name="highInterruptionLevels")
+    def high_interruption_levels(self) -> Optional[Sequence['outputs.PolicyOnCallReadinessHighInterruptionLevel']]:
+        """
+        Rules that must be satisfied for high interruption level notifications
+        """
+        return pulumi.get(self, "high_interruption_levels")
+
+    @_builtins.property
     @pulumi.getter(name="highUrgencies")
+    @_utilities.deprecated("""Notification urgency has been renamed to interruption level. Please use `high_interruption_level` instead.""")
     def high_urgencies(self) -> Optional[Sequence['outputs.PolicyOnCallReadinessHighUrgency']]:
         """
-        Rules that must be satisfied for high urgency notifications
+        Deprecated: notification urgency has been renamed to interruption level. Use `high_interruption_level` instead.
         """
         return pulumi.get(self, "high_urgencies")
 
     @_builtins.property
+    @pulumi.getter(name="lowInterruptionLevels")
+    def low_interruption_levels(self) -> Optional[Sequence['outputs.PolicyOnCallReadinessLowInterruptionLevel']]:
+        """
+        Rules that must be satisfied for low interruption level notifications
+        """
+        return pulumi.get(self, "low_interruption_levels")
+
+    @_builtins.property
     @pulumi.getter(name="lowUrgencies")
+    @_utilities.deprecated("""Notification urgency has been renamed to interruption level. Please use `low_interruption_level` instead.""")
     def low_urgencies(self) -> Optional[Sequence['outputs.PolicyOnCallReadinessLowUrgency']]:
         """
-        Rules that must be satisfied for low urgency notifications
+        Deprecated: notification urgency has been renamed to interruption level. Use `low_interruption_level` instead.
         """
         return pulumi.get(self, "low_urgencies")
+
+
+@pulumi.output_type
+class PolicyOnCallReadinessHighInterruptionLevel(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "methodTypes":
+            suggest = "method_types"
+        elif key == "maxDelaySeconds":
+            suggest = "max_delay_seconds"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PolicyOnCallReadinessHighInterruptionLevel. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PolicyOnCallReadinessHighInterruptionLevel.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PolicyOnCallReadinessHighInterruptionLevel.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 method_types: Sequence[_builtins.str],
+                 max_delay_seconds: Optional[_builtins.int] = None):
+        """
+        :param Sequence[_builtins.str] method_types: The notification methods that satisfy this rule. Possible values are: `slack`, `email`, `app`, `sms`, `phone`, `live_call`, `slack_channel`, `microsoft_teams`, `microsoft_teams_channel`, `whatsapp_message`.
+        :param _builtins.int max_delay_seconds: How quickly the method must fire to count
+        """
+        pulumi.set(__self__, "method_types", method_types)
+        if max_delay_seconds is not None:
+            pulumi.set(__self__, "max_delay_seconds", max_delay_seconds)
+
+    @_builtins.property
+    @pulumi.getter(name="methodTypes")
+    def method_types(self) -> Sequence[_builtins.str]:
+        """
+        The notification methods that satisfy this rule. Possible values are: `slack`, `email`, `app`, `sms`, `phone`, `live_call`, `slack_channel`, `microsoft_teams`, `microsoft_teams_channel`, `whatsapp_message`.
+        """
+        return pulumi.get(self, "method_types")
+
+    @_builtins.property
+    @pulumi.getter(name="maxDelaySeconds")
+    def max_delay_seconds(self) -> Optional[_builtins.int]:
+        """
+        How quickly the method must fire to count
+        """
+        return pulumi.get(self, "max_delay_seconds")
 
 
 @pulumi.output_type
@@ -62684,6 +62906,55 @@ class PolicyOnCallReadinessHighUrgency(dict):
 
     def get(self, key: str, default = None) -> Any:
         PolicyOnCallReadinessHighUrgency.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 method_types: Sequence[_builtins.str],
+                 max_delay_seconds: Optional[_builtins.int] = None):
+        """
+        :param Sequence[_builtins.str] method_types: The notification methods that satisfy this rule. Possible values are: `slack`, `email`, `app`, `sms`, `phone`, `live_call`, `slack_channel`, `microsoft_teams`, `microsoft_teams_channel`, `whatsapp_message`.
+        :param _builtins.int max_delay_seconds: How quickly the method must fire to count
+        """
+        pulumi.set(__self__, "method_types", method_types)
+        if max_delay_seconds is not None:
+            pulumi.set(__self__, "max_delay_seconds", max_delay_seconds)
+
+    @_builtins.property
+    @pulumi.getter(name="methodTypes")
+    def method_types(self) -> Sequence[_builtins.str]:
+        """
+        The notification methods that satisfy this rule. Possible values are: `slack`, `email`, `app`, `sms`, `phone`, `live_call`, `slack_channel`, `microsoft_teams`, `microsoft_teams_channel`, `whatsapp_message`.
+        """
+        return pulumi.get(self, "method_types")
+
+    @_builtins.property
+    @pulumi.getter(name="maxDelaySeconds")
+    def max_delay_seconds(self) -> Optional[_builtins.int]:
+        """
+        How quickly the method must fire to count
+        """
+        return pulumi.get(self, "max_delay_seconds")
+
+
+@pulumi.output_type
+class PolicyOnCallReadinessLowInterruptionLevel(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "methodTypes":
+            suggest = "method_types"
+        elif key == "maxDelaySeconds":
+            suggest = "max_delay_seconds"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PolicyOnCallReadinessLowInterruptionLevel. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PolicyOnCallReadinessLowInterruptionLevel.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PolicyOnCallReadinessLowInterruptionLevel.__key_warning(key)
         return super().get(key, default)
 
     def __init__(__self__, *,
@@ -87197,27 +87468,38 @@ class GetEscalationPathBetaSequencesNodeBranchResult(dict):
 class GetEscalationPathBetaSequencesNodeBranchIfResult(dict):
     def __init__(__self__, *,
                  priority_one_ofs: Sequence[_builtins.str],
+                 urgency_one_ofs: Sequence[_builtins.str],
                  working_hours_active: _builtins.str):
         """
-        :param Sequence[_builtins.str] priority_one_ofs: Alert priority ids, met when the escalation came in at one of them.
-        :param _builtins.str working_hours_active: The `id` of one of this escalation path's `working_hours`, met while those hours are active.
+        :param Sequence[_builtins.str] priority_one_ofs: Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead.
+        :param Sequence[_builtins.str] urgency_one_ofs: Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+        :param _builtins.str working_hours_active: Branch on working hours. This condition will be met when the working hours this ID refers to are active.
         """
         pulumi.set(__self__, "priority_one_ofs", priority_one_ofs)
+        pulumi.set(__self__, "urgency_one_ofs", urgency_one_ofs)
         pulumi.set(__self__, "working_hours_active", working_hours_active)
 
     @_builtins.property
     @pulumi.getter(name="priorityOneOfs")
     def priority_one_ofs(self) -> Sequence[_builtins.str]:
         """
-        Alert priority ids, met when the escalation came in at one of them.
+        Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead.
         """
         return pulumi.get(self, "priority_one_ofs")
+
+    @_builtins.property
+    @pulumi.getter(name="urgencyOneOfs")
+    def urgency_one_ofs(self) -> Sequence[_builtins.str]:
+        """
+        Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+        """
+        return pulumi.get(self, "urgency_one_ofs")
 
     @_builtins.property
     @pulumi.getter(name="workingHoursActive")
     def working_hours_active(self) -> _builtins.str:
         """
-        The `id` of one of this escalation path's `working_hours`, met while those hours are active.
+        Branch on working hours. This condition will be met when the working hours this ID refers to are active.
         """
         return pulumi.get(self, "working_hours_active")
 
@@ -87418,18 +87700,21 @@ class GetEscalationPathBetaSequencesNodeLevelRoundRobinConfigResult(dict):
 class GetEscalationPathBetaSequencesNodeLevelTargetResult(dict):
     def __init__(__self__, *,
                  id: _builtins.str,
+                 interruption_level: _builtins.str,
                  schedule_mode: _builtins.str,
                  selected_rota_id: _builtins.str,
                  type: _builtins.str,
                  urgency: _builtins.str):
         """
         :param _builtins.str id: Uniquely identifies an entity of this type
+        :param _builtins.str interruption_level: How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`.
         :param _builtins.str schedule_mode: Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currently_on_call`, `all_users_for_rota`, `all_users`, `currently_on_call_for_rota`, `next_on_call_for_rota`, `next_on_call`.
         :param _builtins.str selected_rota_id: For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
         :param _builtins.str type: Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
-        :param _builtins.str urgency: The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        :param _builtins.str urgency: Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "interruption_level", interruption_level)
         pulumi.set(__self__, "schedule_mode", schedule_mode)
         pulumi.set(__self__, "selected_rota_id", selected_rota_id)
         pulumi.set(__self__, "type", type)
@@ -87442,6 +87727,14 @@ class GetEscalationPathBetaSequencesNodeLevelTargetResult(dict):
         Uniquely identifies an entity of this type
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="interruptionLevel")
+    def interruption_level(self) -> _builtins.str:
+        """
+        How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`.
+        """
+        return pulumi.get(self, "interruption_level")
 
     @_builtins.property
     @pulumi.getter(name="scheduleMode")
@@ -87471,7 +87764,7 @@ class GetEscalationPathBetaSequencesNodeLevelTargetResult(dict):
     @pulumi.getter
     def urgency(self) -> _builtins.str:
         """
-        The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         return pulumi.get(self, "urgency")
 
@@ -87560,18 +87853,21 @@ class GetEscalationPathBetaSequencesNodeNotifyChannelResult(dict):
 class GetEscalationPathBetaSequencesNodeNotifyChannelTargetResult(dict):
     def __init__(__self__, *,
                  id: _builtins.str,
+                 interruption_level: _builtins.str,
                  schedule_mode: _builtins.str,
                  selected_rota_id: _builtins.str,
                  type: _builtins.str,
                  urgency: _builtins.str):
         """
         :param _builtins.str id: Uniquely identifies an entity of this type
+        :param _builtins.str interruption_level: How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`.
         :param _builtins.str schedule_mode: Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currently_on_call`, `all_users_for_rota`, `all_users`, `currently_on_call_for_rota`, `next_on_call_for_rota`, `next_on_call`.
         :param _builtins.str selected_rota_id: For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
         :param _builtins.str type: Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
-        :param _builtins.str urgency: The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        :param _builtins.str urgency: Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "interruption_level", interruption_level)
         pulumi.set(__self__, "schedule_mode", schedule_mode)
         pulumi.set(__self__, "selected_rota_id", selected_rota_id)
         pulumi.set(__self__, "type", type)
@@ -87584,6 +87880,14 @@ class GetEscalationPathBetaSequencesNodeNotifyChannelTargetResult(dict):
         Uniquely identifies an entity of this type
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="interruptionLevel")
+    def interruption_level(self) -> _builtins.str:
+        """
+        How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`.
+        """
+        return pulumi.get(self, "interruption_level")
 
     @_builtins.property
     @pulumi.getter(name="scheduleMode")
@@ -87613,7 +87917,7 @@ class GetEscalationPathBetaSequencesNodeNotifyChannelTargetResult(dict):
     @pulumi.getter
     def urgency(self) -> _builtins.str:
         """
-        The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         return pulumi.get(self, "urgency")
 
@@ -87983,27 +88287,38 @@ class GetEscalationPathSequencesNodeBranchResult(dict):
 class GetEscalationPathSequencesNodeBranchIfResult(dict):
     def __init__(__self__, *,
                  priority_one_ofs: Sequence[_builtins.str],
+                 urgency_one_ofs: Sequence[_builtins.str],
                  working_hours_active: _builtins.str):
         """
-        :param Sequence[_builtins.str] priority_one_ofs: Alert priority ids, met when the escalation came in at one of them.
-        :param _builtins.str working_hours_active: The `id` of one of this escalation path's `working_hours`, met while those hours are active.
+        :param Sequence[_builtins.str] priority_one_ofs: Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead.
+        :param Sequence[_builtins.str] urgency_one_ofs: Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+        :param _builtins.str working_hours_active: Branch on working hours. This condition will be met when the working hours this ID refers to are active.
         """
         pulumi.set(__self__, "priority_one_ofs", priority_one_ofs)
+        pulumi.set(__self__, "urgency_one_ofs", urgency_one_ofs)
         pulumi.set(__self__, "working_hours_active", working_hours_active)
 
     @_builtins.property
     @pulumi.getter(name="priorityOneOfs")
     def priority_one_ofs(self) -> Sequence[_builtins.str]:
         """
-        Alert priority ids, met when the escalation came in at one of them.
+        Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead.
         """
         return pulumi.get(self, "priority_one_ofs")
+
+    @_builtins.property
+    @pulumi.getter(name="urgencyOneOfs")
+    def urgency_one_ofs(self) -> Sequence[_builtins.str]:
+        """
+        Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+        """
+        return pulumi.get(self, "urgency_one_ofs")
 
     @_builtins.property
     @pulumi.getter(name="workingHoursActive")
     def working_hours_active(self) -> _builtins.str:
         """
-        The `id` of one of this escalation path's `working_hours`, met while those hours are active.
+        Branch on working hours. This condition will be met when the working hours this ID refers to are active.
         """
         return pulumi.get(self, "working_hours_active")
 
@@ -88204,18 +88519,21 @@ class GetEscalationPathSequencesNodeLevelRoundRobinConfigResult(dict):
 class GetEscalationPathSequencesNodeLevelTargetResult(dict):
     def __init__(__self__, *,
                  id: _builtins.str,
+                 interruption_level: _builtins.str,
                  schedule_mode: _builtins.str,
                  selected_rota_id: _builtins.str,
                  type: _builtins.str,
                  urgency: _builtins.str):
         """
         :param _builtins.str id: Uniquely identifies an entity of this type
+        :param _builtins.str interruption_level: How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`.
         :param _builtins.str schedule_mode: Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currently_on_call`, `all_users_for_rota`, `all_users`, `currently_on_call_for_rota`, `next_on_call_for_rota`, `next_on_call`.
         :param _builtins.str selected_rota_id: For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
         :param _builtins.str type: Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
-        :param _builtins.str urgency: The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        :param _builtins.str urgency: Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "interruption_level", interruption_level)
         pulumi.set(__self__, "schedule_mode", schedule_mode)
         pulumi.set(__self__, "selected_rota_id", selected_rota_id)
         pulumi.set(__self__, "type", type)
@@ -88228,6 +88546,14 @@ class GetEscalationPathSequencesNodeLevelTargetResult(dict):
         Uniquely identifies an entity of this type
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="interruptionLevel")
+    def interruption_level(self) -> _builtins.str:
+        """
+        How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`.
+        """
+        return pulumi.get(self, "interruption_level")
 
     @_builtins.property
     @pulumi.getter(name="scheduleMode")
@@ -88257,7 +88583,7 @@ class GetEscalationPathSequencesNodeLevelTargetResult(dict):
     @pulumi.getter
     def urgency(self) -> _builtins.str:
         """
-        The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         return pulumi.get(self, "urgency")
 
@@ -88346,18 +88672,21 @@ class GetEscalationPathSequencesNodeNotifyChannelResult(dict):
 class GetEscalationPathSequencesNodeNotifyChannelTargetResult(dict):
     def __init__(__self__, *,
                  id: _builtins.str,
+                 interruption_level: _builtins.str,
                  schedule_mode: _builtins.str,
                  selected_rota_id: _builtins.str,
                  type: _builtins.str,
                  urgency: _builtins.str):
         """
         :param _builtins.str id: Uniquely identifies an entity of this type
+        :param _builtins.str interruption_level: How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`.
         :param _builtins.str schedule_mode: Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently*on*call to notify whoever is on call right now across the schedule, all*users to notify every user attached to the schedule, or all*users*for*rota / currently*on*call*for*rota / next*on*call*for*rota to scope to a specific rota (in which case selected*rota*id is required). next*on*call notifies whoever is next on call across the schedule. Possible values are: `currently_on_call`, `all_users_for_rota`, `all_users`, `currently_on_call_for_rota`, `next_on_call_for_rota`, `next_on_call`.
         :param _builtins.str selected_rota_id: For schedule targets, identifies which rota on the schedule the schedule*mode applies to. Required when schedule*mode is all*users*for*rota, currently*on*call*for*rota, or next*on*call*for*rota; must be omitted for other schedule*mode values.
         :param _builtins.str type: Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
-        :param _builtins.str urgency: The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        :param _builtins.str urgency: Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "interruption_level", interruption_level)
         pulumi.set(__self__, "schedule_mode", schedule_mode)
         pulumi.set(__self__, "selected_rota_id", selected_rota_id)
         pulumi.set(__self__, "type", type)
@@ -88370,6 +88699,14 @@ class GetEscalationPathSequencesNodeNotifyChannelTargetResult(dict):
         Uniquely identifies an entity of this type
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="interruptionLevel")
+    def interruption_level(self) -> _builtins.str:
+        """
+        How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`.
+        """
+        return pulumi.get(self, "interruption_level")
 
     @_builtins.property
     @pulumi.getter(name="scheduleMode")
@@ -88399,7 +88736,7 @@ class GetEscalationPathSequencesNodeNotifyChannelTargetResult(dict):
     @pulumi.getter
     def urgency(self) -> _builtins.str:
         """
-        The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         return pulumi.get(self, "urgency")
 
@@ -89531,27 +89868,38 @@ class GetEscalationPathTemplateSequencesNodeBranchResult(dict):
 class GetEscalationPathTemplateSequencesNodeBranchIfResult(dict):
     def __init__(__self__, *,
                  priority_one_ofs: Sequence[_builtins.str],
+                 urgency_one_ofs: Sequence[_builtins.str],
                  working_hours_active: _builtins.str):
         """
-        :param Sequence[_builtins.str] priority_one_ofs: Alert priority ids, met when the escalation came in at one of them.
-        :param _builtins.str working_hours_active: The `id` of one of this escalation path's `working_hours`, met while those hours are active.
+        :param Sequence[_builtins.str] priority_one_ofs: Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead.
+        :param Sequence[_builtins.str] urgency_one_ofs: Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+        :param _builtins.str working_hours_active: Branch on working hours. This condition will be met when the working hours this ID refers to are active.
         """
         pulumi.set(__self__, "priority_one_ofs", priority_one_ofs)
+        pulumi.set(__self__, "urgency_one_ofs", urgency_one_ofs)
         pulumi.set(__self__, "working_hours_active", working_hours_active)
 
     @_builtins.property
     @pulumi.getter(name="priorityOneOfs")
     def priority_one_ofs(self) -> Sequence[_builtins.str]:
         """
-        Alert priority ids, met when the escalation came in at one of them.
+        Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead.
         """
         return pulumi.get(self, "priority_one_ofs")
+
+    @_builtins.property
+    @pulumi.getter(name="urgencyOneOfs")
+    def urgency_one_ofs(self) -> Sequence[_builtins.str]:
+        """
+        Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+        """
+        return pulumi.get(self, "urgency_one_ofs")
 
     @_builtins.property
     @pulumi.getter(name="workingHoursActive")
     def working_hours_active(self) -> _builtins.str:
         """
-        The `id` of one of this escalation path's `working_hours`, met while those hours are active.
+        Branch on working hours. This condition will be met when the working hours this ID refers to are active.
         """
         return pulumi.get(self, "working_hours_active")
 
@@ -89753,6 +90101,7 @@ class GetEscalationPathTemplateSequencesNodeLevelTargetResult(dict):
     def __init__(__self__, *,
                  binding: 'outputs.GetEscalationPathTemplateSequencesNodeLevelTargetBindingResult',
                  id: _builtins.str,
+                 interruption_level: _builtins.str,
                  schedule_mode: _builtins.str,
                  selected_rota_id: _builtins.str,
                  type: _builtins.str,
@@ -89760,13 +90109,15 @@ class GetEscalationPathTemplateSequencesNodeLevelTargetResult(dict):
         """
         :param 'GetEscalationPathTemplateSequencesNodeLevelTargetBindingArgs' binding: Who this target resolves to, decided per templated path. Its `value.reference` names one of the template's `params`, or one of its `expressions`.
         :param _builtins.str id: Uniquely identifies a concrete target. Omitted when binding is set.
+        :param _builtins.str interruption_level: How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`.
         :param _builtins.str schedule_mode: Only set for schedule targets, this specifies which users to fetch from the schedule. Possible values are: `currently_on_call`, `all_users_for_rota`, `all_users`, `currently_on_call_for_rota`, `next_on_call_for_rota`, `next_on_call`.
         :param _builtins.str selected_rota_id: For schedule targets, identifies which rota on the schedule the schedule_mode applies to.
         :param _builtins.str type: Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
-        :param _builtins.str urgency: The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        :param _builtins.str urgency: Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         pulumi.set(__self__, "binding", binding)
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "interruption_level", interruption_level)
         pulumi.set(__self__, "schedule_mode", schedule_mode)
         pulumi.set(__self__, "selected_rota_id", selected_rota_id)
         pulumi.set(__self__, "type", type)
@@ -89787,6 +90138,14 @@ class GetEscalationPathTemplateSequencesNodeLevelTargetResult(dict):
         Uniquely identifies a concrete target. Omitted when binding is set.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="interruptionLevel")
+    def interruption_level(self) -> _builtins.str:
+        """
+        How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`.
+        """
+        return pulumi.get(self, "interruption_level")
 
     @_builtins.property
     @pulumi.getter(name="scheduleMode")
@@ -89816,7 +90175,7 @@ class GetEscalationPathTemplateSequencesNodeLevelTargetResult(dict):
     @pulumi.getter
     def urgency(self) -> _builtins.str:
         """
-        The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         return pulumi.get(self, "urgency")
 
@@ -90017,6 +90376,7 @@ class GetEscalationPathTemplateSequencesNodeNotifyChannelTargetResult(dict):
     def __init__(__self__, *,
                  binding: 'outputs.GetEscalationPathTemplateSequencesNodeNotifyChannelTargetBindingResult',
                  id: _builtins.str,
+                 interruption_level: _builtins.str,
                  schedule_mode: _builtins.str,
                  selected_rota_id: _builtins.str,
                  type: _builtins.str,
@@ -90024,13 +90384,15 @@ class GetEscalationPathTemplateSequencesNodeNotifyChannelTargetResult(dict):
         """
         :param 'GetEscalationPathTemplateSequencesNodeNotifyChannelTargetBindingArgs' binding: Who this target resolves to, decided per templated path. Its `value.reference` names one of the template's `params`, or one of its `expressions`.
         :param _builtins.str id: Uniquely identifies a concrete target. Omitted when binding is set.
+        :param _builtins.str interruption_level: How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`.
         :param _builtins.str schedule_mode: Only set for schedule targets, this specifies which users to fetch from the schedule. Possible values are: `currently_on_call`, `all_users_for_rota`, `all_users`, `currently_on_call_for_rota`, `next_on_call_for_rota`, `next_on_call`.
         :param _builtins.str selected_rota_id: For schedule targets, identifies which rota on the schedule the schedule_mode applies to.
         :param _builtins.str type: Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
-        :param _builtins.str urgency: The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        :param _builtins.str urgency: Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         pulumi.set(__self__, "binding", binding)
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "interruption_level", interruption_level)
         pulumi.set(__self__, "schedule_mode", schedule_mode)
         pulumi.set(__self__, "selected_rota_id", selected_rota_id)
         pulumi.set(__self__, "type", type)
@@ -90051,6 +90413,14 @@ class GetEscalationPathTemplateSequencesNodeNotifyChannelTargetResult(dict):
         Uniquely identifies a concrete target. Omitted when binding is set.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="interruptionLevel")
+    def interruption_level(self) -> _builtins.str:
+        """
+        How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`.
+        """
+        return pulumi.get(self, "interruption_level")
 
     @_builtins.property
     @pulumi.getter(name="scheduleMode")
@@ -90080,7 +90450,7 @@ class GetEscalationPathTemplateSequencesNodeNotifyChannelTargetResult(dict):
     @pulumi.getter
     def urgency(self) -> _builtins.str:
         """
-        The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+        Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
         """
         return pulumi.get(self, "urgency")
 
