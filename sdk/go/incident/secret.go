@@ -66,8 +66,8 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			// Terraform doesn't have to own the value. Leave both value attributes off an existing
-//			// secret and Terraform manages its name, description and owning teams while something
+//			// Pulumi doesn't have to own the value. Leave both value attributes off an existing
+//			// secret and Pulumi manages its name, description and owning teams while something
 //			// else - the dashboard, or a rotation job - looks after the value.
 //			_, err = incident.NewSecret(ctx, "rotated_elsewhere", &incident.SecretArgs{
 //				Name:        pulumi.String("Datadog API key"),
@@ -115,7 +115,7 @@ import (
 //			// A field whose feature set ends in `_with_secrets` - which the webhook step's headers do -
 //			// accepts a variable naming a secret by ID, and incident.io substitutes the value when the
 //			// workflow runs. Write it as `{{ <secret id> }}` and reference the secret's `id`, never its
-//			// value: Terraform is arranging for the value to be used, not handling it.
+//			// value: Pulumi is arranging for the value to be used, not handling it.
 //			authorizationHeader := incident.GetRichTextOutput(ctx, incident.GetRichTextOutputArgs{
 //				Markdown: partnerWebhookTokenSecret.ID().ApplyT(func(id pulumi.ID) (string, error) {
 //					return fmt.Sprintf("Authorization: Bearer {{ %v }}", id), nil
@@ -169,7 +169,7 @@ import (
 //								ValueLiteral: pulumi.String(webhookBody.Json),
 //							},
 //							&incident.WorkflowStepParamBindingArgs{
-//								ValueLiteral: partnerWebhookTokenSecret.ID().ToIDOutput().ToStringOutput(),
+//								ValueLiteral: partnerWebhookTokenSecret.ID(),
 //							},
 //							&incident.WorkflowStepParamBindingArgs{},
 //							&incident.WorkflowStepParamBindingArgs{},
@@ -327,6 +327,12 @@ type SecretState struct {
 
 func (SecretState) ElementType() reflect.Type {
 	return reflect.TypeOf((*secretState)(nil)).Elem()
+}
+
+// SecretExists checks whether an existing Secret resource with the given ID exists.
+func SecretExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SecretState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/secret:Secret", id, state, "", opts...)
 }
 
 type secretArgs struct {

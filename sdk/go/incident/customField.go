@@ -210,7 +210,7 @@ import (
 //				return err
 //			}
 //			serviceServiceTier, err := incident.NewCatalogTypeAttribute(ctx, "service_service_tier", &incident.CatalogTypeAttributeArgs{
-//				CatalogTypeId: service.ID().ToIDOutput().ToStringOutput(),
+//				CatalogTypeId: service.ID(),
 //				Name:          pulumi.String("Tier"),
 //				Type:          serviceTier.TypeName,
 //			})
@@ -218,7 +218,7 @@ import (
 //				return err
 //			}
 //			tierOne, err := incident.NewCatalogEntry(ctx, "tier_one", &incident.CatalogEntryArgs{
-//				CatalogTypeId:   serviceTier.ID().ToIDOutput().ToStringOutput(),
+//				CatalogTypeId:   serviceTier.ID(),
 //				Name:            pulumi.String("Tier 1"),
 //				AttributeValues: incident.CatalogEntryAttributeValueTypeArray{},
 //			})
@@ -232,11 +232,11 @@ import (
 //				Name:          pulumi.String("Affected tier 1 service"),
 //				Description:   pulumi.String("The tier 1 service that is affected by this incident."),
 //				FieldType:     pulumi.String("single_select"),
-//				CatalogTypeId: service.ID().ToIDOutput().ToStringOutput(),
+//				CatalogTypeId: service.ID(),
 //				FixedFilter: &incident.CustomFieldFixedFilterArgs{
-//					CatalogAttributeId: serviceServiceTier.ID().ToIDOutput().ToStringOutput(),
+//					CatalogAttributeId: serviceServiceTier.ID(),
 //					Values: pulumi.StringArray{
-//						tierOne.ID().ToIDOutput().ToStringOutput(),
+//						tierOne.ID(),
 //					},
 //				},
 //			})
@@ -341,6 +341,12 @@ type CustomFieldState struct {
 
 func (CustomFieldState) ElementType() reflect.Type {
 	return reflect.TypeOf((*customFieldState)(nil)).Elem()
+}
+
+// CustomFieldExists checks whether an existing CustomField resource with the given ID exists.
+func CustomFieldExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CustomFieldState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/customField:CustomField", id, state, "", opts...)
 }
 
 type customFieldArgs struct {

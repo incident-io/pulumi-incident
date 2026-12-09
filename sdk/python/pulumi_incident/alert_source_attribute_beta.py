@@ -394,12 +394,12 @@ class AlertSourceAttributeBeta(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  alert_attribute_id: pulumi.Input[Optional[_builtins.str]] = None,
                  alert_source_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 array_values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaArrayValueArgs', 'AlertSourceAttributeBetaArrayValueArgsDict']]]]] = None,
-                 expression: pulumi.Input[Optional[Union['AlertSourceAttributeBetaExpressionArgs', 'AlertSourceAttributeBetaExpressionArgsDict']]] = None,
+                 array_values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaArrayValueArgs', 'AlertSourceAttributeBetaArrayValueArgsDict', 'outputs.AlertSourceAttributeBetaArrayValue']]]]] = None,
+                 expression: pulumi.Input[Optional[Union['AlertSourceAttributeBetaExpressionArgs', 'AlertSourceAttributeBetaExpressionArgsDict', 'outputs.AlertSourceAttributeBetaExpression']]] = None,
                  expression_ref: pulumi.Input[Optional[_builtins.str]] = None,
                  merge_strategy: pulumi.Input[Optional[_builtins.str]] = None,
-                 named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaNamedExpressionArgs', 'AlertSourceAttributeBetaNamedExpressionArgsDict']]]]] = None,
-                 value: pulumi.Input[Optional[Union['AlertSourceAttributeBetaValueArgs', 'AlertSourceAttributeBetaValueArgsDict']]] = None,
+                 named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaNamedExpressionArgs', 'AlertSourceAttributeBetaNamedExpressionArgsDict', 'outputs.AlertSourceAttributeBetaNamedExpression']]]]] = None,
+                 value: pulumi.Input[Optional[Union['AlertSourceAttributeBetaValueArgs', 'AlertSourceAttributeBetaValueArgsDict', 'outputs.AlertSourceAttributeBetaValue']]] = None,
                  value_literal: pulumi.Input[Optional[_builtins.str]] = None,
                  value_reference: pulumi.Input[Optional[_builtins.str]] = None,
                  values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -426,12 +426,12 @@ class AlertSourceAttributeBeta(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] alert_attribute_id: The alert attribute being bound. This also identifies the binding: an attribute can be bound at most once per source.
         :param pulumi.Input[_builtins.str] alert_source_id: The alert source this binding belongs to
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaArrayValueArgs', 'AlertSourceAttributeBetaArrayValueArgsDict']]]] array_values: Several values, spelled out. Needed when they mix fixed values and references.
-        :param pulumi.Input[Union['AlertSourceAttributeBetaExpressionArgs', 'AlertSourceAttributeBetaExpressionArgsDict']] expression: The expression this field is bound to. Declaring it binds its result.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaArrayValueArgs', 'AlertSourceAttributeBetaArrayValueArgsDict', 'outputs.AlertSourceAttributeBetaArrayValue']]]] array_values: Several values, spelled out. Needed when they mix fixed values and references.
+        :param pulumi.Input[Union['AlertSourceAttributeBetaExpressionArgs', 'AlertSourceAttributeBetaExpressionArgsDict', 'outputs.AlertSourceAttributeBetaExpression']] expression: The expression this field is bound to. Declaring it binds its result.
         :param pulumi.Input[_builtins.str] expression_ref: The name of a named_expression in this resource, whose result becomes the value.
         :param pulumi.Input[_builtins.str] merge_strategy: How values are combined when an alert is updated. Possible values are: `first_wins`, `last_wins`, `append`, `max`, `min`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaNamedExpressionArgs', 'AlertSourceAttributeBetaNamedExpressionArgsDict']]]] named_expressions: An expression this resource owns, addressed by name.
-        :param pulumi.Input[Union['AlertSourceAttributeBetaValueArgs', 'AlertSourceAttributeBetaValueArgsDict']] value: One value, spelled out. `value_literal` and `value_reference` are shorthand for this.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaNamedExpressionArgs', 'AlertSourceAttributeBetaNamedExpressionArgsDict', 'outputs.AlertSourceAttributeBetaNamedExpression']]]] named_expressions: An expression this resource owns, addressed by name.
+        :param pulumi.Input[Union['AlertSourceAttributeBetaValueArgs', 'AlertSourceAttributeBetaValueArgsDict', 'outputs.AlertSourceAttributeBetaValue']] value: One value, spelled out. `value_literal` and `value_reference` are shorthand for this.
         :param pulumi.Input[_builtins.str] value_literal: A fixed value. A catalog entry ID is a literal, not a reference.
         :param pulumi.Input[_builtins.str] value_reference: A reference into the scope, such as `payload.team`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Several fixed values. For a mix of fixed values and references, use array_value.
@@ -477,12 +477,12 @@ class AlertSourceAttributeBeta(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  alert_attribute_id: pulumi.Input[Optional[_builtins.str]] = None,
                  alert_source_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 array_values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaArrayValueArgs', 'AlertSourceAttributeBetaArrayValueArgsDict']]]]] = None,
-                 expression: pulumi.Input[Optional[Union['AlertSourceAttributeBetaExpressionArgs', 'AlertSourceAttributeBetaExpressionArgsDict']]] = None,
+                 array_values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaArrayValueArgs', 'AlertSourceAttributeBetaArrayValueArgsDict', 'outputs.AlertSourceAttributeBetaArrayValue']]]]] = None,
+                 expression: pulumi.Input[Optional[Union['AlertSourceAttributeBetaExpressionArgs', 'AlertSourceAttributeBetaExpressionArgsDict', 'outputs.AlertSourceAttributeBetaExpression']]] = None,
                  expression_ref: pulumi.Input[Optional[_builtins.str]] = None,
                  merge_strategy: pulumi.Input[Optional[_builtins.str]] = None,
-                 named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaNamedExpressionArgs', 'AlertSourceAttributeBetaNamedExpressionArgsDict']]]]] = None,
-                 value: pulumi.Input[Optional[Union['AlertSourceAttributeBetaValueArgs', 'AlertSourceAttributeBetaValueArgsDict']]] = None,
+                 named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaNamedExpressionArgs', 'AlertSourceAttributeBetaNamedExpressionArgsDict', 'outputs.AlertSourceAttributeBetaNamedExpression']]]]] = None,
+                 value: pulumi.Input[Optional[Union['AlertSourceAttributeBetaValueArgs', 'AlertSourceAttributeBetaValueArgsDict', 'outputs.AlertSourceAttributeBetaValue']]] = None,
                  value_literal: pulumi.Input[Optional[_builtins.str]] = None,
                  value_reference: pulumi.Input[Optional[_builtins.str]] = None,
                  values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -522,12 +522,12 @@ class AlertSourceAttributeBeta(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             alert_attribute_id: pulumi.Input[Optional[_builtins.str]] = None,
             alert_source_id: pulumi.Input[Optional[_builtins.str]] = None,
-            array_values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaArrayValueArgs', 'AlertSourceAttributeBetaArrayValueArgsDict']]]]] = None,
-            expression: pulumi.Input[Optional[Union['AlertSourceAttributeBetaExpressionArgs', 'AlertSourceAttributeBetaExpressionArgsDict']]] = None,
+            array_values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaArrayValueArgs', 'AlertSourceAttributeBetaArrayValueArgsDict', 'outputs.AlertSourceAttributeBetaArrayValue']]]]] = None,
+            expression: pulumi.Input[Optional[Union['AlertSourceAttributeBetaExpressionArgs', 'AlertSourceAttributeBetaExpressionArgsDict', 'outputs.AlertSourceAttributeBetaExpression']]] = None,
             expression_ref: pulumi.Input[Optional[_builtins.str]] = None,
             merge_strategy: pulumi.Input[Optional[_builtins.str]] = None,
-            named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaNamedExpressionArgs', 'AlertSourceAttributeBetaNamedExpressionArgsDict']]]]] = None,
-            value: pulumi.Input[Optional[Union['AlertSourceAttributeBetaValueArgs', 'AlertSourceAttributeBetaValueArgsDict']]] = None,
+            named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaNamedExpressionArgs', 'AlertSourceAttributeBetaNamedExpressionArgsDict', 'outputs.AlertSourceAttributeBetaNamedExpression']]]]] = None,
+            value: pulumi.Input[Optional[Union['AlertSourceAttributeBetaValueArgs', 'AlertSourceAttributeBetaValueArgsDict', 'outputs.AlertSourceAttributeBetaValue']]] = None,
             value_literal: pulumi.Input[Optional[_builtins.str]] = None,
             value_reference: pulumi.Input[Optional[_builtins.str]] = None,
             values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> 'AlertSourceAttributeBeta':
@@ -540,12 +540,12 @@ class AlertSourceAttributeBeta(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] alert_attribute_id: The alert attribute being bound. This also identifies the binding: an attribute can be bound at most once per source.
         :param pulumi.Input[_builtins.str] alert_source_id: The alert source this binding belongs to
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaArrayValueArgs', 'AlertSourceAttributeBetaArrayValueArgsDict']]]] array_values: Several values, spelled out. Needed when they mix fixed values and references.
-        :param pulumi.Input[Union['AlertSourceAttributeBetaExpressionArgs', 'AlertSourceAttributeBetaExpressionArgsDict']] expression: The expression this field is bound to. Declaring it binds its result.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaArrayValueArgs', 'AlertSourceAttributeBetaArrayValueArgsDict', 'outputs.AlertSourceAttributeBetaArrayValue']]]] array_values: Several values, spelled out. Needed when they mix fixed values and references.
+        :param pulumi.Input[Union['AlertSourceAttributeBetaExpressionArgs', 'AlertSourceAttributeBetaExpressionArgsDict', 'outputs.AlertSourceAttributeBetaExpression']] expression: The expression this field is bound to. Declaring it binds its result.
         :param pulumi.Input[_builtins.str] expression_ref: The name of a named_expression in this resource, whose result becomes the value.
         :param pulumi.Input[_builtins.str] merge_strategy: How values are combined when an alert is updated. Possible values are: `first_wins`, `last_wins`, `append`, `max`, `min`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaNamedExpressionArgs', 'AlertSourceAttributeBetaNamedExpressionArgsDict']]]] named_expressions: An expression this resource owns, addressed by name.
-        :param pulumi.Input[Union['AlertSourceAttributeBetaValueArgs', 'AlertSourceAttributeBetaValueArgsDict']] value: One value, spelled out. `value_literal` and `value_reference` are shorthand for this.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaNamedExpressionArgs', 'AlertSourceAttributeBetaNamedExpressionArgsDict', 'outputs.AlertSourceAttributeBetaNamedExpression']]]] named_expressions: An expression this resource owns, addressed by name.
+        :param pulumi.Input[Union['AlertSourceAttributeBetaValueArgs', 'AlertSourceAttributeBetaValueArgsDict', 'outputs.AlertSourceAttributeBetaValue']] value: One value, spelled out. `value_literal` and `value_reference` are shorthand for this.
         :param pulumi.Input[_builtins.str] value_literal: A fixed value. A catalog entry ID is a literal, not a reference.
         :param pulumi.Input[_builtins.str] value_reference: A reference into the scope, such as `payload.team`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Several fixed values. For a mix of fixed values and references, use array_value.
@@ -566,6 +566,34 @@ class AlertSourceAttributeBeta(pulumi.CustomResource):
         __props__.__dict__["value_reference"] = value_reference
         __props__.__dict__["values"] = values
         return AlertSourceAttributeBeta(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            alert_attribute_id: pulumi.Input[Optional[_builtins.str]] = None,
+            alert_source_id: pulumi.Input[Optional[_builtins.str]] = None,
+            array_values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaArrayValueArgs', 'AlertSourceAttributeBetaArrayValueArgsDict', 'outputs.AlertSourceAttributeBetaArrayValue']]]]] = None,
+            expression: pulumi.Input[Optional[Union['AlertSourceAttributeBetaExpressionArgs', 'AlertSourceAttributeBetaExpressionArgsDict', 'outputs.AlertSourceAttributeBetaExpression']]] = None,
+            expression_ref: pulumi.Input[Optional[_builtins.str]] = None,
+            merge_strategy: pulumi.Input[Optional[_builtins.str]] = None,
+            named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceAttributeBetaNamedExpressionArgs', 'AlertSourceAttributeBetaNamedExpressionArgsDict', 'outputs.AlertSourceAttributeBetaNamedExpression']]]]] = None,
+            value: pulumi.Input[Optional[Union['AlertSourceAttributeBetaValueArgs', 'AlertSourceAttributeBetaValueArgsDict', 'outputs.AlertSourceAttributeBetaValue']]] = None,
+            value_literal: pulumi.Input[Optional[_builtins.str]] = None,
+            value_reference: pulumi.Input[Optional[_builtins.str]] = None,
+            values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["alertAttributeId"] = alert_attribute_id
+        __props__["alertSourceId"] = alert_source_id
+        __props__["arrayValues"] = array_values
+        __props__["expression"] = expression
+        __props__["expressionRef"] = expression_ref
+        __props__["mergeStrategy"] = merge_strategy
+        __props__["namedExpressions"] = named_expressions
+        __props__["value"] = value
+        __props__["valueLiteral"] = value_literal
+        __props__["valueReference"] = value_reference
+        __props__["values"] = values
+        return pulumi.runtime.exists_resource(None, 'incident:index/alertSourceAttributeBeta:AlertSourceAttributeBeta', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="alertAttributeId")

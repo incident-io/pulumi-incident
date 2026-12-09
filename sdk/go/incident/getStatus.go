@@ -55,7 +55,7 @@ import (
 //			}
 //			// Reference the status by its ID.
 //			_ = incident.GetStatusOutput(ctx, incident.GetStatusOutputArgs{
-//				Id: cleanUpStatus.ID().ToIDOutput().ToStringOutput(),
+//				Id: cleanUpStatus.ID(),
 //			}, nil)
 //			return nil
 //		})

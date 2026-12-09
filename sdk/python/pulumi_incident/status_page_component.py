@@ -161,7 +161,7 @@ class StatusPageComponent(pulumi.CustomResource):
             description="The public REST API")
         # The description is optional. Drop the attribute to clear one.
         dashboard = incident.StatusPageComponent("dashboard", name="Dashboard")
-        # Terraform claims what it manages, so a component can't be edited in the dashboard. Set
+        # Pulumi claims what it manages, so a component can't be edited in the dashboard. Set
         # unlock_in_dashboard to leave it editable there, and ignore the attributes people change.
         edited_by_hand = incident.StatusPageComponent("edited_by_hand",
             name="Email delivery",
@@ -218,7 +218,7 @@ class StatusPageComponent(pulumi.CustomResource):
             description="The public REST API")
         # The description is optional. Drop the attribute to clear one.
         dashboard = incident.StatusPageComponent("dashboard", name="Dashboard")
-        # Terraform claims what it manages, so a component can't be edited in the dashboard. Set
+        # Pulumi claims what it manages, so a component can't be edited in the dashboard. Set
         # unlock_in_dashboard to leave it editable there, and ignore the attributes people change.
         edited_by_hand = incident.StatusPageComponent("edited_by_hand",
             name="Email delivery",
@@ -304,6 +304,18 @@ class StatusPageComponent(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["unlock_in_dashboard"] = unlock_in_dashboard
         return StatusPageComponent(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["description"] = description
+        __props__["name"] = name
+        __props__["unlockInDashboard"] = unlock_in_dashboard
+        return pulumi.runtime.exists_resource(None, 'incident:index/statusPageComponent:StatusPageComponent', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

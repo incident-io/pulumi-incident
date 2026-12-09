@@ -173,6 +173,12 @@ func (CatalogTypeState) ElementType() reflect.Type {
 	return reflect.TypeOf((*catalogTypeState)(nil)).Elem()
 }
 
+// CatalogTypeExists checks whether an existing CatalogType resource with the given ID exists.
+func CatalogTypeExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CatalogTypeState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/catalogType:CatalogType", id, state, "", opts...)
+}
+
 type catalogTypeArgs struct {
 	// The categories that this type belongs to, to be shown in the web dashboard. Possible values are: `customer`, `issue-tracker`, `product-feature`, `service`, `on-call`, `team`, `user`.
 	Categories []string `pulumi:"categories"`

@@ -198,6 +198,12 @@ func (TeamGroupingPreferenceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*teamGroupingPreferenceState)(nil)).Elem()
 }
 
+// TeamGroupingPreferenceExists checks whether an existing TeamGroupingPreference resource with the given ID exists.
+func TeamGroupingPreferenceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TeamGroupingPreferenceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/teamGroupingPreference:TeamGroupingPreference", id, state, "", opts...)
+}
+
 type teamGroupingPreferenceArgs struct {
 	// The grouping settings applied to this team's alerts on every alert route they match.
 	Default TeamGroupingPreferenceDefault `pulumi:"default"`

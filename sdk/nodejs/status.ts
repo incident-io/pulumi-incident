@@ -22,7 +22,7 @@ import * as utilities from "./utilities";
  *
  * // Statuses are ordered by rank within their category, lowest first. Give every status
  * // in a category a rank and the order is whatever the config says, rather than the order
- * // Terraform happened to create them in.
+ * // Pulumi happened to create them in.
  * //
  * // Leaving gaps is worth doing: a status can then be slotted between two others without
  * // renumbering them.
@@ -52,6 +52,17 @@ export class Status extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: StatusState, opts?: pulumi.CustomResourceOptions): Status {
         return new Status(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing Status resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: StatusState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("incident:index/status:Status", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */

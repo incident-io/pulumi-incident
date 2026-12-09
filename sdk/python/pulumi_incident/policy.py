@@ -504,20 +504,20 @@ class Policy(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 assignment_rules: pulumi.Input[Optional[Union['PolicyAssignmentRulesArgs', 'PolicyAssignmentRulesArgsDict']]] = None,
-                 condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyConditionGroupArgs', 'PolicyConditionGroupArgsDict']]]]] = None,
-                 debrief: pulumi.Input[Optional[Union['PolicyDebriefArgs', 'PolicyDebriefArgsDict']]] = None,
+                 assignment_rules: pulumi.Input[Optional[Union['PolicyAssignmentRulesArgs', 'PolicyAssignmentRulesArgsDict', 'outputs.PolicyAssignmentRules']]] = None,
+                 condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyConditionGroupArgs', 'PolicyConditionGroupArgsDict', 'outputs.PolicyConditionGroup']]]]] = None,
+                 debrief: pulumi.Input[Optional[Union['PolicyDebriefArgs', 'PolicyDebriefArgsDict', 'outputs.PolicyDebrief']]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
-                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyExpressionArgs', 'PolicyExpressionArgsDict']]]]] = None,
-                 follow_up: pulumi.Input[Optional[Union['PolicyFollowUpArgs', 'PolicyFollowUpArgsDict']]] = None,
+                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyExpressionArgs', 'PolicyExpressionArgsDict', 'outputs.PolicyExpression']]]]] = None,
+                 follow_up: pulumi.Input[Optional[Union['PolicyFollowUpArgs', 'PolicyFollowUpArgsDict', 'outputs.PolicyFollowUp']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 on_call_readiness: pulumi.Input[Optional[Union['PolicyOnCallReadinessArgs', 'PolicyOnCallReadinessArgsDict']]] = None,
-                 post_mortem: pulumi.Input[Optional[Union['PolicyPostMortemArgs', 'PolicyPostMortemArgsDict']]] = None,
-                 schedule: pulumi.Input[Optional[Union['PolicyScheduleArgs', 'PolicyScheduleArgsDict']]] = None,
-                 shift_conflict: pulumi.Input[Optional[Union['PolicyShiftConflictArgs', 'PolicyShiftConflictArgsDict']]] = None,
+                 on_call_readiness: pulumi.Input[Optional[Union['PolicyOnCallReadinessArgs', 'PolicyOnCallReadinessArgsDict', 'outputs.PolicyOnCallReadiness']]] = None,
+                 post_mortem: pulumi.Input[Optional[Union['PolicyPostMortemArgs', 'PolicyPostMortemArgsDict', 'outputs.PolicyPostMortem']]] = None,
+                 schedule: pulumi.Input[Optional[Union['PolicyScheduleArgs', 'PolicyScheduleArgsDict', 'outputs.PolicySchedule']]] = None,
+                 shift_conflict: pulumi.Input[Optional[Union['PolicyShiftConflictArgs', 'PolicyShiftConflictArgsDict', 'outputs.PolicyShiftConflict']]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
-                 vacation_conflict: pulumi.Input[Optional[Union['PolicyVacationConflictArgs', 'PolicyVacationConflictArgsDict']]] = None,
+                 vacation_conflict: pulumi.Input[Optional[Union['PolicyVacationConflictArgs', 'PolicyVacationConflictArgsDict', 'outputs.PolicyVacationConflict']]] = None,
                  __props__=None):
         """
         Manage the policies that encode how your organisation should handle incidents.
@@ -818,20 +818,20 @@ class Policy(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['PolicyAssignmentRulesArgs', 'PolicyAssignmentRulesArgsDict']] assignment_rules: Who to assign a finding to, and when to remind them. On a policy type that assigns the user the finding is about (`on_call_readiness` and `vacation_conflict`), set only the reminders and leave out `bindings`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyConditionGroupArgs', 'PolicyConditionGroupArgsDict']]]] condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
-        :param pulumi.Input[Union['PolicyDebriefArgs', 'PolicyDebriefArgsDict']] debrief: Makes this a debrief policy, stating what a debrief must satisfy and when it falls due.
+        :param pulumi.Input[Union['PolicyAssignmentRulesArgs', 'PolicyAssignmentRulesArgsDict', 'outputs.PolicyAssignmentRules']] assignment_rules: Who to assign a finding to, and when to remind them. On a policy type that assigns the user the finding is about (`on_call_readiness` and `vacation_conflict`), set only the reminders and leave out `bindings`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyConditionGroupArgs', 'PolicyConditionGroupArgsDict', 'outputs.PolicyConditionGroup']]]] condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
+        :param pulumi.Input[Union['PolicyDebriefArgs', 'PolicyDebriefArgsDict', 'outputs.PolicyDebrief']] debrief: Makes this a debrief policy, stating what a debrief must satisfy and when it falls due.
         :param pulumi.Input[_builtins.str] description: Human readable description of the policy
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyExpressionArgs', 'PolicyExpressionArgsDict']]]] expressions: The expressions to be prepared for use by steps and conditions
-        :param pulumi.Input[Union['PolicyFollowUpArgs', 'PolicyFollowUpArgsDict']] follow_up: Makes this a follow*up policy, stating what a follow*up must satisfy and when it falls due.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyExpressionArgs', 'PolicyExpressionArgsDict', 'outputs.PolicyExpression']]]] expressions: The expressions to be prepared for use by steps and conditions
+        :param pulumi.Input[Union['PolicyFollowUpArgs', 'PolicyFollowUpArgsDict', 'outputs.PolicyFollowUp']] follow_up: Makes this a follow*up policy, stating what a follow*up must satisfy and when it falls due.
         :param pulumi.Input[_builtins.str] name: Human readable name of the policy
-        :param pulumi.Input[Union['PolicyOnCallReadinessArgs', 'PolicyOnCallReadinessArgsDict']] on_call_readiness: Makes this an on-call readiness policy, which checks that users have suitable notification methods. The assignee is always the user the finding is about, so `assignment_rules` takes reminders but no `bindings`. A finding is due as soon as it is found, so only non-negative `reminder_due_date_offset_hours` and `reminder_cadence_after` apply.
-        :param pulumi.Input[Union['PolicyPostMortemArgs', 'PolicyPostMortemArgsDict']] post_mortem: Makes this a post*mortem policy, stating what a post*mortem must satisfy and when it falls due.
-        :param pulumi.Input[Union['PolicyScheduleArgs', 'PolicyScheduleArgsDict']] schedule: Makes this a schedule policy, which detects gaps in on-call coverage.
-        :param pulumi.Input[Union['PolicyShiftConflictArgs', 'PolicyShiftConflictArgsDict']] shift_conflict: Makes this a shift-conflict policy, which flags users who are on call in two or more places at once. It takes no configuration, so set it to an empty object. The assignee is always the user the finding is about, so `assignment_rules` takes reminders but no `bindings`. A finding is due when the conflict starts, so reminders can come before it.
+        :param pulumi.Input[Union['PolicyOnCallReadinessArgs', 'PolicyOnCallReadinessArgsDict', 'outputs.PolicyOnCallReadiness']] on_call_readiness: Makes this an on-call readiness policy, which checks that users have suitable notification methods. The assignee is always the user the finding is about, so `assignment_rules` takes reminders but no `bindings`. A finding is due as soon as it is found, so only non-negative `reminder_due_date_offset_hours` and `reminder_cadence_after` apply.
+        :param pulumi.Input[Union['PolicyPostMortemArgs', 'PolicyPostMortemArgsDict', 'outputs.PolicyPostMortem']] post_mortem: Makes this a post*mortem policy, stating what a post*mortem must satisfy and when it falls due.
+        :param pulumi.Input[Union['PolicyScheduleArgs', 'PolicyScheduleArgsDict', 'outputs.PolicySchedule']] schedule: Makes this a schedule policy, which detects gaps in on-call coverage.
+        :param pulumi.Input[Union['PolicyShiftConflictArgs', 'PolicyShiftConflictArgsDict', 'outputs.PolicyShiftConflict']] shift_conflict: Makes this a shift-conflict policy, which flags users who are on call in two or more places at once. It takes no configuration, so set it to an empty object. The assignee is always the user the finding is about, so `assignment_rules` takes reminders but no `bindings`. A finding is due when the conflict starts, so reminders can come before it.
         :param pulumi.Input[_builtins.str] status: Disabled policies stop evaluating but keep their config. Possible values are: `enabled`, `disabled`.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
-        :param pulumi.Input[Union['PolicyVacationConflictArgs', 'PolicyVacationConflictArgsDict']] vacation_conflict: Makes this a vacation-conflict policy, which flags responders rota'd on while they are away. It takes no configuration, so set it to an empty object. The assignee is always the user the finding is about, so `assignment_rules` takes reminders but no `bindings`.
+        :param pulumi.Input[Union['PolicyVacationConflictArgs', 'PolicyVacationConflictArgsDict', 'outputs.PolicyVacationConflict']] vacation_conflict: Makes this a vacation-conflict policy, which flags responders rota'd on while they are away. It takes no configuration, so set it to an empty object. The assignee is always the user the finding is about, so `assignment_rules` takes reminders but no `bindings`.
         """
         ...
     @overload
@@ -1151,20 +1151,20 @@ class Policy(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 assignment_rules: pulumi.Input[Optional[Union['PolicyAssignmentRulesArgs', 'PolicyAssignmentRulesArgsDict']]] = None,
-                 condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyConditionGroupArgs', 'PolicyConditionGroupArgsDict']]]]] = None,
-                 debrief: pulumi.Input[Optional[Union['PolicyDebriefArgs', 'PolicyDebriefArgsDict']]] = None,
+                 assignment_rules: pulumi.Input[Optional[Union['PolicyAssignmentRulesArgs', 'PolicyAssignmentRulesArgsDict', 'outputs.PolicyAssignmentRules']]] = None,
+                 condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyConditionGroupArgs', 'PolicyConditionGroupArgsDict', 'outputs.PolicyConditionGroup']]]]] = None,
+                 debrief: pulumi.Input[Optional[Union['PolicyDebriefArgs', 'PolicyDebriefArgsDict', 'outputs.PolicyDebrief']]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
-                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyExpressionArgs', 'PolicyExpressionArgsDict']]]]] = None,
-                 follow_up: pulumi.Input[Optional[Union['PolicyFollowUpArgs', 'PolicyFollowUpArgsDict']]] = None,
+                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyExpressionArgs', 'PolicyExpressionArgsDict', 'outputs.PolicyExpression']]]]] = None,
+                 follow_up: pulumi.Input[Optional[Union['PolicyFollowUpArgs', 'PolicyFollowUpArgsDict', 'outputs.PolicyFollowUp']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 on_call_readiness: pulumi.Input[Optional[Union['PolicyOnCallReadinessArgs', 'PolicyOnCallReadinessArgsDict']]] = None,
-                 post_mortem: pulumi.Input[Optional[Union['PolicyPostMortemArgs', 'PolicyPostMortemArgsDict']]] = None,
-                 schedule: pulumi.Input[Optional[Union['PolicyScheduleArgs', 'PolicyScheduleArgsDict']]] = None,
-                 shift_conflict: pulumi.Input[Optional[Union['PolicyShiftConflictArgs', 'PolicyShiftConflictArgsDict']]] = None,
+                 on_call_readiness: pulumi.Input[Optional[Union['PolicyOnCallReadinessArgs', 'PolicyOnCallReadinessArgsDict', 'outputs.PolicyOnCallReadiness']]] = None,
+                 post_mortem: pulumi.Input[Optional[Union['PolicyPostMortemArgs', 'PolicyPostMortemArgsDict', 'outputs.PolicyPostMortem']]] = None,
+                 schedule: pulumi.Input[Optional[Union['PolicyScheduleArgs', 'PolicyScheduleArgsDict', 'outputs.PolicySchedule']]] = None,
+                 shift_conflict: pulumi.Input[Optional[Union['PolicyShiftConflictArgs', 'PolicyShiftConflictArgsDict', 'outputs.PolicyShiftConflict']]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
-                 vacation_conflict: pulumi.Input[Optional[Union['PolicyVacationConflictArgs', 'PolicyVacationConflictArgsDict']]] = None,
+                 vacation_conflict: pulumi.Input[Optional[Union['PolicyVacationConflictArgs', 'PolicyVacationConflictArgsDict', 'outputs.PolicyVacationConflict']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -1203,21 +1203,21 @@ class Policy(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            assignment_rules: pulumi.Input[Optional[Union['PolicyAssignmentRulesArgs', 'PolicyAssignmentRulesArgsDict']]] = None,
-            condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyConditionGroupArgs', 'PolicyConditionGroupArgsDict']]]]] = None,
-            debrief: pulumi.Input[Optional[Union['PolicyDebriefArgs', 'PolicyDebriefArgsDict']]] = None,
+            assignment_rules: pulumi.Input[Optional[Union['PolicyAssignmentRulesArgs', 'PolicyAssignmentRulesArgsDict', 'outputs.PolicyAssignmentRules']]] = None,
+            condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyConditionGroupArgs', 'PolicyConditionGroupArgsDict', 'outputs.PolicyConditionGroup']]]]] = None,
+            debrief: pulumi.Input[Optional[Union['PolicyDebriefArgs', 'PolicyDebriefArgsDict', 'outputs.PolicyDebrief']]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
-            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyExpressionArgs', 'PolicyExpressionArgsDict']]]]] = None,
-            follow_up: pulumi.Input[Optional[Union['PolicyFollowUpArgs', 'PolicyFollowUpArgsDict']]] = None,
+            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyExpressionArgs', 'PolicyExpressionArgsDict', 'outputs.PolicyExpression']]]]] = None,
+            follow_up: pulumi.Input[Optional[Union['PolicyFollowUpArgs', 'PolicyFollowUpArgsDict', 'outputs.PolicyFollowUp']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            on_call_readiness: pulumi.Input[Optional[Union['PolicyOnCallReadinessArgs', 'PolicyOnCallReadinessArgsDict']]] = None,
+            on_call_readiness: pulumi.Input[Optional[Union['PolicyOnCallReadinessArgs', 'PolicyOnCallReadinessArgsDict', 'outputs.PolicyOnCallReadiness']]] = None,
             policy_type: pulumi.Input[Optional[_builtins.str]] = None,
-            post_mortem: pulumi.Input[Optional[Union['PolicyPostMortemArgs', 'PolicyPostMortemArgsDict']]] = None,
-            schedule: pulumi.Input[Optional[Union['PolicyScheduleArgs', 'PolicyScheduleArgsDict']]] = None,
-            shift_conflict: pulumi.Input[Optional[Union['PolicyShiftConflictArgs', 'PolicyShiftConflictArgsDict']]] = None,
+            post_mortem: pulumi.Input[Optional[Union['PolicyPostMortemArgs', 'PolicyPostMortemArgsDict', 'outputs.PolicyPostMortem']]] = None,
+            schedule: pulumi.Input[Optional[Union['PolicyScheduleArgs', 'PolicyScheduleArgsDict', 'outputs.PolicySchedule']]] = None,
+            shift_conflict: pulumi.Input[Optional[Union['PolicyShiftConflictArgs', 'PolicyShiftConflictArgsDict', 'outputs.PolicyShiftConflict']]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
-            vacation_conflict: pulumi.Input[Optional[Union['PolicyVacationConflictArgs', 'PolicyVacationConflictArgsDict']]] = None) -> 'Policy':
+            vacation_conflict: pulumi.Input[Optional[Union['PolicyVacationConflictArgs', 'PolicyVacationConflictArgsDict', 'outputs.PolicyVacationConflict']]] = None) -> 'Policy':
         """
         Get an existing Policy resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -1225,21 +1225,21 @@ class Policy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['PolicyAssignmentRulesArgs', 'PolicyAssignmentRulesArgsDict']] assignment_rules: Who to assign a finding to, and when to remind them. On a policy type that assigns the user the finding is about (`on_call_readiness` and `vacation_conflict`), set only the reminders and leave out `bindings`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyConditionGroupArgs', 'PolicyConditionGroupArgsDict']]]] condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
-        :param pulumi.Input[Union['PolicyDebriefArgs', 'PolicyDebriefArgsDict']] debrief: Makes this a debrief policy, stating what a debrief must satisfy and when it falls due.
+        :param pulumi.Input[Union['PolicyAssignmentRulesArgs', 'PolicyAssignmentRulesArgsDict', 'outputs.PolicyAssignmentRules']] assignment_rules: Who to assign a finding to, and when to remind them. On a policy type that assigns the user the finding is about (`on_call_readiness` and `vacation_conflict`), set only the reminders and leave out `bindings`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyConditionGroupArgs', 'PolicyConditionGroupArgsDict', 'outputs.PolicyConditionGroup']]]] condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
+        :param pulumi.Input[Union['PolicyDebriefArgs', 'PolicyDebriefArgsDict', 'outputs.PolicyDebrief']] debrief: Makes this a debrief policy, stating what a debrief must satisfy and when it falls due.
         :param pulumi.Input[_builtins.str] description: Human readable description of the policy
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyExpressionArgs', 'PolicyExpressionArgsDict']]]] expressions: The expressions to be prepared for use by steps and conditions
-        :param pulumi.Input[Union['PolicyFollowUpArgs', 'PolicyFollowUpArgsDict']] follow_up: Makes this a follow*up policy, stating what a follow*up must satisfy and when it falls due.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyExpressionArgs', 'PolicyExpressionArgsDict', 'outputs.PolicyExpression']]]] expressions: The expressions to be prepared for use by steps and conditions
+        :param pulumi.Input[Union['PolicyFollowUpArgs', 'PolicyFollowUpArgsDict', 'outputs.PolicyFollowUp']] follow_up: Makes this a follow*up policy, stating what a follow*up must satisfy and when it falls due.
         :param pulumi.Input[_builtins.str] name: Human readable name of the policy
-        :param pulumi.Input[Union['PolicyOnCallReadinessArgs', 'PolicyOnCallReadinessArgsDict']] on_call_readiness: Makes this an on-call readiness policy, which checks that users have suitable notification methods. The assignee is always the user the finding is about, so `assignment_rules` takes reminders but no `bindings`. A finding is due as soon as it is found, so only non-negative `reminder_due_date_offset_hours` and `reminder_cadence_after` apply.
+        :param pulumi.Input[Union['PolicyOnCallReadinessArgs', 'PolicyOnCallReadinessArgsDict', 'outputs.PolicyOnCallReadiness']] on_call_readiness: Makes this an on-call readiness policy, which checks that users have suitable notification methods. The assignee is always the user the finding is about, so `assignment_rules` takes reminders but no `bindings`. A finding is due as soon as it is found, so only non-negative `reminder_due_date_offset_hours` and `reminder_cadence_after` apply.
         :param pulumi.Input[_builtins.str] policy_type: Type of the policy, specifying what this applies to. Possible values are: `debrief`, `follow_up`, `on_call_readiness`, `post_mortem`, `schedule`, `shift_conflict`, `vacation_conflict`. Determined by which config block is set.
-        :param pulumi.Input[Union['PolicyPostMortemArgs', 'PolicyPostMortemArgsDict']] post_mortem: Makes this a post*mortem policy, stating what a post*mortem must satisfy and when it falls due.
-        :param pulumi.Input[Union['PolicyScheduleArgs', 'PolicyScheduleArgsDict']] schedule: Makes this a schedule policy, which detects gaps in on-call coverage.
-        :param pulumi.Input[Union['PolicyShiftConflictArgs', 'PolicyShiftConflictArgsDict']] shift_conflict: Makes this a shift-conflict policy, which flags users who are on call in two or more places at once. It takes no configuration, so set it to an empty object. The assignee is always the user the finding is about, so `assignment_rules` takes reminders but no `bindings`. A finding is due when the conflict starts, so reminders can come before it.
+        :param pulumi.Input[Union['PolicyPostMortemArgs', 'PolicyPostMortemArgsDict', 'outputs.PolicyPostMortem']] post_mortem: Makes this a post*mortem policy, stating what a post*mortem must satisfy and when it falls due.
+        :param pulumi.Input[Union['PolicyScheduleArgs', 'PolicyScheduleArgsDict', 'outputs.PolicySchedule']] schedule: Makes this a schedule policy, which detects gaps in on-call coverage.
+        :param pulumi.Input[Union['PolicyShiftConflictArgs', 'PolicyShiftConflictArgsDict', 'outputs.PolicyShiftConflict']] shift_conflict: Makes this a shift-conflict policy, which flags users who are on call in two or more places at once. It takes no configuration, so set it to an empty object. The assignee is always the user the finding is about, so `assignment_rules` takes reminders but no `bindings`. A finding is due when the conflict starts, so reminders can come before it.
         :param pulumi.Input[_builtins.str] status: Disabled policies stop evaluating but keep their config. Possible values are: `enabled`, `disabled`.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
-        :param pulumi.Input[Union['PolicyVacationConflictArgs', 'PolicyVacationConflictArgsDict']] vacation_conflict: Makes this a vacation-conflict policy, which flags responders rota'd on while they are away. It takes no configuration, so set it to an empty object. The assignee is always the user the finding is about, so `assignment_rules` takes reminders but no `bindings`.
+        :param pulumi.Input[Union['PolicyVacationConflictArgs', 'PolicyVacationConflictArgsDict', 'outputs.PolicyVacationConflict']] vacation_conflict: Makes this a vacation-conflict policy, which flags responders rota'd on while they are away. It takes no configuration, so set it to an empty object. The assignee is always the user the finding is about, so `assignment_rules` takes reminders but no `bindings`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1261,6 +1261,42 @@ class Policy(pulumi.CustomResource):
         __props__.__dict__["unlock_in_dashboard"] = unlock_in_dashboard
         __props__.__dict__["vacation_conflict"] = vacation_conflict
         return Policy(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            assignment_rules: pulumi.Input[Optional[Union['PolicyAssignmentRulesArgs', 'PolicyAssignmentRulesArgsDict', 'outputs.PolicyAssignmentRules']]] = None,
+            condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyConditionGroupArgs', 'PolicyConditionGroupArgsDict', 'outputs.PolicyConditionGroup']]]]] = None,
+            debrief: pulumi.Input[Optional[Union['PolicyDebriefArgs', 'PolicyDebriefArgsDict', 'outputs.PolicyDebrief']]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyExpressionArgs', 'PolicyExpressionArgsDict', 'outputs.PolicyExpression']]]]] = None,
+            follow_up: pulumi.Input[Optional[Union['PolicyFollowUpArgs', 'PolicyFollowUpArgsDict', 'outputs.PolicyFollowUp']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            on_call_readiness: pulumi.Input[Optional[Union['PolicyOnCallReadinessArgs', 'PolicyOnCallReadinessArgsDict', 'outputs.PolicyOnCallReadiness']]] = None,
+            policy_type: pulumi.Input[Optional[_builtins.str]] = None,
+            post_mortem: pulumi.Input[Optional[Union['PolicyPostMortemArgs', 'PolicyPostMortemArgsDict', 'outputs.PolicyPostMortem']]] = None,
+            schedule: pulumi.Input[Optional[Union['PolicyScheduleArgs', 'PolicyScheduleArgsDict', 'outputs.PolicySchedule']]] = None,
+            shift_conflict: pulumi.Input[Optional[Union['PolicyShiftConflictArgs', 'PolicyShiftConflictArgsDict', 'outputs.PolicyShiftConflict']]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
+            vacation_conflict: pulumi.Input[Optional[Union['PolicyVacationConflictArgs', 'PolicyVacationConflictArgsDict', 'outputs.PolicyVacationConflict']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["assignmentRules"] = assignment_rules
+        __props__["conditionGroups"] = condition_groups
+        __props__["debrief"] = debrief
+        __props__["description"] = description
+        __props__["expressions"] = expressions
+        __props__["followUp"] = follow_up
+        __props__["name"] = name
+        __props__["onCallReadiness"] = on_call_readiness
+        __props__["policyType"] = policy_type
+        __props__["postMortem"] = post_mortem
+        __props__["schedule"] = schedule
+        __props__["shiftConflict"] = shift_conflict
+        __props__["status"] = status
+        __props__["unlockInDashboard"] = unlock_in_dashboard
+        __props__["vacationConflict"] = vacation_conflict
+        return pulumi.runtime.exists_resource(None, 'incident:index/policy:Policy', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="assignmentRules")

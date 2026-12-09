@@ -104,6 +104,12 @@ func (CatalogEntriesState) ElementType() reflect.Type {
 	return reflect.TypeOf((*catalogEntriesState)(nil)).Elem()
 }
 
+// CatalogEntriesExists checks whether an existing CatalogEntries resource with the given ID exists.
+func CatalogEntriesExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CatalogEntriesState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/catalogEntries:CatalogEntries", id, state, "", opts...)
+}
+
 type catalogEntriesArgs struct {
 	// ID of this catalog type
 	CatalogEntriesId string `pulumi:"catalogEntriesId"`

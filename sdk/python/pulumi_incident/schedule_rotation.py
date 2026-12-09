@@ -376,14 +376,14 @@ class ScheduleRotation(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  concurrent_shifts: pulumi.Input[Optional[_builtins.int]] = None,
                  first_interval_starts_at: pulumi.Input[Optional[_builtins.str]] = None,
-                 handovers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleRotationHandoverArgs', 'ScheduleRotationHandoverArgsDict']]]]] = None,
+                 handovers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleRotationHandoverArgs', 'ScheduleRotationHandoverArgsDict', 'outputs.ScheduleRotationHandover']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  rank: pulumi.Input[Optional[_builtins.int]] = None,
                  rollout: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule_id: pulumi.Input[Optional[_builtins.str]] = None,
                  scheduling_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 working_intervals: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleRotationWorkingIntervalArgs', 'ScheduleRotationWorkingIntervalArgsDict']]]]] = None,
+                 working_intervals: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleRotationWorkingIntervalArgs', 'ScheduleRotationWorkingIntervalArgsDict', 'outputs.ScheduleRotationWorkingInterval']]]]] = None,
                  __props__=None):
         """
         Manage a rotation on an on-call schedule.
@@ -514,14 +514,14 @@ class ScheduleRotation(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] concurrent_shifts: How many shifts run at the same time, which is how many people are on call at once. Defaults to 1, one person on call at a time. Reducing this stops scheduling the last of them, and stops any overrides on those shifts from applying.
         :param pulumi.Input[_builtins.str] first_interval_starts_at: When the first handover interval starts being counted from, which fixes the time of day and day of week shifts change hands. The dashboard calls this the handover time.. Can't be changed in the same apply as `rollout` — see the resource description for why, and what to do instead.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleRotationHandoverArgs', 'ScheduleRotationHandoverArgsDict']]]] handovers: The cadence shifts hand over on, applied in turn
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleRotationHandoverArgs', 'ScheduleRotationHandoverArgsDict', 'outputs.ScheduleRotationHandover']]]] handovers: The cadence shifts hand over on, applied in turn
         :param pulumi.Input[_builtins.str] name: Human readable name for the rotation, unique within the schedule
         :param pulumi.Input[_builtins.int] rank: Where this rotation sits in the schedule's running order, lowest first. Unset when it has never been ordered.
         :param pulumi.Input[_builtins.str] rollout: How a change to this rotation is introduced: `immediate` replaces the line-up now and can change who is on call this minute, `after_current_shift` lets the shift on call finish first, and `after_full_rotation` waits for everyone to have taken a turn. Leave it out to replace the line-up straight away. Creating a rotation ignores it, as there's no shift to protect yet.
         :param pulumi.Input[_builtins.str] schedule_id: ID of the schedule this rotation belongs to. Changing this replaces the rotation, as a rotation can't move between schedules.
         :param pulumi.Input[_builtins.str] scheduling_mode: How users are allocated across shifts of differing length. Possible values are: `fair`, `sequential`. Omit it to leave us to pick. For an even rotation the two behave identically — see the resource description for when they diverge.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users: IDs of the people in the rotation, in the order they take shifts. Use the special ID `NOBODY` for a slot with nobody in it, which schedules the shift without putting anyone on call until an override covers it.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleRotationWorkingIntervalArgs', 'ScheduleRotationWorkingIntervalArgsDict']]]] working_intervals: If set, restricts on-call to these weekday intervals. Omit it to keep the rotation on call around the clock. An empty list is not valid, and is rejected at plan time — it would leave a rotation nobody is ever on call for.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleRotationWorkingIntervalArgs', 'ScheduleRotationWorkingIntervalArgsDict', 'outputs.ScheduleRotationWorkingInterval']]]] working_intervals: If set, restricts on-call to these weekday intervals. Omit it to keep the rotation on call around the clock. An empty list is not valid, and is rejected at plan time — it would leave a rotation nobody is ever on call for.
         """
         ...
     @overload
@@ -671,14 +671,14 @@ class ScheduleRotation(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  concurrent_shifts: pulumi.Input[Optional[_builtins.int]] = None,
                  first_interval_starts_at: pulumi.Input[Optional[_builtins.str]] = None,
-                 handovers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleRotationHandoverArgs', 'ScheduleRotationHandoverArgsDict']]]]] = None,
+                 handovers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleRotationHandoverArgs', 'ScheduleRotationHandoverArgsDict', 'outputs.ScheduleRotationHandover']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  rank: pulumi.Input[Optional[_builtins.int]] = None,
                  rollout: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule_id: pulumi.Input[Optional[_builtins.str]] = None,
                  scheduling_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 working_intervals: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleRotationWorkingIntervalArgs', 'ScheduleRotationWorkingIntervalArgsDict']]]]] = None,
+                 working_intervals: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleRotationWorkingIntervalArgs', 'ScheduleRotationWorkingIntervalArgsDict', 'outputs.ScheduleRotationWorkingInterval']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -720,14 +720,14 @@ class ScheduleRotation(pulumi.CustomResource):
             concurrent_shifts: pulumi.Input[Optional[_builtins.int]] = None,
             effective_from: pulumi.Input[Optional[_builtins.str]] = None,
             first_interval_starts_at: pulumi.Input[Optional[_builtins.str]] = None,
-            handovers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleRotationHandoverArgs', 'ScheduleRotationHandoverArgsDict']]]]] = None,
+            handovers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleRotationHandoverArgs', 'ScheduleRotationHandoverArgsDict', 'outputs.ScheduleRotationHandover']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             rank: pulumi.Input[Optional[_builtins.int]] = None,
             rollout: pulumi.Input[Optional[_builtins.str]] = None,
             schedule_id: pulumi.Input[Optional[_builtins.str]] = None,
             scheduling_mode: pulumi.Input[Optional[_builtins.str]] = None,
             users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            working_intervals: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleRotationWorkingIntervalArgs', 'ScheduleRotationWorkingIntervalArgsDict']]]]] = None) -> 'ScheduleRotation':
+            working_intervals: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleRotationWorkingIntervalArgs', 'ScheduleRotationWorkingIntervalArgsDict', 'outputs.ScheduleRotationWorkingInterval']]]]] = None) -> 'ScheduleRotation':
         """
         Get an existing ScheduleRotation resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -738,14 +738,14 @@ class ScheduleRotation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] concurrent_shifts: How many shifts run at the same time, which is how many people are on call at once. Defaults to 1, one person on call at a time. Reducing this stops scheduling the last of them, and stops any overrides on those shifts from applying.
         :param pulumi.Input[_builtins.str] effective_from: When this shape of the rotation took over. Unset when the rotation has only ever had one.
         :param pulumi.Input[_builtins.str] first_interval_starts_at: When the first handover interval starts being counted from, which fixes the time of day and day of week shifts change hands. The dashboard calls this the handover time.. Can't be changed in the same apply as `rollout` — see the resource description for why, and what to do instead.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleRotationHandoverArgs', 'ScheduleRotationHandoverArgsDict']]]] handovers: The cadence shifts hand over on, applied in turn
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleRotationHandoverArgs', 'ScheduleRotationHandoverArgsDict', 'outputs.ScheduleRotationHandover']]]] handovers: The cadence shifts hand over on, applied in turn
         :param pulumi.Input[_builtins.str] name: Human readable name for the rotation, unique within the schedule
         :param pulumi.Input[_builtins.int] rank: Where this rotation sits in the schedule's running order, lowest first. Unset when it has never been ordered.
         :param pulumi.Input[_builtins.str] rollout: How a change to this rotation is introduced: `immediate` replaces the line-up now and can change who is on call this minute, `after_current_shift` lets the shift on call finish first, and `after_full_rotation` waits for everyone to have taken a turn. Leave it out to replace the line-up straight away. Creating a rotation ignores it, as there's no shift to protect yet.
         :param pulumi.Input[_builtins.str] schedule_id: ID of the schedule this rotation belongs to. Changing this replaces the rotation, as a rotation can't move between schedules.
         :param pulumi.Input[_builtins.str] scheduling_mode: How users are allocated across shifts of differing length. Possible values are: `fair`, `sequential`. Omit it to leave us to pick. For an even rotation the two behave identically — see the resource description for when they diverge.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users: IDs of the people in the rotation, in the order they take shifts. Use the special ID `NOBODY` for a slot with nobody in it, which schedules the shift without putting anyone on call until an override covers it.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleRotationWorkingIntervalArgs', 'ScheduleRotationWorkingIntervalArgsDict']]]] working_intervals: If set, restricts on-call to these weekday intervals. Omit it to keep the rotation on call around the clock. An empty list is not valid, and is rejected at plan time — it would leave a rotation nobody is ever on call for.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleRotationWorkingIntervalArgs', 'ScheduleRotationWorkingIntervalArgsDict', 'outputs.ScheduleRotationWorkingInterval']]]] working_intervals: If set, restricts on-call to these weekday intervals. Omit it to keep the rotation on call around the clock. An empty list is not valid, and is rejected at plan time — it would leave a rotation nobody is ever on call for.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -763,6 +763,34 @@ class ScheduleRotation(pulumi.CustomResource):
         __props__.__dict__["users"] = users
         __props__.__dict__["working_intervals"] = working_intervals
         return ScheduleRotation(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            concurrent_shifts: pulumi.Input[Optional[_builtins.int]] = None,
+            effective_from: pulumi.Input[Optional[_builtins.str]] = None,
+            first_interval_starts_at: pulumi.Input[Optional[_builtins.str]] = None,
+            handovers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleRotationHandoverArgs', 'ScheduleRotationHandoverArgsDict', 'outputs.ScheduleRotationHandover']]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            rank: pulumi.Input[Optional[_builtins.int]] = None,
+            rollout: pulumi.Input[Optional[_builtins.str]] = None,
+            schedule_id: pulumi.Input[Optional[_builtins.str]] = None,
+            scheduling_mode: pulumi.Input[Optional[_builtins.str]] = None,
+            users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            working_intervals: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleRotationWorkingIntervalArgs', 'ScheduleRotationWorkingIntervalArgsDict', 'outputs.ScheduleRotationWorkingInterval']]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["concurrentShifts"] = concurrent_shifts
+        __props__["effectiveFrom"] = effective_from
+        __props__["firstIntervalStartsAt"] = first_interval_starts_at
+        __props__["handovers"] = handovers
+        __props__["name"] = name
+        __props__["rank"] = rank
+        __props__["rollout"] = rollout
+        __props__["scheduleId"] = schedule_id
+        __props__["schedulingMode"] = scheduling_mode
+        __props__["users"] = users
+        __props__["workingIntervals"] = working_intervals
+        return pulumi.runtime.exists_resource(None, 'incident:index/scheduleRotation:ScheduleRotation', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="concurrentShifts")

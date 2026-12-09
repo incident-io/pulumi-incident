@@ -72,7 +72,7 @@ import (
 //			}
 //			_, err = incident.NewCatalogEntryAttributeValue(ctx, "primary_on_call_runbook", &incident.CatalogEntryAttributeValueArgs{
 //				EntryId:     pulumi.String(primaryOnCallGetCatalogEntry.Id),
-//				AttributeId: scheduleRunbook.ID().ToIDOutput().ToStringOutput(),
+//				AttributeId: scheduleRunbook.ID(),
 //				Value:       pulumi.String("https://runbooks.example.com/primary-on-call"),
 //			})
 //			if err != nil {
@@ -167,6 +167,12 @@ type CatalogEntryAttributeValueState struct {
 
 func (CatalogEntryAttributeValueState) ElementType() reflect.Type {
 	return reflect.TypeOf((*catalogEntryAttributeValueState)(nil)).Elem()
+}
+
+// CatalogEntryAttributeValueExists checks whether an existing CatalogEntryAttributeValue resource with the given ID exists.
+func CatalogEntryAttributeValueExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CatalogEntryAttributeValueState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/catalogEntryAttributeValue:CatalogEntryAttributeValue", id, state, "", opts...)
 }
 
 type catalogEntryAttributeValueArgs struct {

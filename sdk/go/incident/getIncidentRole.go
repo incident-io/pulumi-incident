@@ -39,7 +39,7 @@ import (
 //			}
 //			// Reference the incident role by its ID.
 //			_ = incident.GetIncidentRoleOutput(ctx, incident.GetIncidentRoleOutputArgs{
-//				Id: commsIncidentRole.ID().ToIDOutput().ToStringOutput(),
+//				Id: commsIncidentRole.ID(),
 //			}, nil)
 //			// Or look one up by name, which avoids pinning an ID that differs between
 //			// workspaces. This is how you get hold of the roles incident.io creates for you,

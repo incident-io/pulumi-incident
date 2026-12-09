@@ -291,8 +291,8 @@ class CustomField(pulumi.CustomResource):
                  catalog_type_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  field_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 filter_by: pulumi.Input[Optional[Union['CustomFieldFilterByArgs', 'CustomFieldFilterByArgsDict']]] = None,
-                 fixed_filter: pulumi.Input[Optional[Union['CustomFieldFixedFilterArgs', 'CustomFieldFixedFilterArgsDict']]] = None,
+                 filter_by: pulumi.Input[Optional[Union['CustomFieldFilterByArgs', 'CustomFieldFilterByArgsDict', 'outputs.CustomFieldFilterBy']]] = None,
+                 fixed_filter: pulumi.Input[Optional[Union['CustomFieldFixedFilterArgs', 'CustomFieldFixedFilterArgsDict', 'outputs.CustomFieldFixedFilter']]] = None,
                  group_by_catalog_attribute_id: pulumi.Input[Optional[_builtins.str]] = None,
                  helptext_catalog_attribute_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -427,7 +427,7 @@ class CustomField(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] catalog_type_id: For catalog fields, the ID of the associated catalog type
         :param pulumi.Input[_builtins.str] description: Description of the custom field
         :param pulumi.Input[_builtins.str] field_type: Type of custom field. Possible values are: `single_select`, `multi_select`, `text`, `link`, `numeric`.
-        :param pulumi.Input[Union['CustomFieldFixedFilterArgs', 'CustomFieldFixedFilterArgsDict']] fixed_filter: Restrict this catalog-backed field's options to catalog entries whose `catalog_attribute_id` attribute references one of `values`. This is the static counterpart to `filter_by`: rather than following whatever another custom field is set to on the incident, the filter is chosen up front and is the same for every incident. Mutually exclusive with `filter_by`.
+        :param pulumi.Input[Union['CustomFieldFixedFilterArgs', 'CustomFieldFixedFilterArgsDict', 'outputs.CustomFieldFixedFilter']] fixed_filter: Restrict this catalog-backed field's options to catalog entries whose `catalog_attribute_id` attribute references one of `values`. This is the static counterpart to `filter_by`: rather than following whatever another custom field is set to on the incident, the filter is chosen up front and is the same for every incident. Mutually exclusive with `filter_by`.
         :param pulumi.Input[_builtins.str] group_by_catalog_attribute_id: For catalog fields, the ID of the attribute used to group catalog entries (if applicable)
         :param pulumi.Input[_builtins.str] helptext_catalog_attribute_id: Which catalog attribute provides helptext for the options
         :param pulumi.Input[_builtins.str] name: Human readable name for the custom field
@@ -581,8 +581,8 @@ class CustomField(pulumi.CustomResource):
                  catalog_type_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  field_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 filter_by: pulumi.Input[Optional[Union['CustomFieldFilterByArgs', 'CustomFieldFilterByArgsDict']]] = None,
-                 fixed_filter: pulumi.Input[Optional[Union['CustomFieldFixedFilterArgs', 'CustomFieldFixedFilterArgsDict']]] = None,
+                 filter_by: pulumi.Input[Optional[Union['CustomFieldFilterByArgs', 'CustomFieldFilterByArgsDict', 'outputs.CustomFieldFilterBy']]] = None,
+                 fixed_filter: pulumi.Input[Optional[Union['CustomFieldFixedFilterArgs', 'CustomFieldFixedFilterArgsDict', 'outputs.CustomFieldFixedFilter']]] = None,
                  group_by_catalog_attribute_id: pulumi.Input[Optional[_builtins.str]] = None,
                  helptext_catalog_attribute_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -620,8 +620,8 @@ class CustomField(pulumi.CustomResource):
             catalog_type_id: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             field_type: pulumi.Input[Optional[_builtins.str]] = None,
-            filter_by: pulumi.Input[Optional[Union['CustomFieldFilterByArgs', 'CustomFieldFilterByArgsDict']]] = None,
-            fixed_filter: pulumi.Input[Optional[Union['CustomFieldFixedFilterArgs', 'CustomFieldFixedFilterArgsDict']]] = None,
+            filter_by: pulumi.Input[Optional[Union['CustomFieldFilterByArgs', 'CustomFieldFilterByArgsDict', 'outputs.CustomFieldFilterBy']]] = None,
+            fixed_filter: pulumi.Input[Optional[Union['CustomFieldFixedFilterArgs', 'CustomFieldFixedFilterArgsDict', 'outputs.CustomFieldFixedFilter']]] = None,
             group_by_catalog_attribute_id: pulumi.Input[Optional[_builtins.str]] = None,
             helptext_catalog_attribute_id: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None) -> 'CustomField':
@@ -635,7 +635,7 @@ class CustomField(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] catalog_type_id: For catalog fields, the ID of the associated catalog type
         :param pulumi.Input[_builtins.str] description: Description of the custom field
         :param pulumi.Input[_builtins.str] field_type: Type of custom field. Possible values are: `single_select`, `multi_select`, `text`, `link`, `numeric`.
-        :param pulumi.Input[Union['CustomFieldFixedFilterArgs', 'CustomFieldFixedFilterArgsDict']] fixed_filter: Restrict this catalog-backed field's options to catalog entries whose `catalog_attribute_id` attribute references one of `values`. This is the static counterpart to `filter_by`: rather than following whatever another custom field is set to on the incident, the filter is chosen up front and is the same for every incident. Mutually exclusive with `filter_by`.
+        :param pulumi.Input[Union['CustomFieldFixedFilterArgs', 'CustomFieldFixedFilterArgsDict', 'outputs.CustomFieldFixedFilter']] fixed_filter: Restrict this catalog-backed field's options to catalog entries whose `catalog_attribute_id` attribute references one of `values`. This is the static counterpart to `filter_by`: rather than following whatever another custom field is set to on the incident, the filter is chosen up front and is the same for every incident. Mutually exclusive with `filter_by`.
         :param pulumi.Input[_builtins.str] group_by_catalog_attribute_id: For catalog fields, the ID of the attribute used to group catalog entries (if applicable)
         :param pulumi.Input[_builtins.str] helptext_catalog_attribute_id: Which catalog attribute provides helptext for the options
         :param pulumi.Input[_builtins.str] name: Human readable name for the custom field
@@ -653,6 +653,28 @@ class CustomField(pulumi.CustomResource):
         __props__.__dict__["helptext_catalog_attribute_id"] = helptext_catalog_attribute_id
         __props__.__dict__["name"] = name
         return CustomField(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            catalog_type_id: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            field_type: pulumi.Input[Optional[_builtins.str]] = None,
+            filter_by: pulumi.Input[Optional[Union['CustomFieldFilterByArgs', 'CustomFieldFilterByArgsDict', 'outputs.CustomFieldFilterBy']]] = None,
+            fixed_filter: pulumi.Input[Optional[Union['CustomFieldFixedFilterArgs', 'CustomFieldFixedFilterArgsDict', 'outputs.CustomFieldFixedFilter']]] = None,
+            group_by_catalog_attribute_id: pulumi.Input[Optional[_builtins.str]] = None,
+            helptext_catalog_attribute_id: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["catalogTypeId"] = catalog_type_id
+        __props__["description"] = description
+        __props__["fieldType"] = field_type
+        __props__["filterBy"] = filter_by
+        __props__["fixedFilter"] = fixed_filter
+        __props__["groupByCatalogAttributeId"] = group_by_catalog_attribute_id
+        __props__["helptextCatalogAttributeId"] = helptext_catalog_attribute_id
+        __props__["name"] = name
+        return pulumi.runtime.exists_resource(None, 'incident:index/customField:CustomField', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="catalogTypeId")

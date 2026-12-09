@@ -682,12 +682,12 @@ class Workflow(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  auto_run_mode: pulumi.Input[Optional[_builtins.str]] = None,
-                 condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowConditionGroupArgs', 'WorkflowConditionGroupArgsDict']]]]] = None,
+                 condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowConditionGroupArgs', 'WorkflowConditionGroupArgsDict', 'outputs.WorkflowConditionGroup']]]]] = None,
                  continue_on_step_error: pulumi.Input[Optional[_builtins.bool]] = None,
-                 delay: pulumi.Input[Optional[Union['WorkflowDelayArgs', 'WorkflowDelayArgsDict']]] = None,
-                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowExpressionArgs', 'WorkflowExpressionArgsDict']]]]] = None,
+                 delay: pulumi.Input[Optional[Union['WorkflowDelayArgs', 'WorkflowDelayArgsDict', 'outputs.WorkflowDelay']]] = None,
+                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowExpressionArgs', 'WorkflowExpressionArgsDict', 'outputs.WorkflowExpression']]]]] = None,
                  folder: pulumi.Input[Optional[_builtins.str]] = None,
-                 form_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowFormFieldArgs', 'WorkflowFormFieldArgsDict']]]]] = None,
+                 form_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowFormFieldArgs', 'WorkflowFormFieldArgsDict', 'outputs.WorkflowFormField']]]]] = None,
                  include_private_escalations: pulumi.Input[Optional[_builtins.bool]] = None,
                  include_private_incidents: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -698,7 +698,7 @@ class Workflow(pulumi.CustomResource):
                  runs_on_incidents: pulumi.Input[Optional[_builtins.str]] = None,
                  shortform: pulumi.Input[Optional[_builtins.str]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
-                 steps: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowStepArgs', 'WorkflowStepArgsDict']]]]] = None,
+                 steps: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowStepArgs', 'WorkflowStepArgsDict', 'outputs.WorkflowStep']]]]] = None,
                  trigger: pulumi.Input[Optional[_builtins.str]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
@@ -862,7 +862,7 @@ class Workflow(pulumi.CustomResource):
         #
         # Note that building this in the dashboard pre-fills a "status category is
         # Active" condition, which would stop this workflow ever running, Closed not
-        # being an active category. Terraform writes conditions explicitly so there's
+        # being an active category. Pulumi writes conditions explicitly so there's
         # nothing to remove here, but check for that condition if you export a
         # status-driven workflow from the dashboard.
         postmortem_when_closed = incident.Workflow("postmortem_when_closed",
@@ -918,7 +918,7 @@ class Workflow(pulumi.CustomResource):
         import pulumi
         import pulumi_incident as incident
 
-        # Users have a data source, so a config doesn't need the ULIDs an export writes
+        # Users have a function, so a config doesn't need the ULIDs an export writes
         # for them: look people up by the email address they use with incident.io.
         security_lead = incident.get_user(email="security-lead@example.com")
         # Slack user groups reach the engine through the catalog, as entries of the
@@ -1059,7 +1059,7 @@ class Workflow(pulumi.CustomResource):
         import pulumi
         import pulumi_incident as incident
 
-        # Custom fields and their options both have data sources, so a condition on one
+        # Custom fields and their options both have functions, so a condition on one
         # needs no ULIDs: look the field up by name, and each option by its value.
         affected_customers = incident.get_custom_field(name="Affected customers")
         all_customers = incident.get_custom_field_option(custom_field_id=affected_customers.id,
@@ -1150,12 +1150,12 @@ class Workflow(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] auto_run_mode: Whether the workflow runs immediately, or asks for confirmation in the incident channel first. Defaults to `run_automatically` on create. If omitted on update, the workflow keeps its current mode. Possible values are: `run_automatically`, `confirm_before_running`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowConditionGroupArgs', 'WorkflowConditionGroupArgsDict']]]] condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
+        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowConditionGroupArgs', 'WorkflowConditionGroupArgsDict', 'outputs.WorkflowConditionGroup']]]] condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
         :param pulumi.Input[_builtins.bool] continue_on_step_error: Whether to continue executing the workflow if a step fails
-        :param pulumi.Input[Union['WorkflowDelayArgs', 'WorkflowDelayArgsDict']] delay: Configuration controlling workflow delay behaviour
-        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowExpressionArgs', 'WorkflowExpressionArgsDict']]]] expressions: The expressions to be prepared for use by steps and conditions
+        :param pulumi.Input[Union['WorkflowDelayArgs', 'WorkflowDelayArgsDict', 'outputs.WorkflowDelay']] delay: Configuration controlling workflow delay behaviour
+        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowExpressionArgs', 'WorkflowExpressionArgsDict', 'outputs.WorkflowExpression']]]] expressions: The expressions to be prepared for use by steps and conditions
         :param pulumi.Input[_builtins.str] folder: Folder to display the workflow in
-        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowFormFieldArgs', 'WorkflowFormFieldArgsDict']]]] form_fields: User-configured form fields available in the workflow scope. Allowed on manually-triggered workflows, and on workflows with an `auto_run_mode` of `confirm_before_running`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowFormFieldArgs', 'WorkflowFormFieldArgsDict', 'outputs.WorkflowFormField']]]] form_fields: User-configured form fields available in the workflow scope. Allowed on manually-triggered workflows, and on workflows with an `auto_run_mode` of `confirm_before_running`.
         :param pulumi.Input[_builtins.bool] include_private_escalations: Whether to include private escalations
         :param pulumi.Input[_builtins.bool] include_private_incidents: DEPRECATED: use `private_incident_scope` instead. `true` when the workflow runs on private incidents (a `private_incident_scope` of `all` or `owning_teams`), `false` when the scope is `none`.
         :param pulumi.Input[_builtins.str] name: Name provided by the user when creating the workflow
@@ -1166,7 +1166,7 @@ class Workflow(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] runs_on_incidents: Which incidents should the workflow be applied to? Possible values are: `newly_created`, `newly_created_and_active`.
         :param pulumi.Input[_builtins.str] shortform: The shortform used to trigger this workflow (only applicable for manual triggers)
         :param pulumi.Input[_builtins.str] state: What state this workflow is in. Possible values are: `active`, `disabled`, `draft`, `error`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowStepArgs', 'WorkflowStepArgsDict']]]] steps: Steps that are executed as part of the workflow
+        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowStepArgs', 'WorkflowStepArgsDict', 'outputs.WorkflowStep']]]] steps: Steps that are executed as part of the workflow
         :param pulumi.Input[_builtins.str] trigger: Unique name of the trigger
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
         """
@@ -1336,7 +1336,7 @@ class Workflow(pulumi.CustomResource):
         #
         # Note that building this in the dashboard pre-fills a "status category is
         # Active" condition, which would stop this workflow ever running, Closed not
-        # being an active category. Terraform writes conditions explicitly so there's
+        # being an active category. Pulumi writes conditions explicitly so there's
         # nothing to remove here, but check for that condition if you export a
         # status-driven workflow from the dashboard.
         postmortem_when_closed = incident.Workflow("postmortem_when_closed",
@@ -1392,7 +1392,7 @@ class Workflow(pulumi.CustomResource):
         import pulumi
         import pulumi_incident as incident
 
-        # Users have a data source, so a config doesn't need the ULIDs an export writes
+        # Users have a function, so a config doesn't need the ULIDs an export writes
         # for them: look people up by the email address they use with incident.io.
         security_lead = incident.get_user(email="security-lead@example.com")
         # Slack user groups reach the engine through the catalog, as entries of the
@@ -1533,7 +1533,7 @@ class Workflow(pulumi.CustomResource):
         import pulumi
         import pulumi_incident as incident
 
-        # Custom fields and their options both have data sources, so a condition on one
+        # Custom fields and their options both have functions, so a condition on one
         # needs no ULIDs: look the field up by name, and each option by its value.
         affected_customers = incident.get_custom_field(name="Affected customers")
         all_customers = incident.get_custom_field_option(custom_field_id=affected_customers.id,
@@ -1637,12 +1637,12 @@ class Workflow(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  auto_run_mode: pulumi.Input[Optional[_builtins.str]] = None,
-                 condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowConditionGroupArgs', 'WorkflowConditionGroupArgsDict']]]]] = None,
+                 condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowConditionGroupArgs', 'WorkflowConditionGroupArgsDict', 'outputs.WorkflowConditionGroup']]]]] = None,
                  continue_on_step_error: pulumi.Input[Optional[_builtins.bool]] = None,
-                 delay: pulumi.Input[Optional[Union['WorkflowDelayArgs', 'WorkflowDelayArgsDict']]] = None,
-                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowExpressionArgs', 'WorkflowExpressionArgsDict']]]]] = None,
+                 delay: pulumi.Input[Optional[Union['WorkflowDelayArgs', 'WorkflowDelayArgsDict', 'outputs.WorkflowDelay']]] = None,
+                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowExpressionArgs', 'WorkflowExpressionArgsDict', 'outputs.WorkflowExpression']]]]] = None,
                  folder: pulumi.Input[Optional[_builtins.str]] = None,
-                 form_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowFormFieldArgs', 'WorkflowFormFieldArgsDict']]]]] = None,
+                 form_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowFormFieldArgs', 'WorkflowFormFieldArgsDict', 'outputs.WorkflowFormField']]]]] = None,
                  include_private_escalations: pulumi.Input[Optional[_builtins.bool]] = None,
                  include_private_incidents: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1653,7 +1653,7 @@ class Workflow(pulumi.CustomResource):
                  runs_on_incidents: pulumi.Input[Optional[_builtins.str]] = None,
                  shortform: pulumi.Input[Optional[_builtins.str]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
-                 steps: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowStepArgs', 'WorkflowStepArgsDict']]]]] = None,
+                 steps: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowStepArgs', 'WorkflowStepArgsDict', 'outputs.WorkflowStep']]]]] = None,
                  trigger: pulumi.Input[Optional[_builtins.str]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
@@ -1714,12 +1714,12 @@ class Workflow(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             auto_run_mode: pulumi.Input[Optional[_builtins.str]] = None,
-            condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowConditionGroupArgs', 'WorkflowConditionGroupArgsDict']]]]] = None,
+            condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowConditionGroupArgs', 'WorkflowConditionGroupArgsDict', 'outputs.WorkflowConditionGroup']]]]] = None,
             continue_on_step_error: pulumi.Input[Optional[_builtins.bool]] = None,
-            delay: pulumi.Input[Optional[Union['WorkflowDelayArgs', 'WorkflowDelayArgsDict']]] = None,
-            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowExpressionArgs', 'WorkflowExpressionArgsDict']]]]] = None,
+            delay: pulumi.Input[Optional[Union['WorkflowDelayArgs', 'WorkflowDelayArgsDict', 'outputs.WorkflowDelay']]] = None,
+            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowExpressionArgs', 'WorkflowExpressionArgsDict', 'outputs.WorkflowExpression']]]]] = None,
             folder: pulumi.Input[Optional[_builtins.str]] = None,
-            form_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowFormFieldArgs', 'WorkflowFormFieldArgsDict']]]]] = None,
+            form_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowFormFieldArgs', 'WorkflowFormFieldArgsDict', 'outputs.WorkflowFormField']]]]] = None,
             include_private_escalations: pulumi.Input[Optional[_builtins.bool]] = None,
             include_private_incidents: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1730,7 +1730,7 @@ class Workflow(pulumi.CustomResource):
             runs_on_incidents: pulumi.Input[Optional[_builtins.str]] = None,
             shortform: pulumi.Input[Optional[_builtins.str]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
-            steps: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowStepArgs', 'WorkflowStepArgsDict']]]]] = None,
+            steps: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowStepArgs', 'WorkflowStepArgsDict', 'outputs.WorkflowStep']]]]] = None,
             trigger: pulumi.Input[Optional[_builtins.str]] = None,
             unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None) -> 'Workflow':
         """
@@ -1741,12 +1741,12 @@ class Workflow(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] auto_run_mode: Whether the workflow runs immediately, or asks for confirmation in the incident channel first. Defaults to `run_automatically` on create. If omitted on update, the workflow keeps its current mode. Possible values are: `run_automatically`, `confirm_before_running`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowConditionGroupArgs', 'WorkflowConditionGroupArgsDict']]]] condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
+        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowConditionGroupArgs', 'WorkflowConditionGroupArgsDict', 'outputs.WorkflowConditionGroup']]]] condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
         :param pulumi.Input[_builtins.bool] continue_on_step_error: Whether to continue executing the workflow if a step fails
-        :param pulumi.Input[Union['WorkflowDelayArgs', 'WorkflowDelayArgsDict']] delay: Configuration controlling workflow delay behaviour
-        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowExpressionArgs', 'WorkflowExpressionArgsDict']]]] expressions: The expressions to be prepared for use by steps and conditions
+        :param pulumi.Input[Union['WorkflowDelayArgs', 'WorkflowDelayArgsDict', 'outputs.WorkflowDelay']] delay: Configuration controlling workflow delay behaviour
+        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowExpressionArgs', 'WorkflowExpressionArgsDict', 'outputs.WorkflowExpression']]]] expressions: The expressions to be prepared for use by steps and conditions
         :param pulumi.Input[_builtins.str] folder: Folder to display the workflow in
-        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowFormFieldArgs', 'WorkflowFormFieldArgsDict']]]] form_fields: User-configured form fields available in the workflow scope. Allowed on manually-triggered workflows, and on workflows with an `auto_run_mode` of `confirm_before_running`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowFormFieldArgs', 'WorkflowFormFieldArgsDict', 'outputs.WorkflowFormField']]]] form_fields: User-configured form fields available in the workflow scope. Allowed on manually-triggered workflows, and on workflows with an `auto_run_mode` of `confirm_before_running`.
         :param pulumi.Input[_builtins.bool] include_private_escalations: Whether to include private escalations
         :param pulumi.Input[_builtins.bool] include_private_incidents: DEPRECATED: use `private_incident_scope` instead. `true` when the workflow runs on private incidents (a `private_incident_scope` of `all` or `owning_teams`), `false` when the scope is `none`.
         :param pulumi.Input[_builtins.str] name: Name provided by the user when creating the workflow
@@ -1757,7 +1757,7 @@ class Workflow(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] runs_on_incidents: Which incidents should the workflow be applied to? Possible values are: `newly_created`, `newly_created_and_active`.
         :param pulumi.Input[_builtins.str] shortform: The shortform used to trigger this workflow (only applicable for manual triggers)
         :param pulumi.Input[_builtins.str] state: What state this workflow is in. Possible values are: `active`, `disabled`, `draft`, `error`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowStepArgs', 'WorkflowStepArgsDict']]]] steps: Steps that are executed as part of the workflow
+        :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowStepArgs', 'WorkflowStepArgsDict', 'outputs.WorkflowStep']]]] steps: Steps that are executed as part of the workflow
         :param pulumi.Input[_builtins.str] trigger: Unique name of the trigger
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
         """
@@ -1786,6 +1786,52 @@ class Workflow(pulumi.CustomResource):
         __props__.__dict__["trigger"] = trigger
         __props__.__dict__["unlock_in_dashboard"] = unlock_in_dashboard
         return Workflow(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            auto_run_mode: pulumi.Input[Optional[_builtins.str]] = None,
+            condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowConditionGroupArgs', 'WorkflowConditionGroupArgsDict', 'outputs.WorkflowConditionGroup']]]]] = None,
+            continue_on_step_error: pulumi.Input[Optional[_builtins.bool]] = None,
+            delay: pulumi.Input[Optional[Union['WorkflowDelayArgs', 'WorkflowDelayArgsDict', 'outputs.WorkflowDelay']]] = None,
+            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowExpressionArgs', 'WorkflowExpressionArgsDict', 'outputs.WorkflowExpression']]]]] = None,
+            folder: pulumi.Input[Optional[_builtins.str]] = None,
+            form_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowFormFieldArgs', 'WorkflowFormFieldArgsDict', 'outputs.WorkflowFormField']]]]] = None,
+            include_private_escalations: pulumi.Input[Optional[_builtins.bool]] = None,
+            include_private_incidents: pulumi.Input[Optional[_builtins.bool]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            once_fors: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            owning_team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            private_incident_scope: pulumi.Input[Optional[_builtins.str]] = None,
+            runs_on_incident_modes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            runs_on_incidents: pulumi.Input[Optional[_builtins.str]] = None,
+            shortform: pulumi.Input[Optional[_builtins.str]] = None,
+            state: pulumi.Input[Optional[_builtins.str]] = None,
+            steps: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowStepArgs', 'WorkflowStepArgsDict', 'outputs.WorkflowStep']]]]] = None,
+            trigger: pulumi.Input[Optional[_builtins.str]] = None,
+            unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["autoRunMode"] = auto_run_mode
+        __props__["conditionGroups"] = condition_groups
+        __props__["continueOnStepError"] = continue_on_step_error
+        __props__["delay"] = delay
+        __props__["expressions"] = expressions
+        __props__["folder"] = folder
+        __props__["formFields"] = form_fields
+        __props__["includePrivateEscalations"] = include_private_escalations
+        __props__["includePrivateIncidents"] = include_private_incidents
+        __props__["name"] = name
+        __props__["onceFors"] = once_fors
+        __props__["owningTeamIds"] = owning_team_ids
+        __props__["privateIncidentScope"] = private_incident_scope
+        __props__["runsOnIncidentModes"] = runs_on_incident_modes
+        __props__["runsOnIncidents"] = runs_on_incidents
+        __props__["shortform"] = shortform
+        __props__["state"] = state
+        __props__["steps"] = steps
+        __props__["trigger"] = trigger
+        __props__["unlockInDashboard"] = unlock_in_dashboard
+        return pulumi.runtime.exists_resource(None, 'incident:index/workflow:Workflow', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="autoRunMode")

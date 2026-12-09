@@ -280,6 +280,12 @@ func (ScheduleRotationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*scheduleRotationState)(nil)).Elem()
 }
 
+// ScheduleRotationExists checks whether an existing ScheduleRotation resource with the given ID exists.
+func ScheduleRotationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ScheduleRotationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/scheduleRotation:ScheduleRotation", id, state, "", opts...)
+}
+
 type scheduleRotationArgs struct {
 	// How many shifts run at the same time, which is how many people are on call at once. Defaults to 1, one person on call at a time. Reducing this stops scheduling the last of them, and stops any overrides on those shifts from applying.
 	ConcurrentShifts *int `pulumi:"concurrentShifts"`

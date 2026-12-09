@@ -145,7 +145,7 @@ import (
 //					StartFrom: pulumi.String("payload"),
 //				},
 //				AlertSourceId:    pulumi.Any(gcpStaging.Id),
-//				AlertAttributeId: gcpService.ID().ToIDOutput().ToStringOutput(),
+//				AlertAttributeId: gcpService.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -163,7 +163,7 @@ import (
 //					StartFrom: pulumi.String("payload"),
 //				},
 //				AlertSourceId:    pulumi.Any(gcpProduction.Id),
-//				AlertAttributeId: gcpService.ID().ToIDOutput().ToStringOutput(),
+//				AlertAttributeId: gcpService.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -278,6 +278,12 @@ type AlertAttributeState struct {
 
 func (AlertAttributeState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertAttributeState)(nil)).Elem()
+}
+
+// AlertAttributeExists checks whether an existing AlertAttribute resource with the given ID exists.
+func AlertAttributeExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AlertAttributeState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/alertAttribute:AlertAttribute", id, state, "", opts...)
 }
 
 type alertAttributeArgs struct {

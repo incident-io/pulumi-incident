@@ -248,10 +248,10 @@ class AlertGroupingPreference(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 branches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertGroupingPreferenceBranchArgs', 'AlertGroupingPreferenceBranchArgsDict']]]]] = None,
-                 default: pulumi.Input[Optional[Union['AlertGroupingPreferenceDefaultArgs', 'AlertGroupingPreferenceDefaultArgsDict']]] = None,
+                 branches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertGroupingPreferenceBranchArgs', 'AlertGroupingPreferenceBranchArgsDict', 'outputs.AlertGroupingPreferenceBranch']]]]] = None,
+                 default: pulumi.Input[Optional[Union['AlertGroupingPreferenceDefaultArgs', 'AlertGroupingPreferenceDefaultArgsDict', 'outputs.AlertGroupingPreferenceDefault']]] = None,
                  kind: pulumi.Input[Optional[_builtins.str]] = None,
-                 named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertGroupingPreferenceNamedExpressionArgs', 'AlertGroupingPreferenceNamedExpressionArgsDict']]]]] = None,
+                 named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertGroupingPreferenceNamedExpressionArgs', 'AlertGroupingPreferenceNamedExpressionArgsDict', 'outputs.AlertGroupingPreferenceNamedExpression']]]]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
@@ -368,10 +368,10 @@ class AlertGroupingPreference(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertGroupingPreferenceBranchArgs', 'AlertGroupingPreferenceBranchArgsDict']]]] branches: Grouping branches in order. Alert rules group an alert by the first branch whose conditions hold, else by the default. Alert routes only use the default.
-        :param pulumi.Input[Union['AlertGroupingPreferenceDefaultArgs', 'AlertGroupingPreferenceDefaultArgsDict']] default: The grouping settings for alerts no branch matches.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertGroupingPreferenceBranchArgs', 'AlertGroupingPreferenceBranchArgsDict', 'outputs.AlertGroupingPreferenceBranch']]]] branches: Grouping branches in order. Alert rules group an alert by the first branch whose conditions hold, else by the default. Alert routes only use the default.
+        :param pulumi.Input[Union['AlertGroupingPreferenceDefaultArgs', 'AlertGroupingPreferenceDefaultArgsDict', 'outputs.AlertGroupingPreferenceDefault']] default: The grouping settings for alerts no branch matches.
         :param pulumi.Input[_builtins.str] kind: Which preference this is. A team's preference groups the alerts of its team. The organisation's default groups alerts that no team's preference groups, and is used only by alert rules. Possible values are: `default`, `team`. It can't change.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertGroupingPreferenceNamedExpressionArgs', 'AlertGroupingPreferenceNamedExpressionArgsDict']]]] named_expressions: An expression this resource owns, addressed by name.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertGroupingPreferenceNamedExpressionArgs', 'AlertGroupingPreferenceNamedExpressionArgsDict', 'outputs.AlertGroupingPreferenceNamedExpression']]]] named_expressions: An expression this resource owns, addressed by name.
         :param pulumi.Input[_builtins.str] team_id: The catalog entry ID of the team, set only for a team's preference. Required when `kind` is `team`, and not allowed otherwise. It can't change.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
         """
@@ -507,10 +507,10 @@ class AlertGroupingPreference(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 branches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertGroupingPreferenceBranchArgs', 'AlertGroupingPreferenceBranchArgsDict']]]]] = None,
-                 default: pulumi.Input[Optional[Union['AlertGroupingPreferenceDefaultArgs', 'AlertGroupingPreferenceDefaultArgsDict']]] = None,
+                 branches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertGroupingPreferenceBranchArgs', 'AlertGroupingPreferenceBranchArgsDict', 'outputs.AlertGroupingPreferenceBranch']]]]] = None,
+                 default: pulumi.Input[Optional[Union['AlertGroupingPreferenceDefaultArgs', 'AlertGroupingPreferenceDefaultArgsDict', 'outputs.AlertGroupingPreferenceDefault']]] = None,
                  kind: pulumi.Input[Optional[_builtins.str]] = None,
-                 named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertGroupingPreferenceNamedExpressionArgs', 'AlertGroupingPreferenceNamedExpressionArgsDict']]]]] = None,
+                 named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertGroupingPreferenceNamedExpressionArgs', 'AlertGroupingPreferenceNamedExpressionArgsDict', 'outputs.AlertGroupingPreferenceNamedExpression']]]]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
@@ -543,10 +543,10 @@ class AlertGroupingPreference(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            branches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertGroupingPreferenceBranchArgs', 'AlertGroupingPreferenceBranchArgsDict']]]]] = None,
-            default: pulumi.Input[Optional[Union['AlertGroupingPreferenceDefaultArgs', 'AlertGroupingPreferenceDefaultArgsDict']]] = None,
+            branches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertGroupingPreferenceBranchArgs', 'AlertGroupingPreferenceBranchArgsDict', 'outputs.AlertGroupingPreferenceBranch']]]]] = None,
+            default: pulumi.Input[Optional[Union['AlertGroupingPreferenceDefaultArgs', 'AlertGroupingPreferenceDefaultArgsDict', 'outputs.AlertGroupingPreferenceDefault']]] = None,
             kind: pulumi.Input[Optional[_builtins.str]] = None,
-            named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertGroupingPreferenceNamedExpressionArgs', 'AlertGroupingPreferenceNamedExpressionArgsDict']]]]] = None,
+            named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertGroupingPreferenceNamedExpressionArgs', 'AlertGroupingPreferenceNamedExpressionArgsDict', 'outputs.AlertGroupingPreferenceNamedExpression']]]]] = None,
             team_id: pulumi.Input[Optional[_builtins.str]] = None,
             unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
             version: pulumi.Input[Optional[_builtins.int]] = None) -> 'AlertGroupingPreference':
@@ -557,10 +557,10 @@ class AlertGroupingPreference(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertGroupingPreferenceBranchArgs', 'AlertGroupingPreferenceBranchArgsDict']]]] branches: Grouping branches in order. Alert rules group an alert by the first branch whose conditions hold, else by the default. Alert routes only use the default.
-        :param pulumi.Input[Union['AlertGroupingPreferenceDefaultArgs', 'AlertGroupingPreferenceDefaultArgsDict']] default: The grouping settings for alerts no branch matches.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertGroupingPreferenceBranchArgs', 'AlertGroupingPreferenceBranchArgsDict', 'outputs.AlertGroupingPreferenceBranch']]]] branches: Grouping branches in order. Alert rules group an alert by the first branch whose conditions hold, else by the default. Alert routes only use the default.
+        :param pulumi.Input[Union['AlertGroupingPreferenceDefaultArgs', 'AlertGroupingPreferenceDefaultArgsDict', 'outputs.AlertGroupingPreferenceDefault']] default: The grouping settings for alerts no branch matches.
         :param pulumi.Input[_builtins.str] kind: Which preference this is. A team's preference groups the alerts of its team. The organisation's default groups alerts that no team's preference groups, and is used only by alert rules. Possible values are: `default`, `team`. It can't change.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertGroupingPreferenceNamedExpressionArgs', 'AlertGroupingPreferenceNamedExpressionArgsDict']]]] named_expressions: An expression this resource owns, addressed by name.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertGroupingPreferenceNamedExpressionArgs', 'AlertGroupingPreferenceNamedExpressionArgsDict', 'outputs.AlertGroupingPreferenceNamedExpression']]]] named_expressions: An expression this resource owns, addressed by name.
         :param pulumi.Input[_builtins.str] team_id: The catalog entry ID of the team, set only for a team's preference. Required when `kind` is `team`, and not allowed otherwise. It can't change.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
         :param pulumi.Input[_builtins.int] version: The current version number. Every update writes the next version.
@@ -577,6 +577,26 @@ class AlertGroupingPreference(pulumi.CustomResource):
         __props__.__dict__["unlock_in_dashboard"] = unlock_in_dashboard
         __props__.__dict__["version"] = version
         return AlertGroupingPreference(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            branches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertGroupingPreferenceBranchArgs', 'AlertGroupingPreferenceBranchArgsDict', 'outputs.AlertGroupingPreferenceBranch']]]]] = None,
+            default: pulumi.Input[Optional[Union['AlertGroupingPreferenceDefaultArgs', 'AlertGroupingPreferenceDefaultArgsDict', 'outputs.AlertGroupingPreferenceDefault']]] = None,
+            kind: pulumi.Input[Optional[_builtins.str]] = None,
+            named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertGroupingPreferenceNamedExpressionArgs', 'AlertGroupingPreferenceNamedExpressionArgsDict', 'outputs.AlertGroupingPreferenceNamedExpression']]]]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
+            version: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["branches"] = branches
+        __props__["default"] = default
+        __props__["kind"] = kind
+        __props__["namedExpressions"] = named_expressions
+        __props__["teamId"] = team_id
+        __props__["unlockInDashboard"] = unlock_in_dashboard
+        __props__["version"] = version
+        return pulumi.runtime.exists_resource(None, 'incident:index/alertGroupingPreference:AlertGroupingPreference', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

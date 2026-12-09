@@ -43,8 +43,8 @@ import * as utilities from "./utilities";
  *     valueWoVersion: 1,
  *     owningTeamIds: ["01G0J1EXE7AXZ2C93K61WBPYEH"],
  * });
- * // Terraform doesn't have to own the value. Leave both value attributes off an existing
- * // secret and Terraform manages its name, description and owning teams while something
+ * // Pulumi doesn't have to own the value. Leave both value attributes off an existing
+ * // secret and Pulumi manages its name, description and owning teams while something
  * // else - the dashboard, or a rotation job - looks after the value.
  * const rotatedElsewhere = new incident.Secret("rotated_elsewhere", {
  *     name: "Datadog API key",
@@ -71,7 +71,7 @@ import * as utilities from "./utilities";
  * // A field whose feature set ends in `_with_secrets` - which the webhook step's headers do -
  * // accepts a variable naming a secret by ID, and incident.io substitutes the value when the
  * // workflow runs. Write it as `{{ <secret id> }}` and reference the secret's `id`, never its
- * // value: Terraform is arranging for the value to be used, not handling it.
+ * // value: Pulumi is arranging for the value to be used, not handling it.
  * const authorizationHeader = incident.getRichTextOutput({
  *     markdown: pulumi.interpolate`Authorization: Bearer {{ ${partnerWebhookTokenSecret.id} }}`,
  *     featureSet: "plain_single_line_with_secrets",
@@ -160,6 +160,17 @@ export class Secret extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: SecretState, opts?: pulumi.CustomResourceOptions): Secret {
         return new Secret(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing Secret resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: SecretState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("incident:index/secret:Secret", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */

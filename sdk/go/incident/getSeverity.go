@@ -53,7 +53,7 @@ import (
 //			}
 //			// Reference the incident severity by its ID.
 //			_ = incident.GetSeverityOutput(ctx, incident.GetSeverityOutputArgs{
-//				Id: criticalSeverity.ID().ToIDOutput().ToStringOutput(),
+//				Id: criticalSeverity.ID(),
 //			}, nil)
 //			return nil
 //		})

@@ -229,6 +229,12 @@ func (AlertSourceBetaState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertSourceBetaState)(nil)).Elem()
 }
 
+// AlertSourceBetaExists checks whether an existing AlertSourceBeta resource with the given ID exists.
+func AlertSourceBetaExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AlertSourceBetaState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/alertSourceBeta:AlertSourceBeta", id, state, "", opts...)
+}
+
 type alertSourceBetaArgs struct {
 	// Whether to improve the titles of alerts from this source with AI. We create one title format for each kind of alert and reuse it, so the same alert gets a consistent title each time it fires.
 	AiTitlesEnabled     *bool                               `pulumi:"aiTitlesEnabled"`

@@ -314,7 +314,7 @@ class ScheduleReplica(pulumi.CustomResource):
                  replica_provider: pulumi.Input[Optional[_builtins.str]] = None,
                  replica_provider_id: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 sources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleReplicaSourceArgs', 'ScheduleReplicaSourceArgsDict']]]]] = None,
+                 sources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleReplicaSourceArgs', 'ScheduleReplicaSourceArgsDict', 'outputs.ScheduleReplicaSource']]]]] = None,
                  __props__=None):
         """
         Manage a schedule replica that mirrors an incident.io schedule into an external provider such as PagerDuty, Opsgenie, or Jira Service Management.
@@ -350,7 +350,7 @@ class ScheduleReplica(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] replica_provider: The external provider where this schedule is replicated to. Possible values are: `native`, `pagerduty`, `opsgenie`, `jsm`.
         :param pulumi.Input[_builtins.str] replica_provider_id: The ID of the schedule in the external provider that this replica syncs to. For PagerDuty this is the schedule ID (e.g. PO8107X), for Opsgenie the schedule ID, and for Jira Service Management the schedule ID.
         :param pulumi.Input[_builtins.str] schedule_id: The ID of the incident.io schedule that this replica is syncing from
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleReplicaSourceArgs', 'ScheduleReplicaSourceArgsDict']]]] sources: The specific rotation and layer combinations from the schedule that are being replicated. Each source identifies a single layer within a rotation to sync to the external provider.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleReplicaSourceArgs', 'ScheduleReplicaSourceArgsDict', 'outputs.ScheduleReplicaSource']]]] sources: The specific rotation and layer combinations from the schedule that are being replicated. Each source identifies a single layer within a rotation to sync to the external provider.
         """
         ...
     @overload
@@ -405,7 +405,7 @@ class ScheduleReplica(pulumi.CustomResource):
                  replica_provider: pulumi.Input[Optional[_builtins.str]] = None,
                  replica_provider_id: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 sources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleReplicaSourceArgs', 'ScheduleReplicaSourceArgsDict']]]]] = None,
+                 sources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleReplicaSourceArgs', 'ScheduleReplicaSourceArgsDict', 'outputs.ScheduleReplicaSource']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -454,9 +454,9 @@ class ScheduleReplica(pulumi.CustomResource):
             replica_provider: pulumi.Input[Optional[_builtins.str]] = None,
             replica_provider_id: pulumi.Input[Optional[_builtins.str]] = None,
             schedule_id: pulumi.Input[Optional[_builtins.str]] = None,
-            sources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleReplicaSourceArgs', 'ScheduleReplicaSourceArgsDict']]]]] = None,
+            sources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleReplicaSourceArgs', 'ScheduleReplicaSourceArgsDict', 'outputs.ScheduleReplicaSource']]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
-            user_statuses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleReplicaUserStatusArgs', 'ScheduleReplicaUserStatusArgsDict']]]]] = None) -> 'ScheduleReplica':
+            user_statuses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleReplicaUserStatusArgs', 'ScheduleReplicaUserStatusArgsDict', 'outputs.ScheduleReplicaUserStatus']]]]] = None) -> 'ScheduleReplica':
         """
         Get an existing ScheduleReplica resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -472,9 +472,9 @@ class ScheduleReplica(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] replica_provider: The external provider where this schedule is replicated to. Possible values are: `native`, `pagerduty`, `opsgenie`, `jsm`.
         :param pulumi.Input[_builtins.str] replica_provider_id: The ID of the schedule in the external provider that this replica syncs to. For PagerDuty this is the schedule ID (e.g. PO8107X), for Opsgenie the schedule ID, and for Jira Service Management the schedule ID.
         :param pulumi.Input[_builtins.str] schedule_id: The ID of the incident.io schedule that this replica is syncing from
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleReplicaSourceArgs', 'ScheduleReplicaSourceArgsDict']]]] sources: The specific rotation and layer combinations from the schedule that are being replicated. Each source identifies a single layer within a rotation to sync to the external provider.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleReplicaSourceArgs', 'ScheduleReplicaSourceArgsDict', 'outputs.ScheduleReplicaSource']]]] sources: The specific rotation and layer combinations from the schedule that are being replicated. Each source identifies a single layer within a rotation to sync to the external provider.
         :param pulumi.Input[_builtins.str] updated_at: When this schedule replica was last updated
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleReplicaUserStatusArgs', 'ScheduleReplicaUserStatusArgsDict']]]] user_statuses: The mapping status of each incident.io user in the schedule to their corresponding user in the external provider. Users must be mapped for the replica to sync their on-call shifts correctly.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleReplicaUserStatusArgs', 'ScheduleReplicaUserStatusArgsDict', 'outputs.ScheduleReplicaUserStatus']]]] user_statuses: The mapping status of each incident.io user in the schedule to their corresponding user in the external provider. Users must be mapped for the replica to sync their on-call shifts correctly.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -492,6 +492,34 @@ class ScheduleReplica(pulumi.CustomResource):
         __props__.__dict__["updated_at"] = updated_at
         __props__.__dict__["user_statuses"] = user_statuses
         return ScheduleReplica(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            last_sync_error: pulumi.Input[Optional[_builtins.str]] = None,
+            last_synced_at: pulumi.Input[Optional[_builtins.str]] = None,
+            mirror_window_days: pulumi.Input[Optional[_builtins.int]] = None,
+            replica_fallback_user_id: pulumi.Input[Optional[_builtins.str]] = None,
+            replica_provider: pulumi.Input[Optional[_builtins.str]] = None,
+            replica_provider_id: pulumi.Input[Optional[_builtins.str]] = None,
+            schedule_id: pulumi.Input[Optional[_builtins.str]] = None,
+            sources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleReplicaSourceArgs', 'ScheduleReplicaSourceArgsDict', 'outputs.ScheduleReplicaSource']]]]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            user_statuses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleReplicaUserStatusArgs', 'ScheduleReplicaUserStatusArgsDict', 'outputs.ScheduleReplicaUserStatus']]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["createdAt"] = created_at
+        __props__["lastSyncError"] = last_sync_error
+        __props__["lastSyncedAt"] = last_synced_at
+        __props__["mirrorWindowDays"] = mirror_window_days
+        __props__["replicaFallbackUserId"] = replica_fallback_user_id
+        __props__["replicaProvider"] = replica_provider
+        __props__["replicaProviderId"] = replica_provider_id
+        __props__["scheduleId"] = schedule_id
+        __props__["sources"] = sources
+        __props__["updatedAt"] = updated_at
+        __props__["userStatuses"] = user_statuses
+        return pulumi.runtime.exists_resource(None, 'incident:index/scheduleReplica:ScheduleReplica', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="createdAt")

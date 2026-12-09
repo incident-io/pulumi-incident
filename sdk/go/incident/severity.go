@@ -113,6 +113,12 @@ func (SeverityState) ElementType() reflect.Type {
 	return reflect.TypeOf((*severityState)(nil)).Elem()
 }
 
+// SeverityExists checks whether an existing Severity resource with the given ID exists.
+func SeverityExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SeverityState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/severity:Severity", id, state, "", opts...)
+}
+
 type severityArgs struct {
 	// Description of the severity
 	Description string `pulumi:"description"`

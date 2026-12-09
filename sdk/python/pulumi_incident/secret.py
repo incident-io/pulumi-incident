@@ -344,8 +344,8 @@ class Secret(pulumi.CustomResource):
             value_wo=billing_api_key,
             value_wo_version=1,
             owning_team_ids=["01G0J1EXE7AXZ2C93K61WBPYEH"])
-        # Terraform doesn't have to own the value. Leave both value attributes off an existing
-        # secret and Terraform manages its name, description and owning teams while something
+        # Pulumi doesn't have to own the value. Leave both value attributes off an existing
+        # secret and Pulumi manages its name, description and owning teams while something
         # else - the dashboard, or a rotation job - looks after the value.
         rotated_elsewhere = incident.Secret("rotated_elsewhere",
             name="Datadog API key",
@@ -370,7 +370,7 @@ class Secret(pulumi.CustomResource):
         # A field whose feature set ends in `_with_secrets` - which the webhook step's headers do -
         # accepts a variable naming a secret by ID, and incident.io substitutes the value when the
         # workflow runs. Write it as `{{ <secret id> }}` and reference the secret's `id`, never its
-        # value: Terraform is arranging for the value to be used, not handling it.
+        # value: Pulumi is arranging for the value to be used, not handling it.
         authorization_header = incident.get_rich_text_output(markdown=partner_webhook_token_secret.id.apply(lambda id: f"Authorization: Bearer {{{{ {id} }}}}"),
             feature_set="plain_single_line_with_secrets")
         content_type_header = incident.get_rich_text(markdown="Content-Type: application/json",
@@ -492,8 +492,8 @@ class Secret(pulumi.CustomResource):
             value_wo=billing_api_key,
             value_wo_version=1,
             owning_team_ids=["01G0J1EXE7AXZ2C93K61WBPYEH"])
-        # Terraform doesn't have to own the value. Leave both value attributes off an existing
-        # secret and Terraform manages its name, description and owning teams while something
+        # Pulumi doesn't have to own the value. Leave both value attributes off an existing
+        # secret and Pulumi manages its name, description and owning teams while something
         # else - the dashboard, or a rotation job - looks after the value.
         rotated_elsewhere = incident.Secret("rotated_elsewhere",
             name="Datadog API key",
@@ -518,7 +518,7 @@ class Secret(pulumi.CustomResource):
         # A field whose feature set ends in `_with_secrets` - which the webhook step's headers do -
         # accepts a variable naming a secret by ID, and incident.io substitutes the value when the
         # workflow runs. Write it as `{{ <secret id> }}` and reference the secret's `id`, never its
-        # value: Terraform is arranging for the value to be used, not handling it.
+        # value: Pulumi is arranging for the value to be used, not handling it.
         authorization_header = incident.get_rich_text_output(markdown=partner_webhook_token_secret.id.apply(lambda id: f"Authorization: Bearer {{{{ {id} }}}}"),
             feature_set="plain_single_line_with_secrets")
         content_type_header = incident.get_rich_text(markdown="Content-Type: application/json",
@@ -683,6 +683,32 @@ class Secret(pulumi.CustomResource):
         __props__.__dict__["value_wo_version"] = value_wo_version
         __props__.__dict__["version"] = version
         return Secret(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            last_four_chars: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            owning_team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            value_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            value_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+            version: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["createdAt"] = created_at
+        __props__["description"] = description
+        __props__["lastFourChars"] = last_four_chars
+        __props__["name"] = name
+        __props__["owningTeamIds"] = owning_team_ids
+        __props__["unlockInDashboard"] = unlock_in_dashboard
+        __props__["updatedAt"] = updated_at
+        __props__["valueWo"] = value_wo
+        __props__["valueWoVersion"] = value_wo_version
+        __props__["version"] = version
+        return pulumi.runtime.exists_resource(None, 'incident:index/secret:Secret', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="createdAt")

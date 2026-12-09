@@ -48,7 +48,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			// Terraform claims what it manages, so a component can't be edited in the dashboard. Set
+//			// Pulumi claims what it manages, so a component can't be edited in the dashboard. Set
 //			// unlock_in_dashboard to leave it editable there, and ignore the attributes people change.
 //			_, err = incident.NewStatusPageComponent(ctx, "edited_by_hand", &incident.StatusPageComponentArgs{
 //				Name:              pulumi.String("Email delivery"),
@@ -139,6 +139,12 @@ type StatusPageComponentState struct {
 
 func (StatusPageComponentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*statusPageComponentState)(nil)).Elem()
+}
+
+// StatusPageComponentExists checks whether an existing StatusPageComponent resource with the given ID exists.
+func StatusPageComponentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StatusPageComponentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/statusPageComponent:StatusPageComponent", id, state, "", opts...)
 }
 
 type statusPageComponentArgs struct {

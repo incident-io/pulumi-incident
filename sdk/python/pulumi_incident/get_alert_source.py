@@ -347,7 +347,7 @@ class AwaitableGetAlertSourceResult(GetAlertSourceResult):
 
 def get_alert_source(id: Optional[_builtins.str] = None,
                      name: Optional[_builtins.str] = None,
-                     named_expressions: Optional[Sequence[Union['GetAlertSourceNamedExpressionArgs', 'GetAlertSourceNamedExpressionArgsDict']]] = None,
+                     named_expressions: Optional[Sequence[Union['GetAlertSourceNamedExpressionArgs', 'GetAlertSourceNamedExpressionArgsDict', 'outputs.GetAlertSourceNamedExpressionResult']]] = None,
                      opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAlertSourceResult:
     """
     Look up an alert source by `id` or `name`, in the same shape as the `AlertSource` resource. Exactly one lookup field should be set.
@@ -374,7 +374,7 @@ def get_alert_source(id: Optional[_builtins.str] = None,
 
     :param _builtins.str id: Unique identifier for this alert source
     :param _builtins.str name: The name of this alert source, for the user's reference
-    :param Sequence[Union['GetAlertSourceNamedExpressionArgs', 'GetAlertSourceNamedExpressionArgsDict']] named_expressions: An expression this resource owns, addressed by name.
+    :param Sequence[Union['GetAlertSourceNamedExpressionArgs', 'GetAlertSourceNamedExpressionArgsDict', 'outputs.GetAlertSourceNamedExpressionResult']] named_expressions: An expression this resource owns, addressed by name.
     """
     __args__ = dict()
     __args__['id'] = id
@@ -414,7 +414,7 @@ def get_alert_source(id: Optional[_builtins.str] = None,
         visible_to_teams=pulumi.get(__ret__, 'visible_to_teams'))
 def get_alert_source_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                             name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            named_expressions: pulumi.Input[Optional[Optional[Sequence[Union['GetAlertSourceNamedExpressionArgs', 'GetAlertSourceNamedExpressionArgsDict']]]]] = None,
+                            named_expressions: pulumi.Input[Optional[Optional[Sequence[Union['GetAlertSourceNamedExpressionArgs', 'GetAlertSourceNamedExpressionArgsDict', 'outputs.GetAlertSourceNamedExpressionResult']]]]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAlertSourceResult]:
     """
     Look up an alert source by `id` or `name`, in the same shape as the `AlertSource` resource. Exactly one lookup field should be set.
@@ -441,7 +441,7 @@ def get_alert_source_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] 
 
     :param _builtins.str id: Unique identifier for this alert source
     :param _builtins.str name: The name of this alert source, for the user's reference
-    :param Sequence[Union['GetAlertSourceNamedExpressionArgs', 'GetAlertSourceNamedExpressionArgsDict']] named_expressions: An expression this resource owns, addressed by name.
+    :param Sequence[Union['GetAlertSourceNamedExpressionArgs', 'GetAlertSourceNamedExpressionArgsDict', 'outputs.GetAlertSourceNamedExpressionResult']] named_expressions: An expression this resource owns, addressed by name.
     """
     __args__ = dict()
     __args__['id'] = id

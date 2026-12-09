@@ -87,7 +87,7 @@ import (
 //					},
 //					&incident.IncidentFormLifecycleElementArgs{
 //						ElementType_:  pulumi.String("custom_field"),
-//						CustomFieldId: affectedSystem.ID().ToIDOutput().ToStringOutput(),
+//						CustomFieldId: affectedSystem.ID(),
 //						Placeholder:   pulumi.String("Which system is affected?"),
 //						Description:   pulumi.String("Name the service or data store, not the team."),
 //						DefaultValue: &incident.IncidentFormLifecycleElementDefaultValueArgs{
@@ -229,7 +229,7 @@ import (
 //					},
 //					&incident.IncidentFormLifecycleElementArgs{
 //						ElementType_:  pulumi.String("custom_field"),
-//						CustomFieldId: rootCause.ID().ToIDOutput().ToStringOutput(),
+//						CustomFieldId: rootCause.ID(),
 //						RequiredIf:    pulumi.String("always_require"),
 //						Placeholder:   pulumi.String("What went wrong?"),
 //					},
@@ -373,7 +373,7 @@ import (
 //				return err
 //			}
 //			customerImpactNone, err := incident.NewCustomFieldOption(ctx, "customer_impact_none", &incident.CustomFieldOptionArgs{
-//				CustomFieldId: customerImpact.ID().ToIDOutput().ToStringOutput(),
+//				CustomFieldId: customerImpact.ID(),
 //				Value:         pulumi.String("None"),
 //			})
 //			if err != nil {
@@ -384,11 +384,11 @@ import (
 //				LifecycleElements: incident.IncidentFormLifecycleElementArray{
 //					&incident.IncidentFormLifecycleElementArgs{
 //						ElementType_:  pulumi.String("custom_field"),
-//						CustomFieldId: ticket.ID().ToIDOutput().ToStringOutput(),
+//						CustomFieldId: ticket.ID(),
 //					},
 //					&incident.IncidentFormLifecycleElementArgs{
 //						ElementType_:  pulumi.String("custom_field"),
-//						CustomFieldId: customerImpact.ID().ToIDOutput().ToStringOutput(),
+//						CustomFieldId: customerImpact.ID(),
 //						RequiredIf:    pulumi.String("check_engine_config"),
 //						RequiredIfConditionGroups: incident.IncidentFormLifecycleElementRequiredIfConditionGroupArray{
 //							&incident.IncidentFormLifecycleElementRequiredIfConditionGroupArgs{
@@ -410,7 +410,7 @@ import (
 //							},
 //						},
 //						DefaultValue: &incident.IncidentFormLifecycleElementDefaultValueArgs{
-//							ValueLiteral: customerImpactNone.ID().ToIDOutput().ToStringOutput(),
+//							ValueLiteral: customerImpactNone.ID(),
 //						},
 //						CanSelectNoValue: pulumi.Bool(true),
 //					},
@@ -469,12 +469,12 @@ import (
 //				LifecycleElements: incident.IncidentFormLifecycleElementArray{
 //					&incident.IncidentFormLifecycleElementArgs{
 //						ElementType_:  pulumi.String("custom_field"),
-//						CustomFieldId: dataExposed.ID().ToIDOutput().ToStringOutput(),
+//						CustomFieldId: dataExposed.ID(),
 //						RequiredIf:    pulumi.String("always_require"),
 //					},
 //					&incident.IncidentFormLifecycleElementArgs{
 //						ElementType_:  pulumi.String("custom_field"),
-//						CustomFieldId: cve.ID().ToIDOutput().ToStringOutput(),
+//						CustomFieldId: cve.ID(),
 //						Placeholder:   pulumi.String("CVE-2026-..."),
 //					},
 //				},
@@ -562,6 +562,12 @@ type IncidentFormState struct {
 
 func (IncidentFormState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentFormState)(nil)).Elem()
+}
+
+// IncidentFormExists checks whether an existing IncidentForm resource with the given ID exists.
+func IncidentFormExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentFormState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/incidentForm:IncidentForm", id, state, "", opts...)
 }
 
 type incidentFormArgs struct {

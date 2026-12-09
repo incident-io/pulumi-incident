@@ -71,7 +71,7 @@ import (
 //				},
 //				Mode:              pulumi.String("include_triage"),
 //				UpdateSharingMode: pulumi.String("thread"),
-//				TemplateId:        majorIncidents.ID().ToIDOutput().ToStringOutput(),
+//				TemplateId:        majorIncidents.ID(),
 //				ConditionGroups: incident.AnnouncementRuleConditionGroupArray{
 //					&incident.AnnouncementRuleConditionGroupArgs{
 //						Conditions: incident.AnnouncementRuleConditionGroupConditionArray{
@@ -238,6 +238,12 @@ type AnnouncementRuleState struct {
 
 func (AnnouncementRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*announcementRuleState)(nil)).Elem()
+}
+
+// AnnouncementRuleExists checks whether an existing AnnouncementRule resource with the given ID exists.
+func AnnouncementRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AnnouncementRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/announcementRule:AnnouncementRule", id, state, "", opts...)
 }
 
 type announcementRuleArgs struct {

@@ -65,7 +65,7 @@ import (
 //				return err
 //			}
 //			_, err = incident.NewCatalogTypeAttribute(ctx, "service_description", &incident.CatalogTypeAttributeArgs{
-//				CatalogTypeId: service.ID().ToIDOutput().ToStringOutput(),
+//				CatalogTypeId: service.ID(),
 //				Name:          pulumi.String("Description"),
 //				Type:          pulumi.String("Text"),
 //			})
@@ -73,7 +73,7 @@ import (
 //				return err
 //			}
 //			_, err = incident.NewCatalogTypeAttribute(ctx, "service_team", &incident.CatalogTypeAttributeArgs{
-//				CatalogTypeId: service.ID().ToIDOutput().ToStringOutput(),
+//				CatalogTypeId: service.ID(),
 //				Name:          pulumi.String("Team"),
 //				Type:          pulumi.String("Text"),
 //			})
@@ -81,7 +81,7 @@ import (
 //				return err
 //			}
 //			serviceServiceTier, err := incident.NewCatalogTypeAttribute(ctx, "service_service_tier", &incident.CatalogTypeAttributeArgs{
-//				CatalogTypeId: service.ID().ToIDOutput().ToStringOutput(),
+//				CatalogTypeId: service.ID(),
 //				Name:          pulumi.String("Tier"),
 //				Type:          serviceTier.TypeName,
 //			})
@@ -90,10 +90,10 @@ import (
 //			}
 //			// To create a backlink (i.e. Service tier -> Services)
 //			_, err = incident.NewCatalogTypeAttribute(ctx, "service_tier_services", &incident.CatalogTypeAttributeArgs{
-//				CatalogTypeId:     serviceTier.ID().ToIDOutput().ToStringOutput(),
+//				CatalogTypeId:     serviceTier.ID(),
 //				Name:              pulumi.String("Services"),
 //				Type:              service.TypeName,
-//				BacklinkAttribute: serviceServiceTier.ID().ToIDOutput().ToStringOutput(),
+//				BacklinkAttribute: serviceServiceTier.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -199,6 +199,12 @@ type CatalogTypeAttributeState struct {
 
 func (CatalogTypeAttributeState) ElementType() reflect.Type {
 	return reflect.TypeOf((*catalogTypeAttributeState)(nil)).Elem()
+}
+
+// CatalogTypeAttributeExists checks whether an existing CatalogTypeAttribute resource with the given ID exists.
+func CatalogTypeAttributeExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CatalogTypeAttributeState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/catalogTypeAttribute:CatalogTypeAttribute", id, state, "", opts...)
 }
 
 type catalogTypeAttributeArgs struct {

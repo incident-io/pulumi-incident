@@ -518,15 +518,15 @@ class MaintenanceWindow(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alert_condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowAlertConditionGroupArgs', 'MaintenanceWindowAlertConditionGroupArgsDict']]]]] = None,
+                 alert_condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowAlertConditionGroupArgs', 'MaintenanceWindowAlertConditionGroupArgsDict', 'outputs.MaintenanceWindowAlertConditionGroup']]]]] = None,
                  end_at: pulumi.Input[Optional[_builtins.str]] = None,
-                 escalation_targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowEscalationTargetArgs', 'MaintenanceWindowEscalationTargetArgsDict']]]]] = None,
+                 escalation_targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowEscalationTargetArgs', 'MaintenanceWindowEscalationTargetArgsDict', 'outputs.MaintenanceWindowEscalationTarget']]]]] = None,
                  force_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
                  incident_id: pulumi.Input[Optional[_builtins.str]] = None,
                  lead_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notification_message: pulumi.Input[Optional[_builtins.str]] = None,
-                 notify_channels: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowNotifyChannelArgs', 'MaintenanceWindowNotifyChannelArgsDict']]]]] = None,
+                 notify_channels: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowNotifyChannelArgs', 'MaintenanceWindowNotifyChannelArgsDict', 'outputs.MaintenanceWindowNotifyChannel']]]]] = None,
                  notify_end_minutes_before: pulumi.Input[Optional[_builtins.int]] = None,
                  notify_start_minutes_before: pulumi.Input[Optional[_builtins.int]] = None,
                  reroute_on_end: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -570,15 +570,15 @@ class MaintenanceWindow(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MaintenanceWindowAlertConditionGroupArgs', 'MaintenanceWindowAlertConditionGroupArgsDict']]]] alert_condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MaintenanceWindowAlertConditionGroupArgs', 'MaintenanceWindowAlertConditionGroupArgsDict', 'outputs.MaintenanceWindowAlertConditionGroup']]]] alert_condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
         :param pulumi.Input[_builtins.str] end_at: When the maintenance window ends
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MaintenanceWindowEscalationTargetArgs', 'MaintenanceWindowEscalationTargetArgsDict']]]] escalation_targets: If set, alerts matching this window will be escalated to these targets
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MaintenanceWindowEscalationTargetArgs', 'MaintenanceWindowEscalationTargetArgsDict', 'outputs.MaintenanceWindowEscalationTarget']]]] escalation_targets: If set, alerts matching this window will be escalated to these targets
         :param pulumi.Input[_builtins.bool] force_destroy: Allow this window to be destroyed while it is active. This ends the window immediately. Its `resolve_on_end` and `reroute_on_end` actions do not run, so the alerts it is holding stay as they are. Without this, destroying an active window fails because the API refuses to archive one. Defaults to `false`.
         :param pulumi.Input[_builtins.str] incident_id: If set, alerts matching this window will be automatically attached to this incident
         :param pulumi.Input[_builtins.str] lead_id: The incident.io user ID of the lead for this maintenance window
         :param pulumi.Input[_builtins.str] name: Human readable name for the maintenance window
         :param pulumi.Input[_builtins.str] notification_message: Custom message included in notifications about this maintenance window
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MaintenanceWindowNotifyChannelArgs', 'MaintenanceWindowNotifyChannelArgsDict']]]] notify_channels: Channels to notify about the maintenance window starting and ending
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MaintenanceWindowNotifyChannelArgs', 'MaintenanceWindowNotifyChannelArgsDict', 'outputs.MaintenanceWindowNotifyChannel']]]] notify_channels: Channels to notify about the maintenance window starting and ending
         :param pulumi.Input[_builtins.int] notify_end_minutes_before: Minutes before the end to send a notification to the configured channels
         :param pulumi.Input[_builtins.int] notify_start_minutes_before: Minutes before the start to send a notification to the configured channels
         :param pulumi.Input[_builtins.bool] reroute_on_end: Whether to retrigger firing alerts through alert routing when the window ends
@@ -641,15 +641,15 @@ class MaintenanceWindow(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alert_condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowAlertConditionGroupArgs', 'MaintenanceWindowAlertConditionGroupArgsDict']]]]] = None,
+                 alert_condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowAlertConditionGroupArgs', 'MaintenanceWindowAlertConditionGroupArgsDict', 'outputs.MaintenanceWindowAlertConditionGroup']]]]] = None,
                  end_at: pulumi.Input[Optional[_builtins.str]] = None,
-                 escalation_targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowEscalationTargetArgs', 'MaintenanceWindowEscalationTargetArgsDict']]]]] = None,
+                 escalation_targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowEscalationTargetArgs', 'MaintenanceWindowEscalationTargetArgsDict', 'outputs.MaintenanceWindowEscalationTarget']]]]] = None,
                  force_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
                  incident_id: pulumi.Input[Optional[_builtins.str]] = None,
                  lead_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notification_message: pulumi.Input[Optional[_builtins.str]] = None,
-                 notify_channels: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowNotifyChannelArgs', 'MaintenanceWindowNotifyChannelArgsDict']]]]] = None,
+                 notify_channels: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowNotifyChannelArgs', 'MaintenanceWindowNotifyChannelArgsDict', 'outputs.MaintenanceWindowNotifyChannel']]]]] = None,
                  notify_end_minutes_before: pulumi.Input[Optional[_builtins.int]] = None,
                  notify_start_minutes_before: pulumi.Input[Optional[_builtins.int]] = None,
                  reroute_on_end: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -698,15 +698,15 @@ class MaintenanceWindow(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            alert_condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowAlertConditionGroupArgs', 'MaintenanceWindowAlertConditionGroupArgsDict']]]]] = None,
+            alert_condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowAlertConditionGroupArgs', 'MaintenanceWindowAlertConditionGroupArgsDict', 'outputs.MaintenanceWindowAlertConditionGroup']]]]] = None,
             end_at: pulumi.Input[Optional[_builtins.str]] = None,
-            escalation_targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowEscalationTargetArgs', 'MaintenanceWindowEscalationTargetArgsDict']]]]] = None,
+            escalation_targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowEscalationTargetArgs', 'MaintenanceWindowEscalationTargetArgsDict', 'outputs.MaintenanceWindowEscalationTarget']]]]] = None,
             force_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
             incident_id: pulumi.Input[Optional[_builtins.str]] = None,
             lead_id: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             notification_message: pulumi.Input[Optional[_builtins.str]] = None,
-            notify_channels: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowNotifyChannelArgs', 'MaintenanceWindowNotifyChannelArgsDict']]]]] = None,
+            notify_channels: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowNotifyChannelArgs', 'MaintenanceWindowNotifyChannelArgsDict', 'outputs.MaintenanceWindowNotifyChannel']]]]] = None,
             notify_end_minutes_before: pulumi.Input[Optional[_builtins.int]] = None,
             notify_start_minutes_before: pulumi.Input[Optional[_builtins.int]] = None,
             reroute_on_end: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -720,15 +720,15 @@ class MaintenanceWindow(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MaintenanceWindowAlertConditionGroupArgs', 'MaintenanceWindowAlertConditionGroupArgsDict']]]] alert_condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MaintenanceWindowAlertConditionGroupArgs', 'MaintenanceWindowAlertConditionGroupArgsDict', 'outputs.MaintenanceWindowAlertConditionGroup']]]] alert_condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
         :param pulumi.Input[_builtins.str] end_at: When the maintenance window ends
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MaintenanceWindowEscalationTargetArgs', 'MaintenanceWindowEscalationTargetArgsDict']]]] escalation_targets: If set, alerts matching this window will be escalated to these targets
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MaintenanceWindowEscalationTargetArgs', 'MaintenanceWindowEscalationTargetArgsDict', 'outputs.MaintenanceWindowEscalationTarget']]]] escalation_targets: If set, alerts matching this window will be escalated to these targets
         :param pulumi.Input[_builtins.bool] force_destroy: Allow this window to be destroyed while it is active. This ends the window immediately. Its `resolve_on_end` and `reroute_on_end` actions do not run, so the alerts it is holding stay as they are. Without this, destroying an active window fails because the API refuses to archive one. Defaults to `false`.
         :param pulumi.Input[_builtins.str] incident_id: If set, alerts matching this window will be automatically attached to this incident
         :param pulumi.Input[_builtins.str] lead_id: The incident.io user ID of the lead for this maintenance window
         :param pulumi.Input[_builtins.str] name: Human readable name for the maintenance window
         :param pulumi.Input[_builtins.str] notification_message: Custom message included in notifications about this maintenance window
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MaintenanceWindowNotifyChannelArgs', 'MaintenanceWindowNotifyChannelArgsDict']]]] notify_channels: Channels to notify about the maintenance window starting and ending
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MaintenanceWindowNotifyChannelArgs', 'MaintenanceWindowNotifyChannelArgsDict', 'outputs.MaintenanceWindowNotifyChannel']]]] notify_channels: Channels to notify about the maintenance window starting and ending
         :param pulumi.Input[_builtins.int] notify_end_minutes_before: Minutes before the end to send a notification to the configured channels
         :param pulumi.Input[_builtins.int] notify_start_minutes_before: Minutes before the start to send a notification to the configured channels
         :param pulumi.Input[_builtins.bool] reroute_on_end: Whether to retrigger firing alerts through alert routing when the window ends
@@ -756,6 +756,42 @@ class MaintenanceWindow(pulumi.CustomResource):
         __props__.__dict__["show_in_sidebar"] = show_in_sidebar
         __props__.__dict__["start_at"] = start_at
         return MaintenanceWindow(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            alert_condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowAlertConditionGroupArgs', 'MaintenanceWindowAlertConditionGroupArgsDict', 'outputs.MaintenanceWindowAlertConditionGroup']]]]] = None,
+            end_at: pulumi.Input[Optional[_builtins.str]] = None,
+            escalation_targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowEscalationTargetArgs', 'MaintenanceWindowEscalationTargetArgsDict', 'outputs.MaintenanceWindowEscalationTarget']]]]] = None,
+            force_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
+            incident_id: pulumi.Input[Optional[_builtins.str]] = None,
+            lead_id: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            notification_message: pulumi.Input[Optional[_builtins.str]] = None,
+            notify_channels: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MaintenanceWindowNotifyChannelArgs', 'MaintenanceWindowNotifyChannelArgsDict', 'outputs.MaintenanceWindowNotifyChannel']]]]] = None,
+            notify_end_minutes_before: pulumi.Input[Optional[_builtins.int]] = None,
+            notify_start_minutes_before: pulumi.Input[Optional[_builtins.int]] = None,
+            reroute_on_end: pulumi.Input[Optional[_builtins.bool]] = None,
+            resolve_on_end: pulumi.Input[Optional[_builtins.bool]] = None,
+            show_in_sidebar: pulumi.Input[Optional[_builtins.bool]] = None,
+            start_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["alertConditionGroups"] = alert_condition_groups
+        __props__["endAt"] = end_at
+        __props__["escalationTargets"] = escalation_targets
+        __props__["forceDestroy"] = force_destroy
+        __props__["incidentId"] = incident_id
+        __props__["leadId"] = lead_id
+        __props__["name"] = name
+        __props__["notificationMessage"] = notification_message
+        __props__["notifyChannels"] = notify_channels
+        __props__["notifyEndMinutesBefore"] = notify_end_minutes_before
+        __props__["notifyStartMinutesBefore"] = notify_start_minutes_before
+        __props__["rerouteOnEnd"] = reroute_on_end
+        __props__["resolveOnEnd"] = resolve_on_end
+        __props__["showInSidebar"] = show_in_sidebar
+        __props__["startAt"] = start_at
+        return pulumi.runtime.exists_resource(None, 'incident:index/maintenanceWindow:MaintenanceWindow', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="alertConditionGroups")

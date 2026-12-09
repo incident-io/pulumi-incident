@@ -26,7 +26,7 @@ import * as utilities from "./utilities";
  * });
  * // The description is optional. Drop the attribute to clear one.
  * const dashboard = new incident.StatusPageComponent("dashboard", {name: "Dashboard"});
- * // Terraform claims what it manages, so a component can't be edited in the dashboard. Set
+ * // Pulumi claims what it manages, so a component can't be edited in the dashboard. Set
  * // unlock_in_dashboard to leave it editable there, and ignore the attributes people change.
  * const editedByHand = new incident.StatusPageComponent("edited_by_hand", {
  *     name: "Email delivery",
@@ -63,6 +63,17 @@ export class StatusPageComponent extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: StatusPageComponentState, opts?: pulumi.CustomResourceOptions): StatusPageComponent {
         return new StatusPageComponent(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing StatusPageComponent resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: StatusPageComponentState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("incident:index/statusPageComponent:StatusPageComponent", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */

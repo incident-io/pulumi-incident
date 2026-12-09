@@ -647,6 +647,12 @@ func (PolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyState)(nil)).Elem()
 }
 
+// PolicyExists checks whether an existing Policy resource with the given ID exists.
+func PolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/policy:Policy", id, state, "", opts...)
+}
+
 type policyArgs struct {
 	// Who to assign a finding to, and when to remind them. On a policy type that assigns the user the finding is about (`onCallReadiness` and `vacationConflict`), set only the reminders and leave out `bindings`.
 	AssignmentRules *PolicyAssignmentRules `pulumi:"assignmentRules"`

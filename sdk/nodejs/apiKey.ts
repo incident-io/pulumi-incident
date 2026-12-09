@@ -58,7 +58,7 @@ import * as utilities from "./utilities";
  * import * as incident from "@incident-io/pulumi";
  *
  * // incident.io returns an API key's token when it issues one - on create, and on each
- * // rotation - and never again. Terraform keeps it in state, so anything that can read your
+ * // rotation - and never again. Pulumi keeps it in state, so anything that can read your
  * // state can read the token: treat the state file as the credential it now holds.
  * const ci = new incident.ApiKey("ci", {
  *     name: "CI deploy key",
@@ -70,7 +70,7 @@ import * as utilities from "./utilities";
  * });
  * export const ciApiKeyToken = ci.token;
  * // Rotating is asked for by changing token_version - conventionally by incrementing it.
- * // That's the change Terraform can see, since the token itself is invisible to a plan.
+ * // That's the change Pulumi can see, since the token itself is invisible to a plan.
  * // The previous token keeps working for rotation_grace_period_minutes, giving whatever
  * // holds it a window to pick up the new one.
  * const rotatedQuarterly = new incident.ApiKey("rotated_quarterly", {
@@ -142,6 +142,17 @@ export class ApiKey extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: ApiKeyState, opts?: pulumi.CustomResourceOptions): ApiKey {
         return new ApiKey(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing ApiKey resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ApiKeyState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("incident:index/apiKey:ApiKey", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */

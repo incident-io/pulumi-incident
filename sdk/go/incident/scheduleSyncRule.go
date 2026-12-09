@@ -44,7 +44,7 @@ import (
 //			// Only the current on-call engineer(s) will be synced to the user group
 //			_, err = incident.NewScheduleSyncRule(ctx, "platform_oncall", &incident.ScheduleSyncRuleArgs{
 //				ScheduleId:           pulumi.Any(platform.Id),
-//				ScheduleSyncTargetId: platformOncall.ID().ToIDOutput().ToStringOutput(),
+//				ScheduleSyncTargetId: platformOncall.ID(),
 //				SyncType:             pulumi.String("on_call"),
 //			})
 //			if err != nil {
@@ -85,7 +85,7 @@ import (
 //			// set it to [] to clear them.
 //			_, err = incident.NewScheduleSyncRule(ctx, "platform_oncall_with_manager", &incident.ScheduleSyncRuleArgs{
 //				ScheduleId:           pulumi.Any(platform.Id),
-//				ScheduleSyncTargetId: platformOncall.ID().ToIDOutput().ToStringOutput(),
+//				ScheduleSyncTargetId: platformOncall.ID(),
 //				SyncType:             pulumi.String("on_call"),
 //				PermanentMemberUserIds: pulumi.StringArray{
 //					platformManager.Id,
@@ -186,6 +186,12 @@ type ScheduleSyncRuleState struct {
 
 func (ScheduleSyncRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*scheduleSyncRuleState)(nil)).Elem()
+}
+
+// ScheduleSyncRuleExists checks whether an existing ScheduleSyncRule resource with the given ID exists.
+func ScheduleSyncRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ScheduleSyncRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/scheduleSyncRule:ScheduleSyncRule", id, state, "", opts...)
 }
 
 type scheduleSyncRuleArgs struct {

@@ -512,6 +512,30 @@ class CatalogType(pulumi.CustomResource):
         __props__.__dict__["use_name_as_identifier"] = use_name_as_identifier
         return CatalogType(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            attribute_type: pulumi.Input[Optional[_builtins.str]] = None,
+            categories: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            owning_team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            source_repo_url: pulumi.Input[Optional[_builtins.str]] = None,
+            type_name: pulumi.Input[Optional[_builtins.str]] = None,
+            unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
+            use_name_as_identifier: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["attributeType"] = attribute_type
+        __props__["categories"] = categories
+        __props__["description"] = description
+        __props__["name"] = name
+        __props__["owningTeamIds"] = owning_team_ids
+        __props__["sourceRepoUrl"] = source_repo_url
+        __props__["typeName"] = type_name
+        __props__["unlockInDashboard"] = unlock_in_dashboard
+        __props__["useNameAsIdentifier"] = use_name_as_identifier
+        return pulumi.runtime.exists_resource(None, 'incident:index/catalogType:CatalogType', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="attributeType")
     def attribute_type(self) -> pulumi.Output[_builtins.str]:

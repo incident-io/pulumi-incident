@@ -252,7 +252,7 @@ import (
 //			//
 //			// Note that building this in the dashboard pre-fills a "status category is
 //			// Active" condition, which would stop this workflow ever running, Closed not
-//			// being an active category. Terraform writes conditions explicitly so there's
+//			// being an active category. Pulumi writes conditions explicitly so there's
 //			// nothing to remove here, but check for that condition if you export a
 //			// status-driven workflow from the dashboard.
 //			_, err = incident.NewWorkflow(ctx, "postmortem_when_closed", &incident.WorkflowArgs{
@@ -340,7 +340,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			// Users have a data source, so a config doesn't need the ULIDs an export writes
+//			// Users have a function, so a config doesn't need the ULIDs an export writes
 //			// for them: look people up by the email address they use with incident.io.
 //			securityLead, err := incident.GetUser(ctx, &incident.GetUserArgs{
 //				Email: pulumi.StringRef("security-lead@example.com"),
@@ -556,7 +556,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			// Custom fields and their options both have data sources, so a condition on one
+//			// Custom fields and their options both have functions, so a condition on one
 //			// needs no ULIDs: look the field up by name, and each option by its value.
 //			affectedCustomers, err := incident.GetCustomField(ctx, &incident.LookupCustomFieldArgs{
 //				Name: "Affected customers",
@@ -885,6 +885,12 @@ type WorkflowState struct {
 
 func (WorkflowState) ElementType() reflect.Type {
 	return reflect.TypeOf((*workflowState)(nil)).Elem()
+}
+
+// WorkflowExists checks whether an existing Workflow resource with the given ID exists.
+func WorkflowExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WorkflowState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/workflow:Workflow", id, state, "", opts...)
 }
 
 type workflowArgs struct {

@@ -21,7 +21,7 @@ import * as utilities from "./utilities";
  * import * as incident from "@incident-io/pulumi";
  *
  * // Look up an incident type by name. Incident types are configured in your
- * // settings rather than created from Terraform, so this is how you get hold of
+ * // settings rather than created from Pulumi, so this is how you get hold of
  * // one's ID.
  * const productionOutage = incident.getIncidentType({
  *     name: "Production Outage",
@@ -106,7 +106,7 @@ export interface GetIncidentTypeResult {
  * import * as incident from "@incident-io/pulumi";
  *
  * // Look up an incident type by name. Incident types are configured in your
- * // settings rather than created from Terraform, so this is how you get hold of
+ * // settings rather than created from Pulumi, so this is how you get hold of
  * // one's ID.
  * const productionOutage = incident.getIncidentType({
  *     name: "Production Outage",

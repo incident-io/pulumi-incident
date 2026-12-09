@@ -135,6 +135,12 @@ func (AlertSourceAttributeState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertSourceAttributeState)(nil)).Elem()
 }
 
+// AlertSourceAttributeExists checks whether an existing AlertSourceAttribute resource with the given ID exists.
+func AlertSourceAttributeExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AlertSourceAttributeState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/alertSourceAttribute:AlertSourceAttribute", id, state, "", opts...)
+}
+
 type alertSourceAttributeArgs struct {
 	// The alert attribute being bound. This also identifies the binding: an attribute can be bound at most once per source.
 	AlertAttributeId string `pulumi:"alertAttributeId"`

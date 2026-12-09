@@ -126,6 +126,12 @@ func (IncidentRoleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentRoleState)(nil)).Elem()
 }
 
+// IncidentRoleExists checks whether an existing IncidentRole resource with the given ID exists.
+func IncidentRoleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentRoleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/incidentRole:IncidentRole", id, state, "", opts...)
+}
+
 type incidentRoleArgs struct {
 	// Describes the purpose of the role
 	Description string `pulumi:"description"`

@@ -155,7 +155,7 @@ import (
 //							},
 //							&incident.EscalationPathSequencesNodeArgs{
 //								EscalationPath: &incident.EscalationPathSequencesNodeEscalationPathArgs{
-//									EscalationPathId: fallback.ID().ToIDOutput().ToStringOutput(),
+//									EscalationPathId: fallback.ID(),
 //								},
 //							},
 //						},
@@ -286,6 +286,12 @@ type EscalationPathState struct {
 
 func (EscalationPathState) ElementType() reflect.Type {
 	return reflect.TypeOf((*escalationPathState)(nil)).Elem()
+}
+
+// EscalationPathExists checks whether an existing EscalationPath resource with the given ID exists.
+func EscalationPathExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EscalationPathState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/escalationPath:EscalationPath", id, state, "", opts...)
 }
 
 type escalationPathArgs struct {

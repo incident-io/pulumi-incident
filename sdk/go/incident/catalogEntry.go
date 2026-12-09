@@ -49,18 +49,18 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			serviceTiers := []map[string]string{
-//				{
+//			serviceTiers := []interface{}{
+//				map[string]string{
 //					"name":        "tier_1",
 //					"description": "Critical customer-facing services",
 //					"externalId":  "service-tier-1",
 //				},
-//				{
+//				map[string]string{
 //					"name":        "tier_2",
 //					"description": "Either customers or internal user processes are impacted if this service fails",
 //					"externalId":  "service-tier-2",
 //				},
-//				{
+//				map[string]string{
 //					"name":        "tier_3",
 //					"description": "Non-essential services",
 //					"externalId":  "service-tier-3",
@@ -75,7 +75,7 @@ import (
 //				return err
 //			}
 //			serviceTierDescription, err := incident.NewCatalogTypeAttribute(ctx, "service_tier_description", &incident.CatalogTypeAttributeArgs{
-//				CatalogTypeId: serviceTier.ID().ToIDOutput().ToStringOutput(),
+//				CatalogTypeId: serviceTier.ID(),
 //				Name:          pulumi.String("Description"),
 //				Type:          pulumi.String("Text"),
 //			})
@@ -89,12 +89,12 @@ import (
 //			var serviceTierCatalogEntry []*incident.CatalogEntry
 //			for key0, val0 := range forResult0 {
 //				__res, err := incident.NewCatalogEntry(ctx, fmt.Sprintf("service_tier-%v", key0), &incident.CatalogEntryArgs{
-//					CatalogTypeId: serviceTier.ID().ToIDOutput().ToStringOutput(),
+//					CatalogTypeId: serviceTier.ID(),
 //					Name:          pulumi.String(val0),
 //					ExternalId:    pulumi.String(val0),
 //					AttributeValues: incident.CatalogEntryAttributeValueTypeArray{
 //						&incident.CatalogEntryAttributeValueTypeArgs{
-//							Attribute: serviceTierDescription.ID().ToIDOutput().ToStringOutput(),
+//							Attribute: serviceTierDescription.ID(),
 //							Value:     pulumi.String(val0),
 //						},
 //					},
@@ -196,6 +196,12 @@ type CatalogEntryState struct {
 
 func (CatalogEntryState) ElementType() reflect.Type {
 	return reflect.TypeOf((*catalogEntryState)(nil)).Elem()
+}
+
+// CatalogEntryExists checks whether an existing CatalogEntry resource with the given ID exists.
+func CatalogEntryExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CatalogEntryState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/catalogEntry:CatalogEntry", id, state, "", opts...)
 }
 
 type catalogEntryArgs struct {

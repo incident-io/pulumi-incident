@@ -263,6 +263,12 @@ func (IncidentTemplateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentTemplateState)(nil)).Elem()
 }
 
+// IncidentTemplateExists checks whether an existing IncidentTemplate resource with the given ID exists.
+func IncidentTemplateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentTemplateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/incidentTemplate:IncidentTemplate", id, state, "", opts...)
+}
+
 type incidentTemplateArgs struct {
 	// The expressions to be prepared for use by steps and conditions
 	Expressions []IncidentTemplateExpression `pulumi:"expressions"`

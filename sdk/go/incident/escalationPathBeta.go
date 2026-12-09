@@ -143,6 +143,12 @@ func (EscalationPathBetaState) ElementType() reflect.Type {
 	return reflect.TypeOf((*escalationPathBetaState)(nil)).Elem()
 }
 
+// EscalationPathBetaExists checks whether an existing EscalationPathBeta resource with the given ID exists.
+func EscalationPathBetaExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EscalationPathBetaState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/escalationPathBeta:EscalationPathBeta", id, state, "", opts...)
+}
+
 type escalationPathBetaArgs struct {
 	// Whether this path carries its own nodes, or is built from an escalation path template. Possible values are: `standalone`, `templated`. Leave it out for a standalone path. A path is one kind for life, so changing this replaces it.
 	Kind *string `pulumi:"kind"`

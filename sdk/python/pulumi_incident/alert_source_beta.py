@@ -770,28 +770,28 @@ class AlertSourceBeta(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  ai_titles_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 alertmanager_options: pulumi.Input[Optional[Union['AlertSourceBetaAlertmanagerOptionsArgs', 'AlertSourceBetaAlertmanagerOptionsArgsDict']]] = None,
+                 alertmanager_options: pulumi.Input[Optional[Union['AlertSourceBetaAlertmanagerOptionsArgs', 'AlertSourceBetaAlertmanagerOptionsArgsDict', 'outputs.AlertSourceBetaAlertmanagerOptions']]] = None,
                  auto_resolve_incident_alerts: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_resolve_timeout_minutes: pulumi.Input[Optional[_builtins.int]] = None,
-                 description: pulumi.Input[Optional[Union['AlertSourceBetaDescriptionArgs', 'AlertSourceBetaDescriptionArgsDict']]] = None,
+                 description: pulumi.Input[Optional[Union['AlertSourceBetaDescriptionArgs', 'AlertSourceBetaDescriptionArgsDict', 'outputs.AlertSourceBetaDescription']]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 email_options: pulumi.Input[Optional[Union['AlertSourceBetaEmailOptionsArgs', 'AlertSourceBetaEmailOptionsArgsDict']]] = None,
-                 filter_condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceBetaFilterConditionGroupArgs', 'AlertSourceBetaFilterConditionGroupArgsDict']]]]] = None,
+                 email_options: pulumi.Input[Optional[Union['AlertSourceBetaEmailOptionsArgs', 'AlertSourceBetaEmailOptionsArgsDict', 'outputs.AlertSourceBetaEmailOptions']]] = None,
+                 filter_condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceBetaFilterConditionGroupArgs', 'AlertSourceBetaFilterConditionGroupArgsDict', 'outputs.AlertSourceBetaFilterConditionGroup']]]]] = None,
                  fixed_team_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 heartbeat_options: pulumi.Input[Optional[Union['AlertSourceBetaHeartbeatOptionsArgs', 'AlertSourceBetaHeartbeatOptionsArgsDict']]] = None,
-                 http_custom_options: pulumi.Input[Optional[Union['AlertSourceBetaHttpCustomOptionsArgs', 'AlertSourceBetaHttpCustomOptionsArgsDict']]] = None,
+                 heartbeat_options: pulumi.Input[Optional[Union['AlertSourceBetaHeartbeatOptionsArgs', 'AlertSourceBetaHeartbeatOptionsArgsDict', 'outputs.AlertSourceBetaHeartbeatOptions']]] = None,
+                 http_custom_options: pulumi.Input[Optional[Union['AlertSourceBetaHttpCustomOptionsArgs', 'AlertSourceBetaHttpCustomOptionsArgsDict', 'outputs.AlertSourceBetaHttpCustomOptions']]] = None,
                  is_private: pulumi.Input[Optional[_builtins.bool]] = None,
-                 jira_options: pulumi.Input[Optional[Union['AlertSourceBetaJiraOptionsArgs', 'AlertSourceBetaJiraOptionsArgsDict']]] = None,
+                 jira_options: pulumi.Input[Optional[Union['AlertSourceBetaJiraOptionsArgs', 'AlertSourceBetaJiraOptionsArgsDict', 'outputs.AlertSourceBetaJiraOptions']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceBetaNamedExpressionArgs', 'AlertSourceBetaNamedExpressionArgsDict']]]]] = None,
+                 named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceBetaNamedExpressionArgs', 'AlertSourceBetaNamedExpressionArgsDict', 'outputs.AlertSourceBetaNamedExpression']]]]] = None,
                  owning_team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 priority: pulumi.Input[Optional[Union['AlertSourceBetaPriorityArgs', 'AlertSourceBetaPriorityArgsDict']]] = None,
-                 rate_limit_sharding: pulumi.Input[Optional[Union['AlertSourceBetaRateLimitShardingArgs', 'AlertSourceBetaRateLimitShardingArgsDict']]] = None,
-                 sns_options: pulumi.Input[Optional[Union['AlertSourceBetaSnsOptionsArgs', 'AlertSourceBetaSnsOptionsArgsDict']]] = None,
+                 priority: pulumi.Input[Optional[Union['AlertSourceBetaPriorityArgs', 'AlertSourceBetaPriorityArgsDict', 'outputs.AlertSourceBetaPriority']]] = None,
+                 rate_limit_sharding: pulumi.Input[Optional[Union['AlertSourceBetaRateLimitShardingArgs', 'AlertSourceBetaRateLimitShardingArgsDict', 'outputs.AlertSourceBetaRateLimitSharding']]] = None,
+                 sns_options: pulumi.Input[Optional[Union['AlertSourceBetaSnsOptionsArgs', 'AlertSourceBetaSnsOptionsArgsDict', 'outputs.AlertSourceBetaSnsOptions']]] = None,
                  source_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 title: pulumi.Input[Optional[Union['AlertSourceBetaTitleArgs', 'AlertSourceBetaTitleArgsDict']]] = None,
+                 title: pulumi.Input[Optional[Union['AlertSourceBetaTitleArgs', 'AlertSourceBetaTitleArgsDict', 'outputs.AlertSourceBetaTitle']]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
-                 visible_to_teams: pulumi.Input[Optional[Union['AlertSourceBetaVisibleToTeamsArgs', 'AlertSourceBetaVisibleToTeamsArgsDict']]] = None,
+                 visible_to_teams: pulumi.Input[Optional[Union['AlertSourceBetaVisibleToTeamsArgs', 'AlertSourceBetaVisibleToTeamsArgsDict', 'outputs.AlertSourceBetaVisibleToTeams']]] = None,
                  __props__=None):
         """
         `AlertSourceBeta` was renamed to `AlertSource` in v7.0.
@@ -819,13 +819,13 @@ class AlertSourceBeta(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] disabled: Whether monitoring is paused for this source. Only returned for source types that support being disabled.
                
                Only heartbeat sources can be paused, and only once one has received its first ping: the API refuses to disable a source that has never reported, so a new one can't be created paused. Leave the attribute unset to keep whatever the source is currently doing, so a pause made in the dashboard survives an unrelated apply.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertSourceBetaFilterConditionGroupArgs', 'AlertSourceBetaFilterConditionGroupArgsDict']]]] filter_condition_groups: Conditions an incoming event must match to be ingested from this source, evaluated against the event's payload and this source's expressions.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertSourceBetaFilterConditionGroupArgs', 'AlertSourceBetaFilterConditionGroupArgsDict', 'outputs.AlertSourceBetaFilterConditionGroup']]]] filter_condition_groups: Conditions an incoming event must match to be ingested from this source, evaluated against the event's payload and this source's expressions.
         :param pulumi.Input[_builtins.str] fixed_team_id: When set, the team every alert from this source is attributed to. The team attribute is managed from this field: it is not returned by the attribute endpoints and cannot be bound directly. While set, an `AlertSourceAttribute` resource binding the organisation's team attribute is rejected at apply time: the binding is managed from this field.
         :param pulumi.Input[_builtins.bool] is_private: Whether alerts from this source are private
         :param pulumi.Input[_builtins.str] name: The name of this alert source, for the user's reference
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertSourceBetaNamedExpressionArgs', 'AlertSourceBetaNamedExpressionArgsDict']]]] named_expressions: An expression this resource owns, addressed by name.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertSourceBetaNamedExpressionArgs', 'AlertSourceBetaNamedExpressionArgsDict', 'outputs.AlertSourceBetaNamedExpression']]]] named_expressions: An expression this resource owns, addressed by name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] owning_team_ids: IDs of the teams that own this alert source
-        :param pulumi.Input[Union['AlertSourceBetaRateLimitShardingArgs', 'AlertSourceBetaRateLimitShardingArgsDict']] rate_limit_sharding: Controls how this source's ingest rate limit is split into buckets.
+        :param pulumi.Input[Union['AlertSourceBetaRateLimitShardingArgs', 'AlertSourceBetaRateLimitShardingArgsDict', 'outputs.AlertSourceBetaRateLimitSharding']] rate_limit_sharding: Controls how this source's ingest rate limit is split into buckets.
         :param pulumi.Input[_builtins.str] source_type: Type of alert source. Possible values are: `alertmanager`, `app_optics`, `azure_monitor`, `azure_devops`, `big_panda`, `bugsnag`, `checkly`, `chronosphere`, `cloudwatch`, `cloudflare`, `coralogix`, `cronitor`, `crowdstrike_falcon`, `dash0`, `datadog`, `dynatrace`, `elasticsearch`, `email`, `expel`, `git_guardian`, `github_issue`, `google_cloud`, `google_secops`, `grafana`, `heartbeat`, `http`, `http_custom`, `honeycomb`, `icinga2`, `incoming_calls`, `jira`, `jsm`, `logzio`, `monte_carlo`, `nagios`, `new_relic`, `opsgenie`, `prtg`, `pager_duty`, `panther`, `pingdom`, `posthog`, `runscope`, `sns`, `salesforce_case`, `sentry`, `sentry_metric`, `service_now`, `splunk`, `status_cake`, `status_page_views`, `sumo_logic`, `uptime`, `upwind`, `vercel`, `wiz`, `zendesk`.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
         """
@@ -869,28 +869,28 @@ class AlertSourceBeta(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  ai_titles_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 alertmanager_options: pulumi.Input[Optional[Union['AlertSourceBetaAlertmanagerOptionsArgs', 'AlertSourceBetaAlertmanagerOptionsArgsDict']]] = None,
+                 alertmanager_options: pulumi.Input[Optional[Union['AlertSourceBetaAlertmanagerOptionsArgs', 'AlertSourceBetaAlertmanagerOptionsArgsDict', 'outputs.AlertSourceBetaAlertmanagerOptions']]] = None,
                  auto_resolve_incident_alerts: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_resolve_timeout_minutes: pulumi.Input[Optional[_builtins.int]] = None,
-                 description: pulumi.Input[Optional[Union['AlertSourceBetaDescriptionArgs', 'AlertSourceBetaDescriptionArgsDict']]] = None,
+                 description: pulumi.Input[Optional[Union['AlertSourceBetaDescriptionArgs', 'AlertSourceBetaDescriptionArgsDict', 'outputs.AlertSourceBetaDescription']]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 email_options: pulumi.Input[Optional[Union['AlertSourceBetaEmailOptionsArgs', 'AlertSourceBetaEmailOptionsArgsDict']]] = None,
-                 filter_condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceBetaFilterConditionGroupArgs', 'AlertSourceBetaFilterConditionGroupArgsDict']]]]] = None,
+                 email_options: pulumi.Input[Optional[Union['AlertSourceBetaEmailOptionsArgs', 'AlertSourceBetaEmailOptionsArgsDict', 'outputs.AlertSourceBetaEmailOptions']]] = None,
+                 filter_condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceBetaFilterConditionGroupArgs', 'AlertSourceBetaFilterConditionGroupArgsDict', 'outputs.AlertSourceBetaFilterConditionGroup']]]]] = None,
                  fixed_team_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 heartbeat_options: pulumi.Input[Optional[Union['AlertSourceBetaHeartbeatOptionsArgs', 'AlertSourceBetaHeartbeatOptionsArgsDict']]] = None,
-                 http_custom_options: pulumi.Input[Optional[Union['AlertSourceBetaHttpCustomOptionsArgs', 'AlertSourceBetaHttpCustomOptionsArgsDict']]] = None,
+                 heartbeat_options: pulumi.Input[Optional[Union['AlertSourceBetaHeartbeatOptionsArgs', 'AlertSourceBetaHeartbeatOptionsArgsDict', 'outputs.AlertSourceBetaHeartbeatOptions']]] = None,
+                 http_custom_options: pulumi.Input[Optional[Union['AlertSourceBetaHttpCustomOptionsArgs', 'AlertSourceBetaHttpCustomOptionsArgsDict', 'outputs.AlertSourceBetaHttpCustomOptions']]] = None,
                  is_private: pulumi.Input[Optional[_builtins.bool]] = None,
-                 jira_options: pulumi.Input[Optional[Union['AlertSourceBetaJiraOptionsArgs', 'AlertSourceBetaJiraOptionsArgsDict']]] = None,
+                 jira_options: pulumi.Input[Optional[Union['AlertSourceBetaJiraOptionsArgs', 'AlertSourceBetaJiraOptionsArgsDict', 'outputs.AlertSourceBetaJiraOptions']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceBetaNamedExpressionArgs', 'AlertSourceBetaNamedExpressionArgsDict']]]]] = None,
+                 named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceBetaNamedExpressionArgs', 'AlertSourceBetaNamedExpressionArgsDict', 'outputs.AlertSourceBetaNamedExpression']]]]] = None,
                  owning_team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 priority: pulumi.Input[Optional[Union['AlertSourceBetaPriorityArgs', 'AlertSourceBetaPriorityArgsDict']]] = None,
-                 rate_limit_sharding: pulumi.Input[Optional[Union['AlertSourceBetaRateLimitShardingArgs', 'AlertSourceBetaRateLimitShardingArgsDict']]] = None,
-                 sns_options: pulumi.Input[Optional[Union['AlertSourceBetaSnsOptionsArgs', 'AlertSourceBetaSnsOptionsArgsDict']]] = None,
+                 priority: pulumi.Input[Optional[Union['AlertSourceBetaPriorityArgs', 'AlertSourceBetaPriorityArgsDict', 'outputs.AlertSourceBetaPriority']]] = None,
+                 rate_limit_sharding: pulumi.Input[Optional[Union['AlertSourceBetaRateLimitShardingArgs', 'AlertSourceBetaRateLimitShardingArgsDict', 'outputs.AlertSourceBetaRateLimitSharding']]] = None,
+                 sns_options: pulumi.Input[Optional[Union['AlertSourceBetaSnsOptionsArgs', 'AlertSourceBetaSnsOptionsArgsDict', 'outputs.AlertSourceBetaSnsOptions']]] = None,
                  source_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 title: pulumi.Input[Optional[Union['AlertSourceBetaTitleArgs', 'AlertSourceBetaTitleArgsDict']]] = None,
+                 title: pulumi.Input[Optional[Union['AlertSourceBetaTitleArgs', 'AlertSourceBetaTitleArgsDict', 'outputs.AlertSourceBetaTitle']]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
-                 visible_to_teams: pulumi.Input[Optional[Union['AlertSourceBetaVisibleToTeamsArgs', 'AlertSourceBetaVisibleToTeamsArgsDict']]] = None,
+                 visible_to_teams: pulumi.Input[Optional[Union['AlertSourceBetaVisibleToTeamsArgs', 'AlertSourceBetaVisibleToTeamsArgsDict', 'outputs.AlertSourceBetaVisibleToTeams']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -943,31 +943,31 @@ class AlertSourceBeta(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             ai_titles_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             alert_events_url: pulumi.Input[Optional[_builtins.str]] = None,
-            alertmanager_options: pulumi.Input[Optional[Union['AlertSourceBetaAlertmanagerOptionsArgs', 'AlertSourceBetaAlertmanagerOptionsArgsDict']]] = None,
+            alertmanager_options: pulumi.Input[Optional[Union['AlertSourceBetaAlertmanagerOptionsArgs', 'AlertSourceBetaAlertmanagerOptionsArgsDict', 'outputs.AlertSourceBetaAlertmanagerOptions']]] = None,
             auto_resolve_incident_alerts: pulumi.Input[Optional[_builtins.bool]] = None,
             auto_resolve_timeout_minutes: pulumi.Input[Optional[_builtins.int]] = None,
-            description: pulumi.Input[Optional[Union['AlertSourceBetaDescriptionArgs', 'AlertSourceBetaDescriptionArgsDict']]] = None,
+            description: pulumi.Input[Optional[Union['AlertSourceBetaDescriptionArgs', 'AlertSourceBetaDescriptionArgsDict', 'outputs.AlertSourceBetaDescription']]] = None,
             disabled: pulumi.Input[Optional[_builtins.bool]] = None,
             email_address: pulumi.Input[Optional[_builtins.str]] = None,
-            email_options: pulumi.Input[Optional[Union['AlertSourceBetaEmailOptionsArgs', 'AlertSourceBetaEmailOptionsArgsDict']]] = None,
-            filter_condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceBetaFilterConditionGroupArgs', 'AlertSourceBetaFilterConditionGroupArgsDict']]]]] = None,
+            email_options: pulumi.Input[Optional[Union['AlertSourceBetaEmailOptionsArgs', 'AlertSourceBetaEmailOptionsArgsDict', 'outputs.AlertSourceBetaEmailOptions']]] = None,
+            filter_condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceBetaFilterConditionGroupArgs', 'AlertSourceBetaFilterConditionGroupArgsDict', 'outputs.AlertSourceBetaFilterConditionGroup']]]]] = None,
             fixed_team_id: pulumi.Input[Optional[_builtins.str]] = None,
-            heartbeat_options: pulumi.Input[Optional[Union['AlertSourceBetaHeartbeatOptionsArgs', 'AlertSourceBetaHeartbeatOptionsArgsDict']]] = None,
-            http_custom_options: pulumi.Input[Optional[Union['AlertSourceBetaHttpCustomOptionsArgs', 'AlertSourceBetaHttpCustomOptionsArgsDict']]] = None,
+            heartbeat_options: pulumi.Input[Optional[Union['AlertSourceBetaHeartbeatOptionsArgs', 'AlertSourceBetaHeartbeatOptionsArgsDict', 'outputs.AlertSourceBetaHeartbeatOptions']]] = None,
+            http_custom_options: pulumi.Input[Optional[Union['AlertSourceBetaHttpCustomOptionsArgs', 'AlertSourceBetaHttpCustomOptionsArgsDict', 'outputs.AlertSourceBetaHttpCustomOptions']]] = None,
             is_private: pulumi.Input[Optional[_builtins.bool]] = None,
-            jira_options: pulumi.Input[Optional[Union['AlertSourceBetaJiraOptionsArgs', 'AlertSourceBetaJiraOptionsArgsDict']]] = None,
+            jira_options: pulumi.Input[Optional[Union['AlertSourceBetaJiraOptionsArgs', 'AlertSourceBetaJiraOptionsArgsDict', 'outputs.AlertSourceBetaJiraOptions']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceBetaNamedExpressionArgs', 'AlertSourceBetaNamedExpressionArgsDict']]]]] = None,
+            named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceBetaNamedExpressionArgs', 'AlertSourceBetaNamedExpressionArgsDict', 'outputs.AlertSourceBetaNamedExpression']]]]] = None,
             owning_team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            priority: pulumi.Input[Optional[Union['AlertSourceBetaPriorityArgs', 'AlertSourceBetaPriorityArgsDict']]] = None,
-            rate_limit_sharding: pulumi.Input[Optional[Union['AlertSourceBetaRateLimitShardingArgs', 'AlertSourceBetaRateLimitShardingArgsDict']]] = None,
+            priority: pulumi.Input[Optional[Union['AlertSourceBetaPriorityArgs', 'AlertSourceBetaPriorityArgsDict', 'outputs.AlertSourceBetaPriority']]] = None,
+            rate_limit_sharding: pulumi.Input[Optional[Union['AlertSourceBetaRateLimitShardingArgs', 'AlertSourceBetaRateLimitShardingArgsDict', 'outputs.AlertSourceBetaRateLimitSharding']]] = None,
             secret_token: pulumi.Input[Optional[_builtins.str]] = None,
-            sns_options: pulumi.Input[Optional[Union['AlertSourceBetaSnsOptionsArgs', 'AlertSourceBetaSnsOptionsArgsDict']]] = None,
+            sns_options: pulumi.Input[Optional[Union['AlertSourceBetaSnsOptionsArgs', 'AlertSourceBetaSnsOptionsArgsDict', 'outputs.AlertSourceBetaSnsOptions']]] = None,
             source_type: pulumi.Input[Optional[_builtins.str]] = None,
-            title: pulumi.Input[Optional[Union['AlertSourceBetaTitleArgs', 'AlertSourceBetaTitleArgsDict']]] = None,
+            title: pulumi.Input[Optional[Union['AlertSourceBetaTitleArgs', 'AlertSourceBetaTitleArgsDict', 'outputs.AlertSourceBetaTitle']]] = None,
             unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
             version: pulumi.Input[Optional[_builtins.int]] = None,
-            visible_to_teams: pulumi.Input[Optional[Union['AlertSourceBetaVisibleToTeamsArgs', 'AlertSourceBetaVisibleToTeamsArgsDict']]] = None) -> 'AlertSourceBeta':
+            visible_to_teams: pulumi.Input[Optional[Union['AlertSourceBetaVisibleToTeamsArgs', 'AlertSourceBetaVisibleToTeamsArgsDict', 'outputs.AlertSourceBetaVisibleToTeams']]] = None) -> 'AlertSourceBeta':
         """
         Get an existing AlertSourceBeta resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -983,13 +983,13 @@ class AlertSourceBeta(pulumi.CustomResource):
                
                Only heartbeat sources can be paused, and only once one has received its first ping: the API refuses to disable a source that has never reported, so a new one can't be created paused. Leave the attribute unset to keep whatever the source is currently doing, so a pause made in the dashboard survives an unrelated apply.
         :param pulumi.Input[_builtins.str] email_address: Email address this alert source receives alerts to
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertSourceBetaFilterConditionGroupArgs', 'AlertSourceBetaFilterConditionGroupArgsDict']]]] filter_condition_groups: Conditions an incoming event must match to be ingested from this source, evaluated against the event's payload and this source's expressions.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertSourceBetaFilterConditionGroupArgs', 'AlertSourceBetaFilterConditionGroupArgsDict', 'outputs.AlertSourceBetaFilterConditionGroup']]]] filter_condition_groups: Conditions an incoming event must match to be ingested from this source, evaluated against the event's payload and this source's expressions.
         :param pulumi.Input[_builtins.str] fixed_team_id: When set, the team every alert from this source is attributed to. The team attribute is managed from this field: it is not returned by the attribute endpoints and cannot be bound directly. While set, an `AlertSourceAttribute` resource binding the organisation's team attribute is rejected at apply time: the binding is managed from this field.
         :param pulumi.Input[_builtins.bool] is_private: Whether alerts from this source are private
         :param pulumi.Input[_builtins.str] name: The name of this alert source, for the user's reference
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertSourceBetaNamedExpressionArgs', 'AlertSourceBetaNamedExpressionArgsDict']]]] named_expressions: An expression this resource owns, addressed by name.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertSourceBetaNamedExpressionArgs', 'AlertSourceBetaNamedExpressionArgsDict', 'outputs.AlertSourceBetaNamedExpression']]]] named_expressions: An expression this resource owns, addressed by name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] owning_team_ids: IDs of the teams that own this alert source
-        :param pulumi.Input[Union['AlertSourceBetaRateLimitShardingArgs', 'AlertSourceBetaRateLimitShardingArgsDict']] rate_limit_sharding: Controls how this source's ingest rate limit is split into buckets.
+        :param pulumi.Input[Union['AlertSourceBetaRateLimitShardingArgs', 'AlertSourceBetaRateLimitShardingArgsDict', 'outputs.AlertSourceBetaRateLimitSharding']] rate_limit_sharding: Controls how this source's ingest rate limit is split into buckets.
         :param pulumi.Input[_builtins.str] secret_token: The token to use when sending alerts to this source. Only returned to callers with permission to update the source.
         :param pulumi.Input[_builtins.str] source_type: Type of alert source. Possible values are: `alertmanager`, `app_optics`, `azure_monitor`, `azure_devops`, `big_panda`, `bugsnag`, `checkly`, `chronosphere`, `cloudwatch`, `cloudflare`, `coralogix`, `cronitor`, `crowdstrike_falcon`, `dash0`, `datadog`, `dynatrace`, `elasticsearch`, `email`, `expel`, `git_guardian`, `github_issue`, `google_cloud`, `google_secops`, `grafana`, `heartbeat`, `http`, `http_custom`, `honeycomb`, `icinga2`, `incoming_calls`, `jira`, `jsm`, `logzio`, `monte_carlo`, `nagios`, `new_relic`, `opsgenie`, `prtg`, `pager_duty`, `panther`, `pingdom`, `posthog`, `runscope`, `sns`, `salesforce_case`, `sentry`, `sentry_metric`, `service_now`, `splunk`, `status_cake`, `status_page_views`, `sumo_logic`, `uptime`, `upwind`, `vercel`, `wiz`, `zendesk`.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
@@ -1027,6 +1027,66 @@ class AlertSourceBeta(pulumi.CustomResource):
         __props__.__dict__["version"] = version
         __props__.__dict__["visible_to_teams"] = visible_to_teams
         return AlertSourceBeta(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            ai_titles_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            alert_events_url: pulumi.Input[Optional[_builtins.str]] = None,
+            alertmanager_options: pulumi.Input[Optional[Union['AlertSourceBetaAlertmanagerOptionsArgs', 'AlertSourceBetaAlertmanagerOptionsArgsDict', 'outputs.AlertSourceBetaAlertmanagerOptions']]] = None,
+            auto_resolve_incident_alerts: pulumi.Input[Optional[_builtins.bool]] = None,
+            auto_resolve_timeout_minutes: pulumi.Input[Optional[_builtins.int]] = None,
+            description: pulumi.Input[Optional[Union['AlertSourceBetaDescriptionArgs', 'AlertSourceBetaDescriptionArgsDict', 'outputs.AlertSourceBetaDescription']]] = None,
+            disabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            email_address: pulumi.Input[Optional[_builtins.str]] = None,
+            email_options: pulumi.Input[Optional[Union['AlertSourceBetaEmailOptionsArgs', 'AlertSourceBetaEmailOptionsArgsDict', 'outputs.AlertSourceBetaEmailOptions']]] = None,
+            filter_condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceBetaFilterConditionGroupArgs', 'AlertSourceBetaFilterConditionGroupArgsDict', 'outputs.AlertSourceBetaFilterConditionGroup']]]]] = None,
+            fixed_team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            heartbeat_options: pulumi.Input[Optional[Union['AlertSourceBetaHeartbeatOptionsArgs', 'AlertSourceBetaHeartbeatOptionsArgsDict', 'outputs.AlertSourceBetaHeartbeatOptions']]] = None,
+            http_custom_options: pulumi.Input[Optional[Union['AlertSourceBetaHttpCustomOptionsArgs', 'AlertSourceBetaHttpCustomOptionsArgsDict', 'outputs.AlertSourceBetaHttpCustomOptions']]] = None,
+            is_private: pulumi.Input[Optional[_builtins.bool]] = None,
+            jira_options: pulumi.Input[Optional[Union['AlertSourceBetaJiraOptionsArgs', 'AlertSourceBetaJiraOptionsArgsDict', 'outputs.AlertSourceBetaJiraOptions']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertSourceBetaNamedExpressionArgs', 'AlertSourceBetaNamedExpressionArgsDict', 'outputs.AlertSourceBetaNamedExpression']]]]] = None,
+            owning_team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            priority: pulumi.Input[Optional[Union['AlertSourceBetaPriorityArgs', 'AlertSourceBetaPriorityArgsDict', 'outputs.AlertSourceBetaPriority']]] = None,
+            rate_limit_sharding: pulumi.Input[Optional[Union['AlertSourceBetaRateLimitShardingArgs', 'AlertSourceBetaRateLimitShardingArgsDict', 'outputs.AlertSourceBetaRateLimitSharding']]] = None,
+            secret_token: pulumi.Input[Optional[_builtins.str]] = None,
+            sns_options: pulumi.Input[Optional[Union['AlertSourceBetaSnsOptionsArgs', 'AlertSourceBetaSnsOptionsArgsDict', 'outputs.AlertSourceBetaSnsOptions']]] = None,
+            source_type: pulumi.Input[Optional[_builtins.str]] = None,
+            title: pulumi.Input[Optional[Union['AlertSourceBetaTitleArgs', 'AlertSourceBetaTitleArgsDict', 'outputs.AlertSourceBetaTitle']]] = None,
+            unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
+            version: pulumi.Input[Optional[_builtins.int]] = None,
+            visible_to_teams: pulumi.Input[Optional[Union['AlertSourceBetaVisibleToTeamsArgs', 'AlertSourceBetaVisibleToTeamsArgsDict', 'outputs.AlertSourceBetaVisibleToTeams']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["aiTitlesEnabled"] = ai_titles_enabled
+        __props__["alertEventsUrl"] = alert_events_url
+        __props__["alertmanagerOptions"] = alertmanager_options
+        __props__["autoResolveIncidentAlerts"] = auto_resolve_incident_alerts
+        __props__["autoResolveTimeoutMinutes"] = auto_resolve_timeout_minutes
+        __props__["description"] = description
+        __props__["disabled"] = disabled
+        __props__["emailAddress"] = email_address
+        __props__["emailOptions"] = email_options
+        __props__["filterConditionGroups"] = filter_condition_groups
+        __props__["fixedTeamId"] = fixed_team_id
+        __props__["heartbeatOptions"] = heartbeat_options
+        __props__["httpCustomOptions"] = http_custom_options
+        __props__["isPrivate"] = is_private
+        __props__["jiraOptions"] = jira_options
+        __props__["name"] = name
+        __props__["namedExpressions"] = named_expressions
+        __props__["owningTeamIds"] = owning_team_ids
+        __props__["priority"] = priority
+        __props__["rateLimitSharding"] = rate_limit_sharding
+        __props__["secretToken"] = secret_token
+        __props__["snsOptions"] = sns_options
+        __props__["sourceType"] = source_type
+        __props__["title"] = title
+        __props__["unlockInDashboard"] = unlock_in_dashboard
+        __props__["version"] = version
+        __props__["visibleToTeams"] = visible_to_teams
+        return pulumi.runtime.exists_resource(None, 'incident:index/alertSourceBeta:AlertSourceBeta', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="aiTitlesEnabled")

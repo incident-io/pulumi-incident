@@ -515,18 +515,18 @@ class AlertRoute(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alert_sources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteAlertSourceArgs', 'AlertRouteAlertSourceArgsDict']]]]] = None,
-                 channel_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteChannelConfigArgs', 'AlertRouteChannelConfigArgsDict']]]]] = None,
-                 condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteConditionGroupArgs', 'AlertRouteConditionGroupArgsDict']]]]] = None,
+                 alert_sources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteAlertSourceArgs', 'AlertRouteAlertSourceArgsDict', 'outputs.AlertRouteAlertSource']]]]] = None,
+                 channel_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteChannelConfigArgs', 'AlertRouteChannelConfigArgsDict', 'outputs.AlertRouteChannelConfig']]]]] = None,
+                 condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteConditionGroupArgs', 'AlertRouteConditionGroupArgsDict', 'outputs.AlertRouteConditionGroup']]]]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 escalation_config: pulumi.Input[Optional[Union['AlertRouteEscalationConfigArgs', 'AlertRouteEscalationConfigArgsDict']]] = None,
-                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteExpressionArgs', 'AlertRouteExpressionArgsDict']]]]] = None,
-                 grouping_config: pulumi.Input[Optional[Union['AlertRouteGroupingConfigArgs', 'AlertRouteGroupingConfigArgsDict']]] = None,
-                 incident_config: pulumi.Input[Optional[Union['AlertRouteIncidentConfigArgs', 'AlertRouteIncidentConfigArgsDict']]] = None,
-                 incident_template: pulumi.Input[Optional[Union['AlertRouteIncidentTemplateArgs', 'AlertRouteIncidentTemplateArgsDict']]] = None,
+                 escalation_config: pulumi.Input[Optional[Union['AlertRouteEscalationConfigArgs', 'AlertRouteEscalationConfigArgsDict', 'outputs.AlertRouteEscalationConfig']]] = None,
+                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteExpressionArgs', 'AlertRouteExpressionArgsDict', 'outputs.AlertRouteExpression']]]]] = None,
+                 grouping_config: pulumi.Input[Optional[Union['AlertRouteGroupingConfigArgs', 'AlertRouteGroupingConfigArgsDict', 'outputs.AlertRouteGroupingConfig']]] = None,
+                 incident_config: pulumi.Input[Optional[Union['AlertRouteIncidentConfigArgs', 'AlertRouteIncidentConfigArgsDict', 'outputs.AlertRouteIncidentConfig']]] = None,
+                 incident_template: pulumi.Input[Optional[Union['AlertRouteIncidentTemplateArgs', 'AlertRouteIncidentTemplateArgsDict', 'outputs.AlertRouteIncidentTemplate']]] = None,
                  is_private: pulumi.Input[Optional[_builtins.bool]] = None,
-                 message_config: pulumi.Input[Optional[Union['AlertRouteMessageConfigArgs', 'AlertRouteMessageConfigArgsDict']]] = None,
-                 message_template: pulumi.Input[Optional[Union['AlertRouteMessageTemplateArgs', 'AlertRouteMessageTemplateArgsDict']]] = None,
+                 message_config: pulumi.Input[Optional[Union['AlertRouteMessageConfigArgs', 'AlertRouteMessageConfigArgsDict', 'outputs.AlertRouteMessageConfig']]] = None,
+                 message_template: pulumi.Input[Optional[Union['AlertRouteMessageTemplateArgs', 'AlertRouteMessageTemplateArgsDict', 'outputs.AlertRouteMessageTemplate']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  owning_team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -844,15 +844,15 @@ class AlertRoute(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRouteAlertSourceArgs', 'AlertRouteAlertSourceArgsDict']]]] alert_sources: Which alert sources should this alert route match?
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRouteChannelConfigArgs', 'AlertRouteChannelConfigArgsDict']]]] channel_configs: The channel configuration for this alert route
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRouteConditionGroupArgs', 'AlertRouteConditionGroupArgsDict']]]] condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRouteAlertSourceArgs', 'AlertRouteAlertSourceArgsDict', 'outputs.AlertRouteAlertSource']]]] alert_sources: Which alert sources should this alert route match?
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRouteChannelConfigArgs', 'AlertRouteChannelConfigArgsDict', 'outputs.AlertRouteChannelConfig']]]] channel_configs: The channel configuration for this alert route
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRouteConditionGroupArgs', 'AlertRouteConditionGroupArgsDict', 'outputs.AlertRouteConditionGroup']]]] condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
         :param pulumi.Input[_builtins.bool] enabled: Whether this alert route is enabled or not
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRouteExpressionArgs', 'AlertRouteExpressionArgsDict']]]] expressions: The expressions to be prepared for use by steps and conditions
-        :param pulumi.Input[Union['AlertRouteIncidentTemplateArgs', 'AlertRouteIncidentTemplateArgsDict']] incident_template: Deprecated: set the incident template via `incident_config.template` instead. See v5.41.0 in the CHANGELOG for migration guidance: https://github.com/incident-io/terraform-provider-incident/blob/master/CHANGELOG.md
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRouteExpressionArgs', 'AlertRouteExpressionArgsDict', 'outputs.AlertRouteExpression']]]] expressions: The expressions to be prepared for use by steps and conditions
+        :param pulumi.Input[Union['AlertRouteIncidentTemplateArgs', 'AlertRouteIncidentTemplateArgsDict', 'outputs.AlertRouteIncidentTemplate']] incident_template: Deprecated: set the incident template via `incident_config.template` instead. See v5.41.0 in the CHANGELOG for migration guidance: https://github.com/incident-io/terraform-provider-incident/blob/master/CHANGELOG.md
         :param pulumi.Input[_builtins.bool] is_private: Whether this alert route is private. Private alert routes will only create private incidents from alerts.
-        :param pulumi.Input[Union['AlertRouteMessageConfigArgs', 'AlertRouteMessageConfigArgsDict']] message_config: Only used with `grouping_config`.
-        :param pulumi.Input[Union['AlertRouteMessageTemplateArgs', 'AlertRouteMessageTemplateArgsDict']] message_template: Deprecated: set the alert message template via `message_config.template` instead. See v5.41.0 in the CHANGELOG for migration guidance: https://github.com/incident-io/terraform-provider-incident/blob/master/CHANGELOG.md
+        :param pulumi.Input[Union['AlertRouteMessageConfigArgs', 'AlertRouteMessageConfigArgsDict', 'outputs.AlertRouteMessageConfig']] message_config: Only used with `grouping_config`.
+        :param pulumi.Input[Union['AlertRouteMessageTemplateArgs', 'AlertRouteMessageTemplateArgsDict', 'outputs.AlertRouteMessageTemplate']] message_template: Deprecated: set the alert message template via `message_config.template` instead. See v5.41.0 in the CHANGELOG for migration guidance: https://github.com/incident-io/terraform-provider-incident/blob/master/CHANGELOG.md
         :param pulumi.Input[_builtins.str] name: The name of this alert route config, for the user's reference
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] owning_team_ids: IDs of teams that own this alert route
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
@@ -1189,18 +1189,18 @@ class AlertRoute(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alert_sources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteAlertSourceArgs', 'AlertRouteAlertSourceArgsDict']]]]] = None,
-                 channel_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteChannelConfigArgs', 'AlertRouteChannelConfigArgsDict']]]]] = None,
-                 condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteConditionGroupArgs', 'AlertRouteConditionGroupArgsDict']]]]] = None,
+                 alert_sources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteAlertSourceArgs', 'AlertRouteAlertSourceArgsDict', 'outputs.AlertRouteAlertSource']]]]] = None,
+                 channel_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteChannelConfigArgs', 'AlertRouteChannelConfigArgsDict', 'outputs.AlertRouteChannelConfig']]]]] = None,
+                 condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteConditionGroupArgs', 'AlertRouteConditionGroupArgsDict', 'outputs.AlertRouteConditionGroup']]]]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 escalation_config: pulumi.Input[Optional[Union['AlertRouteEscalationConfigArgs', 'AlertRouteEscalationConfigArgsDict']]] = None,
-                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteExpressionArgs', 'AlertRouteExpressionArgsDict']]]]] = None,
-                 grouping_config: pulumi.Input[Optional[Union['AlertRouteGroupingConfigArgs', 'AlertRouteGroupingConfigArgsDict']]] = None,
-                 incident_config: pulumi.Input[Optional[Union['AlertRouteIncidentConfigArgs', 'AlertRouteIncidentConfigArgsDict']]] = None,
-                 incident_template: pulumi.Input[Optional[Union['AlertRouteIncidentTemplateArgs', 'AlertRouteIncidentTemplateArgsDict']]] = None,
+                 escalation_config: pulumi.Input[Optional[Union['AlertRouteEscalationConfigArgs', 'AlertRouteEscalationConfigArgsDict', 'outputs.AlertRouteEscalationConfig']]] = None,
+                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteExpressionArgs', 'AlertRouteExpressionArgsDict', 'outputs.AlertRouteExpression']]]]] = None,
+                 grouping_config: pulumi.Input[Optional[Union['AlertRouteGroupingConfigArgs', 'AlertRouteGroupingConfigArgsDict', 'outputs.AlertRouteGroupingConfig']]] = None,
+                 incident_config: pulumi.Input[Optional[Union['AlertRouteIncidentConfigArgs', 'AlertRouteIncidentConfigArgsDict', 'outputs.AlertRouteIncidentConfig']]] = None,
+                 incident_template: pulumi.Input[Optional[Union['AlertRouteIncidentTemplateArgs', 'AlertRouteIncidentTemplateArgsDict', 'outputs.AlertRouteIncidentTemplate']]] = None,
                  is_private: pulumi.Input[Optional[_builtins.bool]] = None,
-                 message_config: pulumi.Input[Optional[Union['AlertRouteMessageConfigArgs', 'AlertRouteMessageConfigArgsDict']]] = None,
-                 message_template: pulumi.Input[Optional[Union['AlertRouteMessageTemplateArgs', 'AlertRouteMessageTemplateArgsDict']]] = None,
+                 message_config: pulumi.Input[Optional[Union['AlertRouteMessageConfigArgs', 'AlertRouteMessageConfigArgsDict', 'outputs.AlertRouteMessageConfig']]] = None,
+                 message_template: pulumi.Input[Optional[Union['AlertRouteMessageTemplateArgs', 'AlertRouteMessageTemplateArgsDict', 'outputs.AlertRouteMessageTemplate']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  owning_team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1252,18 +1252,18 @@ class AlertRoute(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            alert_sources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteAlertSourceArgs', 'AlertRouteAlertSourceArgsDict']]]]] = None,
-            channel_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteChannelConfigArgs', 'AlertRouteChannelConfigArgsDict']]]]] = None,
-            condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteConditionGroupArgs', 'AlertRouteConditionGroupArgsDict']]]]] = None,
+            alert_sources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteAlertSourceArgs', 'AlertRouteAlertSourceArgsDict', 'outputs.AlertRouteAlertSource']]]]] = None,
+            channel_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteChannelConfigArgs', 'AlertRouteChannelConfigArgsDict', 'outputs.AlertRouteChannelConfig']]]]] = None,
+            condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteConditionGroupArgs', 'AlertRouteConditionGroupArgsDict', 'outputs.AlertRouteConditionGroup']]]]] = None,
             enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            escalation_config: pulumi.Input[Optional[Union['AlertRouteEscalationConfigArgs', 'AlertRouteEscalationConfigArgsDict']]] = None,
-            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteExpressionArgs', 'AlertRouteExpressionArgsDict']]]]] = None,
-            grouping_config: pulumi.Input[Optional[Union['AlertRouteGroupingConfigArgs', 'AlertRouteGroupingConfigArgsDict']]] = None,
-            incident_config: pulumi.Input[Optional[Union['AlertRouteIncidentConfigArgs', 'AlertRouteIncidentConfigArgsDict']]] = None,
-            incident_template: pulumi.Input[Optional[Union['AlertRouteIncidentTemplateArgs', 'AlertRouteIncidentTemplateArgsDict']]] = None,
+            escalation_config: pulumi.Input[Optional[Union['AlertRouteEscalationConfigArgs', 'AlertRouteEscalationConfigArgsDict', 'outputs.AlertRouteEscalationConfig']]] = None,
+            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteExpressionArgs', 'AlertRouteExpressionArgsDict', 'outputs.AlertRouteExpression']]]]] = None,
+            grouping_config: pulumi.Input[Optional[Union['AlertRouteGroupingConfigArgs', 'AlertRouteGroupingConfigArgsDict', 'outputs.AlertRouteGroupingConfig']]] = None,
+            incident_config: pulumi.Input[Optional[Union['AlertRouteIncidentConfigArgs', 'AlertRouteIncidentConfigArgsDict', 'outputs.AlertRouteIncidentConfig']]] = None,
+            incident_template: pulumi.Input[Optional[Union['AlertRouteIncidentTemplateArgs', 'AlertRouteIncidentTemplateArgsDict', 'outputs.AlertRouteIncidentTemplate']]] = None,
             is_private: pulumi.Input[Optional[_builtins.bool]] = None,
-            message_config: pulumi.Input[Optional[Union['AlertRouteMessageConfigArgs', 'AlertRouteMessageConfigArgsDict']]] = None,
-            message_template: pulumi.Input[Optional[Union['AlertRouteMessageTemplateArgs', 'AlertRouteMessageTemplateArgsDict']]] = None,
+            message_config: pulumi.Input[Optional[Union['AlertRouteMessageConfigArgs', 'AlertRouteMessageConfigArgsDict', 'outputs.AlertRouteMessageConfig']]] = None,
+            message_template: pulumi.Input[Optional[Union['AlertRouteMessageTemplateArgs', 'AlertRouteMessageTemplateArgsDict', 'outputs.AlertRouteMessageTemplate']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             owning_team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None) -> 'AlertRoute':
@@ -1274,15 +1274,15 @@ class AlertRoute(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRouteAlertSourceArgs', 'AlertRouteAlertSourceArgsDict']]]] alert_sources: Which alert sources should this alert route match?
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRouteChannelConfigArgs', 'AlertRouteChannelConfigArgsDict']]]] channel_configs: The channel configuration for this alert route
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRouteConditionGroupArgs', 'AlertRouteConditionGroupArgsDict']]]] condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRouteAlertSourceArgs', 'AlertRouteAlertSourceArgsDict', 'outputs.AlertRouteAlertSource']]]] alert_sources: Which alert sources should this alert route match?
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRouteChannelConfigArgs', 'AlertRouteChannelConfigArgsDict', 'outputs.AlertRouteChannelConfig']]]] channel_configs: The channel configuration for this alert route
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRouteConditionGroupArgs', 'AlertRouteConditionGroupArgsDict', 'outputs.AlertRouteConditionGroup']]]] condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
         :param pulumi.Input[_builtins.bool] enabled: Whether this alert route is enabled or not
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRouteExpressionArgs', 'AlertRouteExpressionArgsDict']]]] expressions: The expressions to be prepared for use by steps and conditions
-        :param pulumi.Input[Union['AlertRouteIncidentTemplateArgs', 'AlertRouteIncidentTemplateArgsDict']] incident_template: Deprecated: set the incident template via `incident_config.template` instead. See v5.41.0 in the CHANGELOG for migration guidance: https://github.com/incident-io/terraform-provider-incident/blob/master/CHANGELOG.md
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRouteExpressionArgs', 'AlertRouteExpressionArgsDict', 'outputs.AlertRouteExpression']]]] expressions: The expressions to be prepared for use by steps and conditions
+        :param pulumi.Input[Union['AlertRouteIncidentTemplateArgs', 'AlertRouteIncidentTemplateArgsDict', 'outputs.AlertRouteIncidentTemplate']] incident_template: Deprecated: set the incident template via `incident_config.template` instead. See v5.41.0 in the CHANGELOG for migration guidance: https://github.com/incident-io/terraform-provider-incident/blob/master/CHANGELOG.md
         :param pulumi.Input[_builtins.bool] is_private: Whether this alert route is private. Private alert routes will only create private incidents from alerts.
-        :param pulumi.Input[Union['AlertRouteMessageConfigArgs', 'AlertRouteMessageConfigArgsDict']] message_config: Only used with `grouping_config`.
-        :param pulumi.Input[Union['AlertRouteMessageTemplateArgs', 'AlertRouteMessageTemplateArgsDict']] message_template: Deprecated: set the alert message template via `message_config.template` instead. See v5.41.0 in the CHANGELOG for migration guidance: https://github.com/incident-io/terraform-provider-incident/blob/master/CHANGELOG.md
+        :param pulumi.Input[Union['AlertRouteMessageConfigArgs', 'AlertRouteMessageConfigArgsDict', 'outputs.AlertRouteMessageConfig']] message_config: Only used with `grouping_config`.
+        :param pulumi.Input[Union['AlertRouteMessageTemplateArgs', 'AlertRouteMessageTemplateArgsDict', 'outputs.AlertRouteMessageTemplate']] message_template: Deprecated: set the alert message template via `message_config.template` instead. See v5.41.0 in the CHANGELOG for migration guidance: https://github.com/incident-io/terraform-provider-incident/blob/master/CHANGELOG.md
         :param pulumi.Input[_builtins.str] name: The name of this alert route config, for the user's reference
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] owning_team_ids: IDs of teams that own this alert route
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
@@ -1307,6 +1307,42 @@ class AlertRoute(pulumi.CustomResource):
         __props__.__dict__["owning_team_ids"] = owning_team_ids
         __props__.__dict__["unlock_in_dashboard"] = unlock_in_dashboard
         return AlertRoute(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            alert_sources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteAlertSourceArgs', 'AlertRouteAlertSourceArgsDict', 'outputs.AlertRouteAlertSource']]]]] = None,
+            channel_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteChannelConfigArgs', 'AlertRouteChannelConfigArgsDict', 'outputs.AlertRouteChannelConfig']]]]] = None,
+            condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteConditionGroupArgs', 'AlertRouteConditionGroupArgsDict', 'outputs.AlertRouteConditionGroup']]]]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            escalation_config: pulumi.Input[Optional[Union['AlertRouteEscalationConfigArgs', 'AlertRouteEscalationConfigArgsDict', 'outputs.AlertRouteEscalationConfig']]] = None,
+            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRouteExpressionArgs', 'AlertRouteExpressionArgsDict', 'outputs.AlertRouteExpression']]]]] = None,
+            grouping_config: pulumi.Input[Optional[Union['AlertRouteGroupingConfigArgs', 'AlertRouteGroupingConfigArgsDict', 'outputs.AlertRouteGroupingConfig']]] = None,
+            incident_config: pulumi.Input[Optional[Union['AlertRouteIncidentConfigArgs', 'AlertRouteIncidentConfigArgsDict', 'outputs.AlertRouteIncidentConfig']]] = None,
+            incident_template: pulumi.Input[Optional[Union['AlertRouteIncidentTemplateArgs', 'AlertRouteIncidentTemplateArgsDict', 'outputs.AlertRouteIncidentTemplate']]] = None,
+            is_private: pulumi.Input[Optional[_builtins.bool]] = None,
+            message_config: pulumi.Input[Optional[Union['AlertRouteMessageConfigArgs', 'AlertRouteMessageConfigArgsDict', 'outputs.AlertRouteMessageConfig']]] = None,
+            message_template: pulumi.Input[Optional[Union['AlertRouteMessageTemplateArgs', 'AlertRouteMessageTemplateArgsDict', 'outputs.AlertRouteMessageTemplate']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            owning_team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["alertSources"] = alert_sources
+        __props__["channelConfigs"] = channel_configs
+        __props__["conditionGroups"] = condition_groups
+        __props__["enabled"] = enabled
+        __props__["escalationConfig"] = escalation_config
+        __props__["expressions"] = expressions
+        __props__["groupingConfig"] = grouping_config
+        __props__["incidentConfig"] = incident_config
+        __props__["incidentTemplate"] = incident_template
+        __props__["isPrivate"] = is_private
+        __props__["messageConfig"] = message_config
+        __props__["messageTemplate"] = message_template
+        __props__["name"] = name
+        __props__["owningTeamIds"] = owning_team_ids
+        __props__["unlockInDashboard"] = unlock_in_dashboard
+        return pulumi.runtime.exists_resource(None, 'incident:index/alertRoute:AlertRoute', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="alertSources")

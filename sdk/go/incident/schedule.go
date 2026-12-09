@@ -137,6 +137,12 @@ func (ScheduleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*scheduleState)(nil)).Elem()
 }
 
+// ScheduleExists checks whether an existing Schedule resource with the given ID exists.
+func ScheduleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ScheduleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/schedule:Schedule", id, state, "", opts...)
+}
+
 type scheduleArgs struct {
 	// Public holidays to show on this schedule. Omit the block entirely to show none.
 	HolidaysPublicConfig *ScheduleHolidaysPublicConfig `pulumi:"holidaysPublicConfig"`

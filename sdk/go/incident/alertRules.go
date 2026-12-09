@@ -134,6 +134,12 @@ func (AlertRulesState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertRulesState)(nil)).Elem()
 }
 
+// AlertRulesExists checks whether an existing AlertRules resource with the given ID exists.
+func AlertRulesExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AlertRulesState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/alertRules:AlertRules", id, state, "", opts...)
+}
+
 type alertRulesArgs struct {
 	// The blocks of rules, in order. Every block runs for an alert.
 	Blocks []AlertRulesBlock `pulumi:"blocks"`

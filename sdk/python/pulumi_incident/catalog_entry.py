@@ -257,7 +257,7 @@ class CatalogEntry(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  aliases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 attribute_values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CatalogEntryAttributeValueArgs', 'CatalogEntryAttributeValueArgsDict']]]]] = None,
+                 attribute_values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CatalogEntryAttributeValueArgs', 'CatalogEntryAttributeValueArgsDict', 'outputs.CatalogEntryAttributeValue']]]]] = None,
                  catalog_type_id: pulumi.Input[Optional[_builtins.str]] = None,
                  external_id: pulumi.Input[Optional[_builtins.str]] = None,
                  managed_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -429,7 +429,7 @@ class CatalogEntry(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  aliases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 attribute_values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CatalogEntryAttributeValueArgs', 'CatalogEntryAttributeValueArgsDict']]]]] = None,
+                 attribute_values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CatalogEntryAttributeValueArgs', 'CatalogEntryAttributeValueArgsDict', 'outputs.CatalogEntryAttributeValue']]]]] = None,
                  catalog_type_id: pulumi.Input[Optional[_builtins.str]] = None,
                  external_id: pulumi.Input[Optional[_builtins.str]] = None,
                  managed_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -466,7 +466,7 @@ class CatalogEntry(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             aliases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            attribute_values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CatalogEntryAttributeValueArgs', 'CatalogEntryAttributeValueArgsDict']]]]] = None,
+            attribute_values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CatalogEntryAttributeValueArgs', 'CatalogEntryAttributeValueArgsDict', 'outputs.CatalogEntryAttributeValue']]]]] = None,
             catalog_type_id: pulumi.Input[Optional[_builtins.str]] = None,
             external_id: pulumi.Input[Optional[_builtins.str]] = None,
             managed_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -498,6 +498,26 @@ class CatalogEntry(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["rank"] = rank
         return CatalogEntry(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            aliases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            attribute_values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CatalogEntryAttributeValueArgs', 'CatalogEntryAttributeValueArgsDict', 'outputs.CatalogEntryAttributeValue']]]]] = None,
+            catalog_type_id: pulumi.Input[Optional[_builtins.str]] = None,
+            external_id: pulumi.Input[Optional[_builtins.str]] = None,
+            managed_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            rank: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["aliases"] = aliases
+        __props__["attributeValues"] = attribute_values
+        __props__["catalogTypeId"] = catalog_type_id
+        __props__["externalId"] = external_id
+        __props__["managedAttributes"] = managed_attributes
+        __props__["name"] = name
+        __props__["rank"] = rank
+        return pulumi.runtime.exists_resource(None, 'incident:index/catalogEntry:CatalogEntry', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

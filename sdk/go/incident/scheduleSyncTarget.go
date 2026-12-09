@@ -130,6 +130,12 @@ func (ScheduleSyncTargetState) ElementType() reflect.Type {
 	return reflect.TypeOf((*scheduleSyncTargetState)(nil)).Elem()
 }
 
+// ScheduleSyncTargetExists checks whether an existing ScheduleSyncTarget resource with the given ID exists.
+func ScheduleSyncTargetExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ScheduleSyncTargetState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/scheduleSyncTarget:ScheduleSyncTarget", id, state, "", opts...)
+}
+
 type scheduleSyncTargetArgs struct {
 	// Whether the incident.io bot should be added to the group as a member. This is needed for some Slack configurations to let us manage the group's membership.
 	AddBotToGroup bool `pulumi:"addBotToGroup"`

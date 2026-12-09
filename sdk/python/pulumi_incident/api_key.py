@@ -472,7 +472,7 @@ class ApiKey(pulumi.CustomResource):
         import pulumi_incident as incident
 
         # incident.io returns an API key's token when it issues one - on create, and on each
-        # rotation - and never again. Terraform keeps it in state, so anything that can read your
+        # rotation - and never again. Pulumi keeps it in state, so anything that can read your
         # state can read the token: treat the state file as the credential it now holds.
         ci = incident.ApiKey("ci",
             name="CI deploy key",
@@ -483,7 +483,7 @@ class ApiKey(pulumi.CustomResource):
             ])
         pulumi.export("ciApiKeyToken", ci.token)
         # Rotating is asked for by changing token_version - conventionally by incrementing it.
-        # That's the change Terraform can see, since the token itself is invisible to a plan.
+        # That's the change Pulumi can see, since the token itself is invisible to a plan.
         # The previous token keeps working for rotation_grace_period_minutes, giving whatever
         # holds it a window to pick up the new one.
         rotated_quarterly = incident.ApiKey("rotated_quarterly",
@@ -616,7 +616,7 @@ class ApiKey(pulumi.CustomResource):
         import pulumi_incident as incident
 
         # incident.io returns an API key's token when it issues one - on create, and on each
-        # rotation - and never again. Terraform keeps it in state, so anything that can read your
+        # rotation - and never again. Pulumi keeps it in state, so anything that can read your
         # state can read the token: treat the state file as the credential it now holds.
         ci = incident.ApiKey("ci",
             name="CI deploy key",
@@ -627,7 +627,7 @@ class ApiKey(pulumi.CustomResource):
             ])
         pulumi.export("ciApiKeyToken", ci.token)
         # Rotating is asked for by changing token_version - conventionally by incrementing it.
-        # That's the change Terraform can see, since the token itself is invisible to a plan.
+        # That's the change Pulumi can see, since the token itself is invisible to a plan.
         # The previous token keeps working for rotation_grace_period_minutes, giving whatever
         # holds it a window to pick up the new one.
         rotated_quarterly = incident.ApiKey("rotated_quarterly",
@@ -798,6 +798,38 @@ class ApiKey(pulumi.CustomResource):
         __props__.__dict__["token_version"] = token_version
         __props__.__dict__["unlock_in_dashboard"] = unlock_in_dashboard
         return ApiKey(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            comments: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            expires_at: pulumi.Input[Optional[_builtins.str]] = None,
+            last_used_at: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            role_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            rotation_grace_period_minutes: pulumi.Input[Optional[_builtins.int]] = None,
+            team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            team_role_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            token: pulumi.Input[Optional[_builtins.str]] = None,
+            token_last_issued_at: pulumi.Input[Optional[_builtins.str]] = None,
+            token_version: pulumi.Input[Optional[_builtins.int]] = None,
+            unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["comments"] = comments
+        __props__["createdAt"] = created_at
+        __props__["expiresAt"] = expires_at
+        __props__["lastUsedAt"] = last_used_at
+        __props__["name"] = name
+        __props__["roleNames"] = role_names
+        __props__["rotationGracePeriodMinutes"] = rotation_grace_period_minutes
+        __props__["teamIds"] = team_ids
+        __props__["teamRoleNames"] = team_role_names
+        __props__["token"] = token
+        __props__["tokenLastIssuedAt"] = token_last_issued_at
+        __props__["tokenVersion"] = token_version
+        __props__["unlockInDashboard"] = unlock_in_dashboard
+        return pulumi.runtime.exists_resource(None, 'incident:index/apiKey:ApiKey', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

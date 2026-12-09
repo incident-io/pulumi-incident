@@ -167,6 +167,12 @@ func (AnnouncementTemplateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*announcementTemplateState)(nil)).Elem()
 }
 
+// AnnouncementTemplateExists checks whether an existing AnnouncementTemplate resource with the given ID exists.
+func AnnouncementTemplateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AnnouncementTemplateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/announcementTemplate:AnnouncementTemplate", id, state, "", opts...)
+}
+
 type announcementTemplateArgs struct {
 	// Actions shown on the announcement post, in rank order. Set `actions = []` for a post with no actions.
 	Actions []AnnouncementTemplateAction `pulumi:"actions"`

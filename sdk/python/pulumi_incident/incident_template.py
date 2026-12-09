@@ -168,9 +168,9 @@ class IncidentTemplate(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentTemplateExpressionArgs', 'IncidentTemplateExpressionArgsDict']]]]] = None,
+                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentTemplateExpressionArgs', 'IncidentTemplateExpressionArgsDict', 'outputs.IncidentTemplateExpression']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 template: pulumi.Input[Optional[Union['IncidentTemplateTemplateArgs', 'IncidentTemplateTemplateArgsDict']]] = None,
+                 template: pulumi.Input[Optional[Union['IncidentTemplateTemplateArgs', 'IncidentTemplateTemplateArgsDict', 'outputs.IncidentTemplateTemplate']]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
@@ -296,9 +296,9 @@ class IncidentTemplate(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentTemplateExpressionArgs', 'IncidentTemplateExpressionArgsDict']]]] expressions: The expressions to be prepared for use by steps and conditions
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentTemplateExpressionArgs', 'IncidentTemplateExpressionArgsDict', 'outputs.IncidentTemplateExpression']]]] expressions: The expressions to be prepared for use by steps and conditions
         :param pulumi.Input[_builtins.str] name: The name of this incident template, for the user's reference
-        :param pulumi.Input[Union['IncidentTemplateTemplateArgs', 'IncidentTemplateTemplateArgsDict']] template: The values an incident template applies to the incidents it creates.
+        :param pulumi.Input[Union['IncidentTemplateTemplateArgs', 'IncidentTemplateTemplateArgsDict', 'outputs.IncidentTemplateTemplate']] template: The values an incident template applies to the incidents it creates.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
         """
         ...
@@ -443,9 +443,9 @@ class IncidentTemplate(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentTemplateExpressionArgs', 'IncidentTemplateExpressionArgsDict']]]]] = None,
+                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentTemplateExpressionArgs', 'IncidentTemplateExpressionArgsDict', 'outputs.IncidentTemplateExpression']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 template: pulumi.Input[Optional[Union['IncidentTemplateTemplateArgs', 'IncidentTemplateTemplateArgsDict']]] = None,
+                 template: pulumi.Input[Optional[Union['IncidentTemplateTemplateArgs', 'IncidentTemplateTemplateArgsDict', 'outputs.IncidentTemplateTemplate']]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -474,9 +474,9 @@ class IncidentTemplate(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentTemplateExpressionArgs', 'IncidentTemplateExpressionArgsDict']]]]] = None,
+            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentTemplateExpressionArgs', 'IncidentTemplateExpressionArgsDict', 'outputs.IncidentTemplateExpression']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            template: pulumi.Input[Optional[Union['IncidentTemplateTemplateArgs', 'IncidentTemplateTemplateArgsDict']]] = None,
+            template: pulumi.Input[Optional[Union['IncidentTemplateTemplateArgs', 'IncidentTemplateTemplateArgsDict', 'outputs.IncidentTemplateTemplate']]] = None,
             unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None) -> 'IncidentTemplate':
         """
         Get an existing IncidentTemplate resource's state with the given name, id, and optional extra
@@ -485,9 +485,9 @@ class IncidentTemplate(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentTemplateExpressionArgs', 'IncidentTemplateExpressionArgsDict']]]] expressions: The expressions to be prepared for use by steps and conditions
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentTemplateExpressionArgs', 'IncidentTemplateExpressionArgsDict', 'outputs.IncidentTemplateExpression']]]] expressions: The expressions to be prepared for use by steps and conditions
         :param pulumi.Input[_builtins.str] name: The name of this incident template, for the user's reference
-        :param pulumi.Input[Union['IncidentTemplateTemplateArgs', 'IncidentTemplateTemplateArgsDict']] template: The values an incident template applies to the incidents it creates.
+        :param pulumi.Input[Union['IncidentTemplateTemplateArgs', 'IncidentTemplateTemplateArgsDict', 'outputs.IncidentTemplateTemplate']] template: The values an incident template applies to the incidents it creates.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -499,6 +499,20 @@ class IncidentTemplate(pulumi.CustomResource):
         __props__.__dict__["template"] = template
         __props__.__dict__["unlock_in_dashboard"] = unlock_in_dashboard
         return IncidentTemplate(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentTemplateExpressionArgs', 'IncidentTemplateExpressionArgsDict', 'outputs.IncidentTemplateExpression']]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            template: pulumi.Input[Optional[Union['IncidentTemplateTemplateArgs', 'IncidentTemplateTemplateArgsDict', 'outputs.IncidentTemplateTemplate']]] = None,
+            unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["expressions"] = expressions
+        __props__["name"] = name
+        __props__["template"] = template
+        __props__["unlockInDashboard"] = unlock_in_dashboard
+        return pulumi.runtime.exists_resource(None, 'incident:index/incidentTemplate:IncidentTemplate', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

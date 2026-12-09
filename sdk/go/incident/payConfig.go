@@ -255,6 +255,12 @@ func (PayConfigState) ElementType() reflect.Type {
 	return reflect.TypeOf((*payConfigState)(nil)).Elem()
 }
 
+// PayConfigExists checks whether an existing PayConfig resource with the given ID exists.
+func PayConfigExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PayConfigState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/payConfig:PayConfig", id, state, "", opts...)
+}
+
 type payConfigArgs struct {
 	// Rate paid for one unit of rate*time*unit, for any time no rule covers, in the lowest denomination of the currency
 	BaseRateCents int `pulumi:"baseRateCents"`
