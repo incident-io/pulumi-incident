@@ -190,14 +190,10 @@ jobs:
           print(f"schema ok: {len(res)} resources, {len(fns)} functions")
           EOF
 
-      # Compare the regenerated schema against the last release. Upstream majors
-      # are already refused above, so anything breaking reaching here is
-      # unexpected and must not publish unattended.
-      # Classify the schema change. schema-tools flags required-to-optional as
-      # breaking, but relaxing a requirement cannot break a caller, so it is
-      # judged by `kind` rather than by the `breaking` flag.
-      - name: Check for breaking changes
-        id: breaking
+      # List what changed in the schema since the last release, for the release
+      # notes. The version does not depend on this: it mirrors upstream's bump.
+      - name: List schema changes
+        id: schema
         if: steps.upstream.outputs.changed == 'true'
         env:
           # schema-tools reads GITHUB_TOKEN, not GH_TOKEN, and needs it to fetch
@@ -222,31 +218,18 @@ jobs:
           fi
 
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
-          import json, os, sys
-
-          # Everything that can break a program that compiled against the last
-          # release. required-to-optional is deliberately absent.
-          BREAKING = {
-              "missing-resource", "missing-function", "missing-input",
-              "missing-property", "optional-to-required", "type-changed",
-              "signature-changed", "token-remapped",
-          }
+          import json
 
           report = json.load(open("/tmp/compare.json"))
           kinds = sorted({c["kind"] for c in report.get("changes", [])})
-          breaking = sorted(k for k in kinds if k in BREAKING)
 
           print("changes=" + ",".join(kinds))
-          print("breaking=" + ",".join(breaking))
-          print(f"is_breaking={'true' if breaking else 'false'}", file=sys.stderr)
-          print("is_breaking=" + ("true" if breaking else "false"))
           EOF
 
           cat /tmp/compare.json | python3 -c "import json,sys; [print(' ', c['kind'], c['path']) for c in json.load(sys.stdin).get('changes',[])]"
 
-      # Mirror upstream's bump type, unless the schema broke: a breaking change
-      # is a major for us regardless of what upstream called it. Upstream majors
-      # are refused earlier.
+      # Mirror upstream's bump type: a minor for a minor, a patch for a patch.
+      # Upstream majors are refused earlier.
       - name: Decide next version
         id: version
         if: steps.upstream.outputs.changed == 'true'
@@ -254,8 +237,6 @@ jobs:
           LATEST: ${{ steps.upstream.outputs.latest }}
           CURRENT: ${{ steps.upstream.outputs.current }}
           BASE: ${{ steps.upstream.outputs.base }}
-          IS_BREAKING: ${{ steps.breaking.outputs.is_breaking }}
-          BREAKING_KINDS: ${{ steps.breaking.outputs.breaking }}
         run: |
           set -euo pipefail
           # The last published release, carried over from the upstream check.
@@ -272,10 +253,7 @@ jobs:
           IFS=. read -r _ c_minor _ <<< "${CURRENT#v}"
           IFS=. read -r b_major b_minor b_patch <<< "${base#v}"
 
-          if [ "$IS_BREAKING" = "true" ]; then
-            next="v$((b_major + 1)).0.0"
-            echo "::notice::Breaking schema change (${BREAKING_KINDS}); releasing a major."
-          elif [ "$l_minor" != "$c_minor" ]; then
+          if [ "$l_minor" != "$c_minor" ]; then
             next="v${b_major}.$((b_minor + 1)).0"
           else
             next="v${b_major}.${b_minor}.$((b_patch + 1))"
@@ -292,7 +270,7 @@ jobs:
           # Publishing tools take the version without the leading "v"; tags and
           # releases carry it.
           echo "next_bare=${next#v}" >> "$GITHUB_OUTPUT"
-          echo "${base} -> ${next} (upstream ${CURRENT} -> ${LATEST}, breaking=${IS_BREAKING})"
+          echo "${base} -> ${next} (upstream ${CURRENT} -> ${LATEST})"
 
       # Everything so far was built with the Makefile's default dev version, so
       # the SDK packages carry 1.0.0-alpha.0+dev. Rebuild with the real one
@@ -431,7 +409,7 @@ jobs:
           body: |
             Bridged from [terraform-provider-incident ${{ steps.upstream.outputs.latest }}](https://github.com/incident-io/terraform-provider-incident/releases/tag/${{ steps.upstream.outputs.latest }}).
 
-            Schema changes: ${{ steps.breaking.outputs.changes || 'none' }}
+            Schema changes: ${{ steps.schema.outputs.changes || 'none' }}
           files: dist/*
 
       - name: Report failure

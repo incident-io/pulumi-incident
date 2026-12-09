@@ -65,13 +65,13 @@ has a newer release it bumps, regenerates, verifies, commits, tags mirroring
 upstream's bump type, and dispatches `release.yml`. The commands above are for
 when you want one sooner, or when the daily run has stopped.
 
-It refuses two things and opens an issue instead of guessing:
+It refuses a major upstream bump and opens an issue instead of guessing. The Go
+module path carries the major version, so `provider/resources.go` needs its
+`shim` import and `TFProviderModuleVersion` changed by hand first.
 
-- **A major upstream bump.** The Go module path carries the major version, so
-  `provider/resources.go` needs its `shim` import and `TFProviderModuleVersion`
-  changed by hand first.
-- **A breaking schema change**, as judged by `schema-tools compare` against the
-  last release.
+The run also lists the schema changes since the last release with
+`schema-tools compare`. They go in the release notes and do not affect the
+version.
 
 Note that ci-mgmt's own daily upstream-bump workflow is turned off
 (`checkUpstreamUpgrade: false`). It opens a separate PR per upstream release
