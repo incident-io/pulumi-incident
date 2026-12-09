@@ -72,7 +72,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// incident.io returns an API key's token when it issues one - on create, and on each
-//			// rotation - and never again. Terraform keeps it in state, so anything that can read your
+//			// rotation - and never again. Pulumi keeps it in state, so anything that can read your
 //			// state can read the token: treat the state file as the credential it now holds.
 //			ci, err := incident.NewApiKey(ctx, "ci", &incident.ApiKeyArgs{
 //				Name:     pulumi.String("CI deploy key"),
@@ -87,7 +87,7 @@ import (
 //			}
 //			ctx.Export("ciApiKeyToken", ci.Token)
 //			// Rotating is asked for by changing token_version - conventionally by incrementing it.
-//			// That's the change Terraform can see, since the token itself is invisible to a plan.
+//			// That's the change Pulumi can see, since the token itself is invisible to a plan.
 //			// The previous token keeps working for rotation_grace_period_minutes, giving whatever
 //			// holds it a window to pick up the new one.
 //			_, err = incident.NewApiKey(ctx, "rotated_quarterly", &incident.ApiKeyArgs{
@@ -306,6 +306,12 @@ type ApiKeyState struct {
 
 func (ApiKeyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*apiKeyState)(nil)).Elem()
+}
+
+// ApiKeyExists checks whether an existing ApiKey resource with the given ID exists.
+func ApiKeyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApiKeyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/apiKey:ApiKey", id, state, "", opts...)
 }
 
 type apiKeyArgs struct {

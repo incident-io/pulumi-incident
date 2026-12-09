@@ -439,6 +439,24 @@ class ScheduleSyncRule(pulumi.CustomResource):
         __props__.__dict__["unlock_in_dashboard"] = unlock_in_dashboard
         return ScheduleSyncRule(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            permanent_member_user_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            rotation_id: pulumi.Input[Optional[_builtins.str]] = None,
+            schedule_id: pulumi.Input[Optional[_builtins.str]] = None,
+            schedule_sync_target_id: pulumi.Input[Optional[_builtins.str]] = None,
+            sync_type: pulumi.Input[Optional[_builtins.str]] = None,
+            unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["permanentMemberUserIds"] = permanent_member_user_ids
+        __props__["rotationId"] = rotation_id
+        __props__["scheduleId"] = schedule_id
+        __props__["scheduleSyncTargetId"] = schedule_sync_target_id
+        __props__["syncType"] = sync_type
+        __props__["unlockInDashboard"] = unlock_in_dashboard
+        return pulumi.runtime.exists_resource(None, 'incident:index/scheduleSyncRule:ScheduleSyncRule', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="permanentMemberUserIds")
     def permanent_member_user_ids(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:

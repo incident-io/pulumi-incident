@@ -249,10 +249,10 @@ class AlertRules(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 blocks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRulesBlockArgs', 'AlertRulesBlockArgsDict']]]]] = None,
+                 blocks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRulesBlockArgs', 'AlertRulesBlockArgsDict', 'outputs.AlertRulesBlock']]]]] = None,
                  kind: pulumi.Input[Optional[_builtins.str]] = None,
-                 message_template: pulumi.Input[Optional[Union['AlertRulesMessageTemplateArgs', 'AlertRulesMessageTemplateArgsDict']]] = None,
-                 named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRulesNamedExpressionArgs', 'AlertRulesNamedExpressionArgsDict']]]]] = None,
+                 message_template: pulumi.Input[Optional[Union['AlertRulesMessageTemplateArgs', 'AlertRulesMessageTemplateArgsDict', 'outputs.AlertRulesMessageTemplate']]] = None,
+                 named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRulesNamedExpressionArgs', 'AlertRulesNamedExpressionArgsDict', 'outputs.AlertRulesNamedExpression']]]]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
@@ -294,10 +294,10 @@ class AlertRules(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRulesBlockArgs', 'AlertRulesBlockArgsDict']]]] blocks: The blocks of rules, in order. Every block runs for an alert.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRulesBlockArgs', 'AlertRulesBlockArgsDict', 'outputs.AlertRulesBlock']]]] blocks: The blocks of rules, in order. Every block runs for an alert.
         :param pulumi.Input[_builtins.str] kind: Which set this is. Required rules run for every alert. Team rules run for the alert's team. Default rules run when no team's rules ran. Possible values are: `required`, `team`, `default`. A set's kind cannot change.
-        :param pulumi.Input[Union['AlertRulesMessageTemplateArgs', 'AlertRulesMessageTemplateArgsDict']] message_template: The alert message template for blocks without their own: its ID, or a reference. Leave it out to post the default message.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRulesNamedExpressionArgs', 'AlertRulesNamedExpressionArgsDict']]]] named_expressions: An expression this resource owns, addressed by name.
+        :param pulumi.Input[Union['AlertRulesMessageTemplateArgs', 'AlertRulesMessageTemplateArgsDict', 'outputs.AlertRulesMessageTemplate']] message_template: The alert message template for blocks without their own: its ID, or a reference. Leave it out to post the default message.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRulesNamedExpressionArgs', 'AlertRulesNamedExpressionArgsDict', 'outputs.AlertRulesNamedExpression']]]] named_expressions: An expression this resource owns, addressed by name.
         :param pulumi.Input[_builtins.str] team_id: The catalog entry ID of the team, set only for team rules, and required for them.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
         """
@@ -358,10 +358,10 @@ class AlertRules(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 blocks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRulesBlockArgs', 'AlertRulesBlockArgsDict']]]]] = None,
+                 blocks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRulesBlockArgs', 'AlertRulesBlockArgsDict', 'outputs.AlertRulesBlock']]]]] = None,
                  kind: pulumi.Input[Optional[_builtins.str]] = None,
-                 message_template: pulumi.Input[Optional[Union['AlertRulesMessageTemplateArgs', 'AlertRulesMessageTemplateArgsDict']]] = None,
-                 named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRulesNamedExpressionArgs', 'AlertRulesNamedExpressionArgsDict']]]]] = None,
+                 message_template: pulumi.Input[Optional[Union['AlertRulesMessageTemplateArgs', 'AlertRulesMessageTemplateArgsDict', 'outputs.AlertRulesMessageTemplate']]] = None,
+                 named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRulesNamedExpressionArgs', 'AlertRulesNamedExpressionArgsDict', 'outputs.AlertRulesNamedExpression']]]]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
@@ -392,10 +392,10 @@ class AlertRules(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            blocks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRulesBlockArgs', 'AlertRulesBlockArgsDict']]]]] = None,
+            blocks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRulesBlockArgs', 'AlertRulesBlockArgsDict', 'outputs.AlertRulesBlock']]]]] = None,
             kind: pulumi.Input[Optional[_builtins.str]] = None,
-            message_template: pulumi.Input[Optional[Union['AlertRulesMessageTemplateArgs', 'AlertRulesMessageTemplateArgsDict']]] = None,
-            named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRulesNamedExpressionArgs', 'AlertRulesNamedExpressionArgsDict']]]]] = None,
+            message_template: pulumi.Input[Optional[Union['AlertRulesMessageTemplateArgs', 'AlertRulesMessageTemplateArgsDict', 'outputs.AlertRulesMessageTemplate']]] = None,
+            named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRulesNamedExpressionArgs', 'AlertRulesNamedExpressionArgsDict', 'outputs.AlertRulesNamedExpression']]]]] = None,
             team_id: pulumi.Input[Optional[_builtins.str]] = None,
             unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
             version: pulumi.Input[Optional[_builtins.int]] = None) -> 'AlertRules':
@@ -406,10 +406,10 @@ class AlertRules(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRulesBlockArgs', 'AlertRulesBlockArgsDict']]]] blocks: The blocks of rules, in order. Every block runs for an alert.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRulesBlockArgs', 'AlertRulesBlockArgsDict', 'outputs.AlertRulesBlock']]]] blocks: The blocks of rules, in order. Every block runs for an alert.
         :param pulumi.Input[_builtins.str] kind: Which set this is. Required rules run for every alert. Team rules run for the alert's team. Default rules run when no team's rules ran. Possible values are: `required`, `team`, `default`. A set's kind cannot change.
-        :param pulumi.Input[Union['AlertRulesMessageTemplateArgs', 'AlertRulesMessageTemplateArgsDict']] message_template: The alert message template for blocks without their own: its ID, or a reference. Leave it out to post the default message.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRulesNamedExpressionArgs', 'AlertRulesNamedExpressionArgsDict']]]] named_expressions: An expression this resource owns, addressed by name.
+        :param pulumi.Input[Union['AlertRulesMessageTemplateArgs', 'AlertRulesMessageTemplateArgsDict', 'outputs.AlertRulesMessageTemplate']] message_template: The alert message template for blocks without their own: its ID, or a reference. Leave it out to post the default message.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRulesNamedExpressionArgs', 'AlertRulesNamedExpressionArgsDict', 'outputs.AlertRulesNamedExpression']]]] named_expressions: An expression this resource owns, addressed by name.
         :param pulumi.Input[_builtins.str] team_id: The catalog entry ID of the team, set only for team rules, and required for them.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
         :param pulumi.Input[_builtins.int] version: The current version number. Every update writes the next version.
@@ -426,6 +426,26 @@ class AlertRules(pulumi.CustomResource):
         __props__.__dict__["unlock_in_dashboard"] = unlock_in_dashboard
         __props__.__dict__["version"] = version
         return AlertRules(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            blocks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRulesBlockArgs', 'AlertRulesBlockArgsDict', 'outputs.AlertRulesBlock']]]]] = None,
+            kind: pulumi.Input[Optional[_builtins.str]] = None,
+            message_template: pulumi.Input[Optional[Union['AlertRulesMessageTemplateArgs', 'AlertRulesMessageTemplateArgsDict', 'outputs.AlertRulesMessageTemplate']]] = None,
+            named_expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertRulesNamedExpressionArgs', 'AlertRulesNamedExpressionArgsDict', 'outputs.AlertRulesNamedExpression']]]]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
+            version: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["blocks"] = blocks
+        __props__["kind"] = kind
+        __props__["messageTemplate"] = message_template
+        __props__["namedExpressions"] = named_expressions
+        __props__["teamId"] = team_id
+        __props__["unlockInDashboard"] = unlock_in_dashboard
+        __props__["version"] = version
+        return pulumi.runtime.exists_resource(None, 'incident:index/alertRules:AlertRules', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

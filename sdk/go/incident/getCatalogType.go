@@ -57,10 +57,10 @@ import (
 //					"primary": &incident.CatalogEntriesEntriesArgs{
 //						Name: pulumi.String("artist-web"),
 //						AttributeValues: incident.CatalogEntriesEntriesAttributeValuesMap{
-//							pulumi.String(serviceDescription.Id): &incident.CatalogEntriesEntriesAttributeValuesArgs{
+//							serviceDescription.Id: &incident.CatalogEntriesEntriesAttributeValuesArgs{
 //								Value: pulumi.String("public-websites"),
 //							},
-//							pulumi.String(serviceTags.Id): &incident.CatalogEntriesEntriesAttributeValuesArgs{
+//							serviceTags.Id: &incident.CatalogEntriesEntriesAttributeValuesArgs{
 //								ArrayValue: []string{
 //									"java",
 //								},

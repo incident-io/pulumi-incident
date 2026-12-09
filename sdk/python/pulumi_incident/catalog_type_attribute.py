@@ -501,6 +501,26 @@ class CatalogTypeAttribute(pulumi.CustomResource):
         __props__.__dict__["type"] = type
         return CatalogTypeAttribute(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            array: pulumi.Input[Optional[_builtins.bool]] = None,
+            backlink_attribute: pulumi.Input[Optional[_builtins.str]] = None,
+            catalog_type_id: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            schema_only: pulumi.Input[Optional[_builtins.bool]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["array"] = array
+        __props__["backlinkAttribute"] = backlink_attribute
+        __props__["catalogTypeId"] = catalog_type_id
+        __props__["name"] = name
+        __props__["paths"] = paths
+        __props__["schemaOnly"] = schema_only
+        __props__["type"] = type
+        return pulumi.runtime.exists_resource(None, 'incident:index/catalogTypeAttribute:CatalogTypeAttribute', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def array(self) -> pulumi.Output[_builtins.bool]:

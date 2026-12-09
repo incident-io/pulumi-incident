@@ -313,10 +313,10 @@ class PayConfig(pulumi.CustomResource):
                  base_rate_cents: pulumi.Input[Optional[_builtins.int]] = None,
                  currency: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 one_off_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PayConfigOneOffRuleArgs', 'PayConfigOneOffRuleArgsDict']]]]] = None,
+                 one_off_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PayConfigOneOffRuleArgs', 'PayConfigOneOffRuleArgsDict', 'outputs.PayConfigOneOffRule']]]]] = None,
                  rate_time_unit: pulumi.Input[Optional[_builtins.str]] = None,
                  timezone: pulumi.Input[Optional[_builtins.str]] = None,
-                 weekly_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PayConfigWeeklyRuleArgs', 'PayConfigWeeklyRuleArgsDict']]]]] = None,
+                 weekly_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PayConfigWeeklyRuleArgs', 'PayConfigWeeklyRuleArgsDict', 'outputs.PayConfigWeeklyRule']]]]] = None,
                  __props__=None):
         """
         Manage on-call pay configs: the rates that pay reports price on-call shifts against.
@@ -433,10 +433,10 @@ class PayConfig(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] base_rate_cents: Rate paid for one unit of rate*time*unit, for any time no rule covers, in the lowest denomination of the currency
         :param pulumi.Input[_builtins.str] currency: Currency this config pays in, in ISO 4217 format, such as `GBP`.
         :param pulumi.Input[_builtins.str] name: Human readable name for this pay config
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PayConfigOneOffRuleArgs', 'PayConfigOneOffRuleArgsDict']]]] one_off_rules: Rules that apply over a single window of time, such as a public holiday. These take precedence over the weekly rules and may not overlap each other. Changing the list changes the rules in place, position by position.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PayConfigOneOffRuleArgs', 'PayConfigOneOffRuleArgsDict', 'outputs.PayConfigOneOffRule']]]] one_off_rules: Rules that apply over a single window of time, such as a public holiday. These take precedence over the weekly rules and may not overlap each other. Changing the list changes the rules in place, position by position.
         :param pulumi.Input[_builtins.str] rate_time_unit: The unit of time every rate on this config is quoted per: hour, day, or week. A day is 24 hours of shift time and a week is 7 days. Pay is pro-rated by the second. Possible values are: `hour`, `day`, `week`.
         :param pulumi.Input[_builtins.str] timezone: IANA timezone this config's rules are interpreted in, such as `Europe/London`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PayConfigWeeklyRuleArgs', 'PayConfigWeeklyRuleArgsDict']]]] weekly_rules: Rules that apply every week, by day of week and time of day, in evaluation order. Must be empty when rate*time*unit is week. The first rule that covers a shift prices it, so order matters. Changing the list changes the rules in place, position by position: a rule that moves keeps its position's ID rather than its own.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PayConfigWeeklyRuleArgs', 'PayConfigWeeklyRuleArgsDict', 'outputs.PayConfigWeeklyRule']]]] weekly_rules: Rules that apply every week, by day of week and time of day, in evaluation order. Must be empty when rate*time*unit is week. The first rule that covers a shift prices it, so order matters. Changing the list changes the rules in place, position by position: a rule that moves keeps its position's ID rather than its own.
         """
         ...
     @overload
@@ -572,10 +572,10 @@ class PayConfig(pulumi.CustomResource):
                  base_rate_cents: pulumi.Input[Optional[_builtins.int]] = None,
                  currency: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 one_off_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PayConfigOneOffRuleArgs', 'PayConfigOneOffRuleArgsDict']]]]] = None,
+                 one_off_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PayConfigOneOffRuleArgs', 'PayConfigOneOffRuleArgsDict', 'outputs.PayConfigOneOffRule']]]]] = None,
                  rate_time_unit: pulumi.Input[Optional[_builtins.str]] = None,
                  timezone: pulumi.Input[Optional[_builtins.str]] = None,
-                 weekly_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PayConfigWeeklyRuleArgs', 'PayConfigWeeklyRuleArgsDict']]]]] = None,
+                 weekly_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PayConfigWeeklyRuleArgs', 'PayConfigWeeklyRuleArgsDict', 'outputs.PayConfigWeeklyRule']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -617,12 +617,12 @@ class PayConfig(pulumi.CustomResource):
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             currency: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            one_off_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PayConfigOneOffRuleArgs', 'PayConfigOneOffRuleArgsDict']]]]] = None,
+            one_off_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PayConfigOneOffRuleArgs', 'PayConfigOneOffRuleArgsDict', 'outputs.PayConfigOneOffRule']]]]] = None,
             published_at: pulumi.Input[Optional[_builtins.str]] = None,
             rate_time_unit: pulumi.Input[Optional[_builtins.str]] = None,
             timezone: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
-            weekly_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PayConfigWeeklyRuleArgs', 'PayConfigWeeklyRuleArgsDict']]]]] = None) -> 'PayConfig':
+            weekly_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PayConfigWeeklyRuleArgs', 'PayConfigWeeklyRuleArgsDict', 'outputs.PayConfigWeeklyRule']]]]] = None) -> 'PayConfig':
         """
         Get an existing PayConfig resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -634,12 +634,12 @@ class PayConfig(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When this pay config was created.
         :param pulumi.Input[_builtins.str] currency: Currency this config pays in, in ISO 4217 format, such as `GBP`.
         :param pulumi.Input[_builtins.str] name: Human readable name for this pay config
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PayConfigOneOffRuleArgs', 'PayConfigOneOffRuleArgsDict']]]] one_off_rules: Rules that apply over a single window of time, such as a public holiday. These take precedence over the weekly rules and may not overlap each other. Changing the list changes the rules in place, position by position.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PayConfigOneOffRuleArgs', 'PayConfigOneOffRuleArgsDict', 'outputs.PayConfigOneOffRule']]]] one_off_rules: Rules that apply over a single window of time, such as a public holiday. These take precedence over the weekly rules and may not overlap each other. Changing the list changes the rules in place, position by position.
         :param pulumi.Input[_builtins.str] published_at: When a published report first priced against this config. Once set, editing the config needs the schedule*pay*configs.update_published scope. Null until then.
         :param pulumi.Input[_builtins.str] rate_time_unit: The unit of time every rate on this config is quoted per: hour, day, or week. A day is 24 hours of shift time and a week is 7 days. Pay is pro-rated by the second. Possible values are: `hour`, `day`, `week`.
         :param pulumi.Input[_builtins.str] timezone: IANA timezone this config's rules are interpreted in, such as `Europe/London`.
         :param pulumi.Input[_builtins.str] updated_at: When this pay config, or one of its rules, was last changed.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PayConfigWeeklyRuleArgs', 'PayConfigWeeklyRuleArgsDict']]]] weekly_rules: Rules that apply every week, by day of week and time of day, in evaluation order. Must be empty when rate*time*unit is week. The first rule that covers a shift prices it, so order matters. Changing the list changes the rules in place, position by position: a rule that moves keeps its position's ID rather than its own.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PayConfigWeeklyRuleArgs', 'PayConfigWeeklyRuleArgsDict', 'outputs.PayConfigWeeklyRule']]]] weekly_rules: Rules that apply every week, by day of week and time of day, in evaluation order. Must be empty when rate*time*unit is week. The first rule that covers a shift prices it, so order matters. Changing the list changes the rules in place, position by position: a rule that moves keeps its position's ID rather than its own.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -656,6 +656,32 @@ class PayConfig(pulumi.CustomResource):
         __props__.__dict__["updated_at"] = updated_at
         __props__.__dict__["weekly_rules"] = weekly_rules
         return PayConfig(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            base_rate_cents: pulumi.Input[Optional[_builtins.int]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            currency: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            one_off_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PayConfigOneOffRuleArgs', 'PayConfigOneOffRuleArgsDict', 'outputs.PayConfigOneOffRule']]]]] = None,
+            published_at: pulumi.Input[Optional[_builtins.str]] = None,
+            rate_time_unit: pulumi.Input[Optional[_builtins.str]] = None,
+            timezone: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            weekly_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PayConfigWeeklyRuleArgs', 'PayConfigWeeklyRuleArgsDict', 'outputs.PayConfigWeeklyRule']]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["baseRateCents"] = base_rate_cents
+        __props__["createdAt"] = created_at
+        __props__["currency"] = currency
+        __props__["name"] = name
+        __props__["oneOffRules"] = one_off_rules
+        __props__["publishedAt"] = published_at
+        __props__["rateTimeUnit"] = rate_time_unit
+        __props__["timezone"] = timezone
+        __props__["updatedAt"] = updated_at
+        __props__["weeklyRules"] = weekly_rules
+        return pulumi.runtime.exists_resource(None, 'incident:index/payConfig:PayConfig', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="baseRateCents")

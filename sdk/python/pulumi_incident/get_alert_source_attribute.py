@@ -173,8 +173,8 @@ class AwaitableGetAlertSourceAttributeResult(GetAlertSourceAttributeResult):
 
 def get_alert_source_attribute(alert_attribute_id: Optional[_builtins.str] = None,
                                alert_source_id: Optional[_builtins.str] = None,
-                               expression: Optional[Union['GetAlertSourceAttributeExpressionArgs', 'GetAlertSourceAttributeExpressionArgsDict']] = None,
-                               named_expressions: Optional[Sequence[Union['GetAlertSourceAttributeNamedExpressionArgs', 'GetAlertSourceAttributeNamedExpressionArgsDict']]] = None,
+                               expression: Optional[Union['GetAlertSourceAttributeExpressionArgs', 'GetAlertSourceAttributeExpressionArgsDict', 'outputs.GetAlertSourceAttributeExpressionResult']] = None,
+                               named_expressions: Optional[Sequence[Union['GetAlertSourceAttributeNamedExpressionArgs', 'GetAlertSourceAttributeNamedExpressionArgsDict', 'outputs.GetAlertSourceAttributeNamedExpressionResult']]] = None,
                                opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAlertSourceAttributeResult:
     """
     Look up one attribute binding on an alert source by `alert_source_id` and `alert_attribute_id`.
@@ -194,8 +194,8 @@ def get_alert_source_attribute(alert_attribute_id: Optional[_builtins.str] = Non
 
     :param _builtins.str alert_attribute_id: The alert attribute being bound. This also identifies the binding: an attribute can be bound at most once per source.
     :param _builtins.str alert_source_id: The alert source this binding belongs to
-    :param Union['GetAlertSourceAttributeExpressionArgs', 'GetAlertSourceAttributeExpressionArgsDict'] expression: The expression this field is bound to. Declaring it binds its result.
-    :param Sequence[Union['GetAlertSourceAttributeNamedExpressionArgs', 'GetAlertSourceAttributeNamedExpressionArgsDict']] named_expressions: An expression this resource owns, addressed by name.
+    :param Union['GetAlertSourceAttributeExpressionArgs', 'GetAlertSourceAttributeExpressionArgsDict', 'outputs.GetAlertSourceAttributeExpressionResult'] expression: The expression this field is bound to. Declaring it binds its result.
+    :param Sequence[Union['GetAlertSourceAttributeNamedExpressionArgs', 'GetAlertSourceAttributeNamedExpressionArgsDict', 'outputs.GetAlertSourceAttributeNamedExpressionResult']] named_expressions: An expression this resource owns, addressed by name.
     """
     __args__ = dict()
     __args__['alertAttributeId'] = alert_attribute_id
@@ -219,8 +219,8 @@ def get_alert_source_attribute(alert_attribute_id: Optional[_builtins.str] = Non
         values=pulumi.get(__ret__, 'values'))
 def get_alert_source_attribute_output(alert_attribute_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       alert_source_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      expression: pulumi.Input[Optional[Optional[Union['GetAlertSourceAttributeExpressionArgs', 'GetAlertSourceAttributeExpressionArgsDict']]]] = None,
-                                      named_expressions: pulumi.Input[Optional[Optional[Sequence[Union['GetAlertSourceAttributeNamedExpressionArgs', 'GetAlertSourceAttributeNamedExpressionArgsDict']]]]] = None,
+                                      expression: pulumi.Input[Optional[Optional[Union['GetAlertSourceAttributeExpressionArgs', 'GetAlertSourceAttributeExpressionArgsDict', 'outputs.GetAlertSourceAttributeExpressionResult']]]] = None,
+                                      named_expressions: pulumi.Input[Optional[Optional[Sequence[Union['GetAlertSourceAttributeNamedExpressionArgs', 'GetAlertSourceAttributeNamedExpressionArgsDict', 'outputs.GetAlertSourceAttributeNamedExpressionResult']]]]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAlertSourceAttributeResult]:
     """
     Look up one attribute binding on an alert source by `alert_source_id` and `alert_attribute_id`.
@@ -240,8 +240,8 @@ def get_alert_source_attribute_output(alert_attribute_id: pulumi.Input[Optional[
 
     :param _builtins.str alert_attribute_id: The alert attribute being bound. This also identifies the binding: an attribute can be bound at most once per source.
     :param _builtins.str alert_source_id: The alert source this binding belongs to
-    :param Union['GetAlertSourceAttributeExpressionArgs', 'GetAlertSourceAttributeExpressionArgsDict'] expression: The expression this field is bound to. Declaring it binds its result.
-    :param Sequence[Union['GetAlertSourceAttributeNamedExpressionArgs', 'GetAlertSourceAttributeNamedExpressionArgsDict']] named_expressions: An expression this resource owns, addressed by name.
+    :param Union['GetAlertSourceAttributeExpressionArgs', 'GetAlertSourceAttributeExpressionArgsDict', 'outputs.GetAlertSourceAttributeExpressionResult'] expression: The expression this field is bound to. Declaring it binds its result.
+    :param Sequence[Union['GetAlertSourceAttributeNamedExpressionArgs', 'GetAlertSourceAttributeNamedExpressionArgsDict', 'outputs.GetAlertSourceAttributeNamedExpressionResult']] named_expressions: An expression this resource owns, addressed by name.
     """
     __args__ = dict()
     __args__['alertAttributeId'] = alert_attribute_id

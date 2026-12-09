@@ -169,7 +169,7 @@ class StatusPageStructure(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  display_uptime_mode: pulumi.Input[Optional[_builtins.str]] = None,
-                 items: pulumi.Input[Optional[Sequence[pulumi.Input[Union['StatusPageStructureItemArgs', 'StatusPageStructureItemArgsDict']]]]] = None,
+                 items: pulumi.Input[Optional[Sequence[pulumi.Input[Union['StatusPageStructureItemArgs', 'StatusPageStructureItemArgsDict', 'outputs.StatusPageStructureItem']]]]] = None,
                  status_page_id: pulumi.Input[Optional[_builtins.str]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
@@ -238,7 +238,7 @@ class StatusPageStructure(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] display_uptime_mode: How the page shows uptime against its components: `chart_and_percentage`, `chart_only` or `nothing`. Left out, the page keeps its current setting.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['StatusPageStructureItemArgs', 'StatusPageStructureItemArgsDict']]]] items: The components and groups the page shows, in display order. Each item is either a single `component_id`, with its own `hidden` and `display_uptime`, or a `group`, not both.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['StatusPageStructureItemArgs', 'StatusPageStructureItemArgsDict', 'outputs.StatusPageStructureItem']]]] items: The components and groups the page shows, in display order. Each item is either a single `component_id`, with its own `hidden` and `display_uptime`, or a `group`, not both.
         :param pulumi.Input[_builtins.str] status_page_id: The ID of the status page whose structure this is. Changing it manages a different page's structure.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
         """
@@ -326,7 +326,7 @@ class StatusPageStructure(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  display_uptime_mode: pulumi.Input[Optional[_builtins.str]] = None,
-                 items: pulumi.Input[Optional[Sequence[pulumi.Input[Union['StatusPageStructureItemArgs', 'StatusPageStructureItemArgsDict']]]]] = None,
+                 items: pulumi.Input[Optional[Sequence[pulumi.Input[Union['StatusPageStructureItemArgs', 'StatusPageStructureItemArgsDict', 'outputs.StatusPageStructureItem']]]]] = None,
                  status_page_id: pulumi.Input[Optional[_builtins.str]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
@@ -357,7 +357,7 @@ class StatusPageStructure(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             display_uptime_mode: pulumi.Input[Optional[_builtins.str]] = None,
-            items: pulumi.Input[Optional[Sequence[pulumi.Input[Union['StatusPageStructureItemArgs', 'StatusPageStructureItemArgsDict']]]]] = None,
+            items: pulumi.Input[Optional[Sequence[pulumi.Input[Union['StatusPageStructureItemArgs', 'StatusPageStructureItemArgsDict', 'outputs.StatusPageStructureItem']]]]] = None,
             status_page_id: pulumi.Input[Optional[_builtins.str]] = None,
             unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None) -> 'StatusPageStructure':
         """
@@ -368,7 +368,7 @@ class StatusPageStructure(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] display_uptime_mode: How the page shows uptime against its components: `chart_and_percentage`, `chart_only` or `nothing`. Left out, the page keeps its current setting.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['StatusPageStructureItemArgs', 'StatusPageStructureItemArgsDict']]]] items: The components and groups the page shows, in display order. Each item is either a single `component_id`, with its own `hidden` and `display_uptime`, or a `group`, not both.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['StatusPageStructureItemArgs', 'StatusPageStructureItemArgsDict', 'outputs.StatusPageStructureItem']]]] items: The components and groups the page shows, in display order. Each item is either a single `component_id`, with its own `hidden` and `display_uptime`, or a `group`, not both.
         :param pulumi.Input[_builtins.str] status_page_id: The ID of the status page whose structure this is. Changing it manages a different page's structure.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
         """
@@ -381,6 +381,20 @@ class StatusPageStructure(pulumi.CustomResource):
         __props__.__dict__["status_page_id"] = status_page_id
         __props__.__dict__["unlock_in_dashboard"] = unlock_in_dashboard
         return StatusPageStructure(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            display_uptime_mode: pulumi.Input[Optional[_builtins.str]] = None,
+            items: pulumi.Input[Optional[Sequence[pulumi.Input[Union['StatusPageStructureItemArgs', 'StatusPageStructureItemArgsDict', 'outputs.StatusPageStructureItem']]]]] = None,
+            status_page_id: pulumi.Input[Optional[_builtins.str]] = None,
+            unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["displayUptimeMode"] = display_uptime_mode
+        __props__["items"] = items
+        __props__["statusPageId"] = status_page_id
+        __props__["unlockInDashboard"] = unlock_in_dashboard
+        return pulumi.runtime.exists_resource(None, 'incident:index/statusPageStructure:StatusPageStructure', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="displayUptimeMode")

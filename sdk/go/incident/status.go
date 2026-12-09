@@ -37,7 +37,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// Statuses are ordered by rank within their category, lowest first. Give every status
 //			// in a category a rank and the order is whatever the config says, rather than the order
-//			// Terraform happened to create them in.
+//			// Pulumi happened to create them in.
 //			//
 //			// Leaving gaps is worth doing: a status can then be slotted between two others without
 //			// renumbering them.
@@ -136,6 +136,12 @@ type StatusState struct {
 
 func (StatusState) ElementType() reflect.Type {
 	return reflect.TypeOf((*statusState)(nil)).Elem()
+}
+
+// StatusExists checks whether an existing Status resource with the given ID exists.
+func StatusExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StatusState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/status:Status", id, state, "", opts...)
 }
 
 type statusArgs struct {

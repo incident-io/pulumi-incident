@@ -56,7 +56,7 @@ import (
 //			var teams []*incident.CustomFieldOption
 //			for key0, val0 := range forResult0 {
 //				__res, err := incident.NewCustomFieldOption(ctx, fmt.Sprintf("teams-%v", key0), &incident.CustomFieldOptionArgs{
-//					CustomFieldId: affectedTeams.ID().ToIDOutput().ToStringOutput(),
+//					CustomFieldId: affectedTeams.ID(),
 //					Value:         pulumi.String(val0),
 //				})
 //				if err != nil {
@@ -135,6 +135,12 @@ type CustomFieldOptionState struct {
 
 func (CustomFieldOptionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*customFieldOptionState)(nil)).Elem()
+}
+
+// CustomFieldOptionExists checks whether an existing CustomFieldOption resource with the given ID exists.
+func CustomFieldOptionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CustomFieldOptionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/customFieldOption:CustomFieldOption", id, state, "", opts...)
 }
 
 type customFieldOptionArgs struct {

@@ -201,7 +201,7 @@ class ScheduleBeta(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 holidays_public_config: pulumi.Input[Optional[Union['ScheduleBetaHolidaysPublicConfigArgs', 'ScheduleBetaHolidaysPublicConfigArgsDict']]] = None,
+                 holidays_public_config: pulumi.Input[Optional[Union['ScheduleBetaHolidaysPublicConfigArgs', 'ScheduleBetaHolidaysPublicConfigArgsDict', 'outputs.ScheduleBetaHolidaysPublicConfig']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  timezone: pulumi.Input[Optional[_builtins.str]] = None,
@@ -227,7 +227,7 @@ class ScheduleBeta(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['ScheduleBetaHolidaysPublicConfigArgs', 'ScheduleBetaHolidaysPublicConfigArgsDict']] holidays_public_config: Public holidays to show on this schedule. Omit the block entirely to show none.
+        :param pulumi.Input[Union['ScheduleBetaHolidaysPublicConfigArgs', 'ScheduleBetaHolidaysPublicConfigArgsDict', 'outputs.ScheduleBetaHolidaysPublicConfig']] holidays_public_config: Public holidays to show on this schedule. Omit the block entirely to show none.
         :param pulumi.Input[_builtins.str] name: Human readable name for the schedule
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] team_ids: IDs of teams that own this schedule
         :param pulumi.Input[_builtins.str] timezone: Timezone the schedule's rotations are anchored to, as an IANA name. Changing this replaces the schedule: a timezone is what its rotations are anchored to, and we don't support moving an existing schedule to another one.
@@ -272,7 +272,7 @@ class ScheduleBeta(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 holidays_public_config: pulumi.Input[Optional[Union['ScheduleBetaHolidaysPublicConfigArgs', 'ScheduleBetaHolidaysPublicConfigArgsDict']]] = None,
+                 holidays_public_config: pulumi.Input[Optional[Union['ScheduleBetaHolidaysPublicConfigArgs', 'ScheduleBetaHolidaysPublicConfigArgsDict', 'outputs.ScheduleBetaHolidaysPublicConfig']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  timezone: pulumi.Input[Optional[_builtins.str]] = None,
@@ -303,7 +303,7 @@ class ScheduleBeta(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            holidays_public_config: pulumi.Input[Optional[Union['ScheduleBetaHolidaysPublicConfigArgs', 'ScheduleBetaHolidaysPublicConfigArgsDict']]] = None,
+            holidays_public_config: pulumi.Input[Optional[Union['ScheduleBetaHolidaysPublicConfigArgs', 'ScheduleBetaHolidaysPublicConfigArgsDict', 'outputs.ScheduleBetaHolidaysPublicConfig']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             timezone: pulumi.Input[Optional[_builtins.str]] = None,
@@ -315,7 +315,7 @@ class ScheduleBeta(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['ScheduleBetaHolidaysPublicConfigArgs', 'ScheduleBetaHolidaysPublicConfigArgsDict']] holidays_public_config: Public holidays to show on this schedule. Omit the block entirely to show none.
+        :param pulumi.Input[Union['ScheduleBetaHolidaysPublicConfigArgs', 'ScheduleBetaHolidaysPublicConfigArgsDict', 'outputs.ScheduleBetaHolidaysPublicConfig']] holidays_public_config: Public holidays to show on this schedule. Omit the block entirely to show none.
         :param pulumi.Input[_builtins.str] name: Human readable name for the schedule
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] team_ids: IDs of teams that own this schedule
         :param pulumi.Input[_builtins.str] timezone: Timezone the schedule's rotations are anchored to, as an IANA name. Changing this replaces the schedule: a timezone is what its rotations are anchored to, and we don't support moving an existing schedule to another one.
@@ -331,6 +331,22 @@ class ScheduleBeta(pulumi.CustomResource):
         __props__.__dict__["timezone"] = timezone
         __props__.__dict__["unlock_in_dashboard"] = unlock_in_dashboard
         return ScheduleBeta(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            holidays_public_config: pulumi.Input[Optional[Union['ScheduleBetaHolidaysPublicConfigArgs', 'ScheduleBetaHolidaysPublicConfigArgsDict', 'outputs.ScheduleBetaHolidaysPublicConfig']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            timezone: pulumi.Input[Optional[_builtins.str]] = None,
+            unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["holidaysPublicConfig"] = holidays_public_config
+        __props__["name"] = name
+        __props__["teamIds"] = team_ids
+        __props__["timezone"] = timezone
+        __props__["unlockInDashboard"] = unlock_in_dashboard
+        return pulumi.runtime.exists_resource(None, 'incident:index/scheduleBeta:ScheduleBeta', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="holidaysPublicConfig")

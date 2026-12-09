@@ -179,6 +179,12 @@ func (ScheduleReplicaState) ElementType() reflect.Type {
 	return reflect.TypeOf((*scheduleReplicaState)(nil)).Elem()
 }
 
+// ScheduleReplicaExists checks whether an existing ScheduleReplica resource with the given ID exists.
+func ScheduleReplicaExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ScheduleReplicaState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/scheduleReplica:ScheduleReplica", id, state, "", opts...)
+}
+
 type scheduleReplicaArgs struct {
 	// How many days ahead to mirror this schedule into the external provider. Defaults to 14 if not set; maximum 90.
 	MirrorWindowDays *int `pulumi:"mirrorWindowDays"`

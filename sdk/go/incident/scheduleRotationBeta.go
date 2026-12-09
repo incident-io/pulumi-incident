@@ -162,6 +162,12 @@ func (ScheduleRotationBetaState) ElementType() reflect.Type {
 	return reflect.TypeOf((*scheduleRotationBetaState)(nil)).Elem()
 }
 
+// ScheduleRotationBetaExists checks whether an existing ScheduleRotationBeta resource with the given ID exists.
+func ScheduleRotationBetaExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ScheduleRotationBetaState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/scheduleRotationBeta:ScheduleRotationBeta", id, state, "", opts...)
+}
+
 type scheduleRotationBetaArgs struct {
 	// How many shifts run at the same time, which is how many people are on call at once. Defaults to 1, one person on call at a time. Reducing this stops scheduling the last of them, and stops any overrides on those shifts from applying.
 	ConcurrentShifts *int `pulumi:"concurrentShifts"`

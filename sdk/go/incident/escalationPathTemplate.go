@@ -106,10 +106,10 @@ import (
 //			_, err = incident.NewEscalationPath(ctx, "payments", &incident.EscalationPathArgs{
 //				Name:       pulumi.String("Payments on-call"),
 //				Kind:       pulumi.String("templated"),
-//				TemplateId: teamOncall.ID().ToIDOutput().ToStringOutput(),
+//				TemplateId: teamOncall.ID(),
 //				ParamBindings: incident.EscalationPathParamBindingsMap{
 //					"primary_schedule": &incident.EscalationPathParamBindingsArgs{
-//						ValueLiteral: payments.ID().ToIDOutput().ToStringOutput(),
+//						ValueLiteral: payments.ID(),
 //					},
 //					"backup": &incident.EscalationPathParamBindingsArgs{
 //						ValueLiteral: pulumi.String(paymentsLead.Id),
@@ -314,6 +314,12 @@ type EscalationPathTemplateState struct {
 
 func (EscalationPathTemplateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*escalationPathTemplateState)(nil)).Elem()
+}
+
+// EscalationPathTemplateExists checks whether an existing EscalationPathTemplate resource with the given ID exists.
+func EscalationPathTemplateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EscalationPathTemplateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/escalationPathTemplate:EscalationPathTemplate", id, state, "", opts...)
 }
 
 type escalationPathTemplateArgs struct {

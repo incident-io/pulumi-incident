@@ -151,6 +151,12 @@ func (CatalogEntryAliasesState) ElementType() reflect.Type {
 	return reflect.TypeOf((*catalogEntryAliasesState)(nil)).Elem()
 }
 
+// CatalogEntryAliasesExists checks whether an existing CatalogEntryAliases resource with the given ID exists.
+func CatalogEntryAliasesExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CatalogEntryAliasesState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/catalogEntryAliases:CatalogEntryAliases", id, state, "", opts...)
+}
+
 type catalogEntryAliasesArgs struct {
 	// Aliases your organisation adds to the entry, beside the ones its sync sets.
 	Aliases []string `pulumi:"aliases"`

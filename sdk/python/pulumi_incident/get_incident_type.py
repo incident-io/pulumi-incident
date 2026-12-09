@@ -141,7 +141,7 @@ def get_incident_type(id: Optional[_builtins.str] = None,
     import pulumi_incident as incident
 
     # Look up an incident type by name. Incident types are configured in your
-    # settings rather than created from Terraform, so this is how you get hold of
+    # settings rather than created from Pulumi, so this is how you get hold of
     # one's ID.
     production_outage = incident.get_incident_type(name="Production Outage")
     # Or by ID, if you already have one.
@@ -187,7 +187,7 @@ def get_incident_type_output(id: pulumi.Input[Optional[Optional[_builtins.str]]]
     import pulumi_incident as incident
 
     # Look up an incident type by name. Incident types are configured in your
-    # settings rather than created from Terraform, so this is how you get hold of
+    # settings rather than created from Pulumi, so this is how you get hold of
     # one's ID.
     production_outage = incident.get_incident_type(name="Production Outage")
     # Or by ID, if you already have one.

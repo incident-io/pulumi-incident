@@ -35,7 +35,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// Look up an incident type by name. Incident types are configured in your
-//			// settings rather than created from Terraform, so this is how you get hold of
+//			// settings rather than created from Pulumi, so this is how you get hold of
 //			// one's ID.
 //			productionOutage, err := incident.GetIncidentType(ctx, &incident.GetIncidentTypeArgs{
 //				Name: pulumi.StringRef("Production Outage"),

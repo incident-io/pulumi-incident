@@ -391,7 +391,7 @@ class AnnouncementRule(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementRuleConditionGroupArgs', 'AnnouncementRuleConditionGroupArgsDict']]]]] = None,
+                 condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementRuleConditionGroupArgs', 'AnnouncementRuleConditionGroupArgsDict', 'outputs.AnnouncementRuleConditionGroup']]]]] = None,
                  conditions_no_longer_apply_behaviour: pulumi.Input[Optional[_builtins.str]] = None,
                  microsoft_teams_channel_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  mode: pulumi.Input[Optional[_builtins.str]] = None,
@@ -473,7 +473,7 @@ class AnnouncementRule(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AnnouncementRuleConditionGroupArgs', 'AnnouncementRuleConditionGroupArgsDict']]]] condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AnnouncementRuleConditionGroupArgs', 'AnnouncementRuleConditionGroupArgsDict', 'outputs.AnnouncementRuleConditionGroup']]]] condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
         :param pulumi.Input[_builtins.str] conditions_no_longer_apply_behaviour: Whether to remove announcement posts when the incident no longer matches this rule's conditions. Defaults to `leave_in_place`. Possible values are: `leave_in_place`, `remove`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] microsoft_teams_channel_ids: Microsoft Teams channels to post announcements into, as team*id/channel*id. Required when the organisation uses Microsoft Teams.
         :param pulumi.Input[_builtins.str] mode: Which incidents are announced: live incidents only, or triage incidents too. Possible values are: `live_and_closed`, `include_triage`, `include_triage_and_merged`, `include_declined_and_merged`, `include_all`.
@@ -574,7 +574,7 @@ class AnnouncementRule(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementRuleConditionGroupArgs', 'AnnouncementRuleConditionGroupArgsDict']]]]] = None,
+                 condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementRuleConditionGroupArgs', 'AnnouncementRuleConditionGroupArgsDict', 'outputs.AnnouncementRuleConditionGroup']]]]] = None,
                  conditions_no_longer_apply_behaviour: pulumi.Input[Optional[_builtins.str]] = None,
                  microsoft_teams_channel_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  mode: pulumi.Input[Optional[_builtins.str]] = None,
@@ -621,7 +621,7 @@ class AnnouncementRule(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementRuleConditionGroupArgs', 'AnnouncementRuleConditionGroupArgsDict']]]]] = None,
+            condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementRuleConditionGroupArgs', 'AnnouncementRuleConditionGroupArgsDict', 'outputs.AnnouncementRuleConditionGroup']]]]] = None,
             conditions_no_longer_apply_behaviour: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             microsoft_teams_channel_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -640,7 +640,7 @@ class AnnouncementRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AnnouncementRuleConditionGroupArgs', 'AnnouncementRuleConditionGroupArgsDict']]]] condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AnnouncementRuleConditionGroupArgs', 'AnnouncementRuleConditionGroupArgsDict', 'outputs.AnnouncementRuleConditionGroup']]]] condition_groups: Groups of prerequisite conditions. All conditions in at least one group must be satisfied
         :param pulumi.Input[_builtins.str] conditions_no_longer_apply_behaviour: Whether to remove announcement posts when the incident no longer matches this rule's conditions. Defaults to `leave_in_place`. Possible values are: `leave_in_place`, `remove`.
         :param pulumi.Input[_builtins.str] created_at: When the rule was created
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] microsoft_teams_channel_ids: Microsoft Teams channels to post announcements into, as team*id/channel*id. Required when the organisation uses Microsoft Teams.
@@ -670,6 +670,36 @@ class AnnouncementRule(pulumi.CustomResource):
         __props__.__dict__["update_sharing_mode"] = update_sharing_mode
         __props__.__dict__["updated_at"] = updated_at
         return AnnouncementRule(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            condition_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementRuleConditionGroupArgs', 'AnnouncementRuleConditionGroupArgsDict', 'outputs.AnnouncementRuleConditionGroup']]]]] = None,
+            conditions_no_longer_apply_behaviour: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            microsoft_teams_channel_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            mode: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            owning_team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            private_incident_scope: pulumi.Input[Optional[_builtins.str]] = None,
+            slack_channel_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            template_id: pulumi.Input[Optional[_builtins.str]] = None,
+            update_sharing_mode: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["conditionGroups"] = condition_groups
+        __props__["conditionsNoLongerApplyBehaviour"] = conditions_no_longer_apply_behaviour
+        __props__["createdAt"] = created_at
+        __props__["microsoftTeamsChannelIds"] = microsoft_teams_channel_ids
+        __props__["mode"] = mode
+        __props__["name"] = name
+        __props__["owningTeamIds"] = owning_team_ids
+        __props__["privateIncidentScope"] = private_incident_scope
+        __props__["slackChannelIds"] = slack_channel_ids
+        __props__["templateId"] = template_id
+        __props__["updateSharingMode"] = update_sharing_mode
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'incident:index/announcementRule:AnnouncementRule', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="conditionGroups")

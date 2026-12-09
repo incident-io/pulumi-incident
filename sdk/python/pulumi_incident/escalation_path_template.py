@@ -329,14 +329,14 @@ class EscalationPathTemplate(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
-                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EscalationPathTemplateExpressionArgs', 'EscalationPathTemplateExpressionArgsDict']]]]] = None,
+                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EscalationPathTemplateExpressionArgs', 'EscalationPathTemplateExpressionArgsDict', 'outputs.EscalationPathTemplateExpression']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 params: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['EscalationPathTemplateParamsArgs', 'EscalationPathTemplateParamsArgsDict']]]]] = None,
-                 repeat_config: pulumi.Input[Optional[Union['EscalationPathTemplateRepeatConfigArgs', 'EscalationPathTemplateRepeatConfigArgsDict']]] = None,
-                 sequences: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['EscalationPathTemplateSequencesArgs', 'EscalationPathTemplateSequencesArgsDict']]]]] = None,
+                 params: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['EscalationPathTemplateParamsArgs', 'EscalationPathTemplateParamsArgsDict', 'outputs.EscalationPathTemplateParams']]]]] = None,
+                 repeat_config: pulumi.Input[Optional[Union['EscalationPathTemplateRepeatConfigArgs', 'EscalationPathTemplateRepeatConfigArgsDict', 'outputs.EscalationPathTemplateRepeatConfig']]] = None,
+                 sequences: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['EscalationPathTemplateSequencesArgs', 'EscalationPathTemplateSequencesArgsDict', 'outputs.EscalationPathTemplateSequences']]]]] = None,
                  start: pulumi.Input[Optional[_builtins.str]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
-                 working_hours: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EscalationPathTemplateWorkingHourArgs', 'EscalationPathTemplateWorkingHourArgsDict']]]]] = None,
+                 working_hours: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EscalationPathTemplateWorkingHourArgs', 'EscalationPathTemplateWorkingHourArgsDict', 'outputs.EscalationPathTemplateWorkingHour']]]]] = None,
                  __props__=None):
         """
         Create and manage escalation path templates: an escalation path with parameters, from which many escalation paths can be built.
@@ -495,14 +495,14 @@ class EscalationPathTemplate(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: A description of what this template is for.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['EscalationPathTemplateExpressionArgs', 'EscalationPathTemplateExpressionArgsDict']]]] expressions: Expressions a target `binding` can name through `expression_ref`, each starting from one of the template's `params` (its `root_reference`). Use one to page something derived from a parameter, such as a team's lead.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['EscalationPathTemplateExpressionArgs', 'EscalationPathTemplateExpressionArgsDict', 'outputs.EscalationPathTemplateExpression']]]] expressions: Expressions a target `binding` can name through `expression_ref`, each starting from one of the template's `params` (its `root_reference`). Use one to page something derived from a parameter, such as a team's lead.
         :param pulumi.Input[_builtins.str] name: The name of this template.
-        :param pulumi.Input[Mapping[str, pulumi.Input[Union['EscalationPathTemplateParamsArgs', 'EscalationPathTemplateParamsArgsDict']]]] params: The parameters declared by this template. Keyed by the parameter's name, which is what a templated path binds it under in `param_bindings` and what a target's `value_reference` names.
-        :param pulumi.Input[Union['EscalationPathTemplateRepeatConfigArgs', 'EscalationPathTemplateRepeatConfigArgsDict']] repeat_config: Controls if an escalation will repeat after acknowledgement, when the alert is unresolved. When configured, it will repeat after the specified delay.
-        :param pulumi.Input[Mapping[str, pulumi.Input[Union['EscalationPathTemplateSequencesArgs', 'EscalationPathTemplateSequencesArgsDict']]]] sequences: Named sequences of nodes, keyed by a name you choose. Each sequence either ends with a `branch` node or runs off the end of the escalation path. Branches reference other sequences by key. A level or notify_channel target may set `binding` instead of `id`, to be resolved per templated path.
+        :param pulumi.Input[Mapping[str, pulumi.Input[Union['EscalationPathTemplateParamsArgs', 'EscalationPathTemplateParamsArgsDict', 'outputs.EscalationPathTemplateParams']]]] params: The parameters declared by this template. Keyed by the parameter's name, which is what a templated path binds it under in `param_bindings` and what a target's `value_reference` names.
+        :param pulumi.Input[Union['EscalationPathTemplateRepeatConfigArgs', 'EscalationPathTemplateRepeatConfigArgsDict', 'outputs.EscalationPathTemplateRepeatConfig']] repeat_config: Controls if an escalation will repeat after acknowledgement, when the alert is unresolved. When configured, it will repeat after the specified delay.
+        :param pulumi.Input[Mapping[str, pulumi.Input[Union['EscalationPathTemplateSequencesArgs', 'EscalationPathTemplateSequencesArgsDict', 'outputs.EscalationPathTemplateSequences']]]] sequences: Named sequences of nodes, keyed by a name you choose. Each sequence either ends with a `branch` node or runs off the end of the escalation path. Branches reference other sequences by key. A level or notify_channel target may set `binding` instead of `id`, to be resolved per templated path.
         :param pulumi.Input[_builtins.str] start: The key of the sequence this template begins with.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['EscalationPathTemplateWorkingHourArgs', 'EscalationPathTemplateWorkingHourArgsDict']]]] working_hours: The working hours for this template.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['EscalationPathTemplateWorkingHourArgs', 'EscalationPathTemplateWorkingHourArgsDict', 'outputs.EscalationPathTemplateWorkingHour']]]] working_hours: The working hours for this template.
         """
         ...
     @overload
@@ -680,14 +680,14 @@ class EscalationPathTemplate(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
-                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EscalationPathTemplateExpressionArgs', 'EscalationPathTemplateExpressionArgsDict']]]]] = None,
+                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EscalationPathTemplateExpressionArgs', 'EscalationPathTemplateExpressionArgsDict', 'outputs.EscalationPathTemplateExpression']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 params: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['EscalationPathTemplateParamsArgs', 'EscalationPathTemplateParamsArgsDict']]]]] = None,
-                 repeat_config: pulumi.Input[Optional[Union['EscalationPathTemplateRepeatConfigArgs', 'EscalationPathTemplateRepeatConfigArgsDict']]] = None,
-                 sequences: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['EscalationPathTemplateSequencesArgs', 'EscalationPathTemplateSequencesArgsDict']]]]] = None,
+                 params: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['EscalationPathTemplateParamsArgs', 'EscalationPathTemplateParamsArgsDict', 'outputs.EscalationPathTemplateParams']]]]] = None,
+                 repeat_config: pulumi.Input[Optional[Union['EscalationPathTemplateRepeatConfigArgs', 'EscalationPathTemplateRepeatConfigArgsDict', 'outputs.EscalationPathTemplateRepeatConfig']]] = None,
+                 sequences: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['EscalationPathTemplateSequencesArgs', 'EscalationPathTemplateSequencesArgsDict', 'outputs.EscalationPathTemplateSequences']]]]] = None,
                  start: pulumi.Input[Optional[_builtins.str]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
-                 working_hours: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EscalationPathTemplateWorkingHourArgs', 'EscalationPathTemplateWorkingHourArgsDict']]]]] = None,
+                 working_hours: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EscalationPathTemplateWorkingHourArgs', 'EscalationPathTemplateWorkingHourArgsDict', 'outputs.EscalationPathTemplateWorkingHour']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -721,14 +721,14 @@ class EscalationPathTemplate(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
-            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EscalationPathTemplateExpressionArgs', 'EscalationPathTemplateExpressionArgsDict']]]]] = None,
+            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EscalationPathTemplateExpressionArgs', 'EscalationPathTemplateExpressionArgsDict', 'outputs.EscalationPathTemplateExpression']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            params: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['EscalationPathTemplateParamsArgs', 'EscalationPathTemplateParamsArgsDict']]]]] = None,
-            repeat_config: pulumi.Input[Optional[Union['EscalationPathTemplateRepeatConfigArgs', 'EscalationPathTemplateRepeatConfigArgsDict']]] = None,
-            sequences: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['EscalationPathTemplateSequencesArgs', 'EscalationPathTemplateSequencesArgsDict']]]]] = None,
+            params: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['EscalationPathTemplateParamsArgs', 'EscalationPathTemplateParamsArgsDict', 'outputs.EscalationPathTemplateParams']]]]] = None,
+            repeat_config: pulumi.Input[Optional[Union['EscalationPathTemplateRepeatConfigArgs', 'EscalationPathTemplateRepeatConfigArgsDict', 'outputs.EscalationPathTemplateRepeatConfig']]] = None,
+            sequences: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['EscalationPathTemplateSequencesArgs', 'EscalationPathTemplateSequencesArgsDict', 'outputs.EscalationPathTemplateSequences']]]]] = None,
             start: pulumi.Input[Optional[_builtins.str]] = None,
             unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
-            working_hours: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EscalationPathTemplateWorkingHourArgs', 'EscalationPathTemplateWorkingHourArgsDict']]]]] = None) -> 'EscalationPathTemplate':
+            working_hours: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EscalationPathTemplateWorkingHourArgs', 'EscalationPathTemplateWorkingHourArgsDict', 'outputs.EscalationPathTemplateWorkingHour']]]]] = None) -> 'EscalationPathTemplate':
         """
         Get an existing EscalationPathTemplate resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -737,14 +737,14 @@ class EscalationPathTemplate(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: A description of what this template is for.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['EscalationPathTemplateExpressionArgs', 'EscalationPathTemplateExpressionArgsDict']]]] expressions: Expressions a target `binding` can name through `expression_ref`, each starting from one of the template's `params` (its `root_reference`). Use one to page something derived from a parameter, such as a team's lead.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['EscalationPathTemplateExpressionArgs', 'EscalationPathTemplateExpressionArgsDict', 'outputs.EscalationPathTemplateExpression']]]] expressions: Expressions a target `binding` can name through `expression_ref`, each starting from one of the template's `params` (its `root_reference`). Use one to page something derived from a parameter, such as a team's lead.
         :param pulumi.Input[_builtins.str] name: The name of this template.
-        :param pulumi.Input[Mapping[str, pulumi.Input[Union['EscalationPathTemplateParamsArgs', 'EscalationPathTemplateParamsArgsDict']]]] params: The parameters declared by this template. Keyed by the parameter's name, which is what a templated path binds it under in `param_bindings` and what a target's `value_reference` names.
-        :param pulumi.Input[Union['EscalationPathTemplateRepeatConfigArgs', 'EscalationPathTemplateRepeatConfigArgsDict']] repeat_config: Controls if an escalation will repeat after acknowledgement, when the alert is unresolved. When configured, it will repeat after the specified delay.
-        :param pulumi.Input[Mapping[str, pulumi.Input[Union['EscalationPathTemplateSequencesArgs', 'EscalationPathTemplateSequencesArgsDict']]]] sequences: Named sequences of nodes, keyed by a name you choose. Each sequence either ends with a `branch` node or runs off the end of the escalation path. Branches reference other sequences by key. A level or notify_channel target may set `binding` instead of `id`, to be resolved per templated path.
+        :param pulumi.Input[Mapping[str, pulumi.Input[Union['EscalationPathTemplateParamsArgs', 'EscalationPathTemplateParamsArgsDict', 'outputs.EscalationPathTemplateParams']]]] params: The parameters declared by this template. Keyed by the parameter's name, which is what a templated path binds it under in `param_bindings` and what a target's `value_reference` names.
+        :param pulumi.Input[Union['EscalationPathTemplateRepeatConfigArgs', 'EscalationPathTemplateRepeatConfigArgsDict', 'outputs.EscalationPathTemplateRepeatConfig']] repeat_config: Controls if an escalation will repeat after acknowledgement, when the alert is unresolved. When configured, it will repeat after the specified delay.
+        :param pulumi.Input[Mapping[str, pulumi.Input[Union['EscalationPathTemplateSequencesArgs', 'EscalationPathTemplateSequencesArgsDict', 'outputs.EscalationPathTemplateSequences']]]] sequences: Named sequences of nodes, keyed by a name you choose. Each sequence either ends with a `branch` node or runs off the end of the escalation path. Branches reference other sequences by key. A level or notify_channel target may set `binding` instead of `id`, to be resolved per templated path.
         :param pulumi.Input[_builtins.str] start: The key of the sequence this template begins with.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['EscalationPathTemplateWorkingHourArgs', 'EscalationPathTemplateWorkingHourArgsDict']]]] working_hours: The working hours for this template.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['EscalationPathTemplateWorkingHourArgs', 'EscalationPathTemplateWorkingHourArgsDict', 'outputs.EscalationPathTemplateWorkingHour']]]] working_hours: The working hours for this template.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -760,6 +760,30 @@ class EscalationPathTemplate(pulumi.CustomResource):
         __props__.__dict__["unlock_in_dashboard"] = unlock_in_dashboard
         __props__.__dict__["working_hours"] = working_hours
         return EscalationPathTemplate(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EscalationPathTemplateExpressionArgs', 'EscalationPathTemplateExpressionArgsDict', 'outputs.EscalationPathTemplateExpression']]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            params: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['EscalationPathTemplateParamsArgs', 'EscalationPathTemplateParamsArgsDict', 'outputs.EscalationPathTemplateParams']]]]] = None,
+            repeat_config: pulumi.Input[Optional[Union['EscalationPathTemplateRepeatConfigArgs', 'EscalationPathTemplateRepeatConfigArgsDict', 'outputs.EscalationPathTemplateRepeatConfig']]] = None,
+            sequences: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['EscalationPathTemplateSequencesArgs', 'EscalationPathTemplateSequencesArgsDict', 'outputs.EscalationPathTemplateSequences']]]]] = None,
+            start: pulumi.Input[Optional[_builtins.str]] = None,
+            unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
+            working_hours: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EscalationPathTemplateWorkingHourArgs', 'EscalationPathTemplateWorkingHourArgsDict', 'outputs.EscalationPathTemplateWorkingHour']]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["description"] = description
+        __props__["expressions"] = expressions
+        __props__["name"] = name
+        __props__["params"] = params
+        __props__["repeatConfig"] = repeat_config
+        __props__["sequences"] = sequences
+        __props__["start"] = start
+        __props__["unlockInDashboard"] = unlock_in_dashboard
+        __props__["workingHours"] = working_hours
+        return pulumi.runtime.exists_resource(None, 'incident:index/escalationPathTemplate:EscalationPathTemplate', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

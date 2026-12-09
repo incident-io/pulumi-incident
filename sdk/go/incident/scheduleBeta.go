@@ -117,6 +117,12 @@ func (ScheduleBetaState) ElementType() reflect.Type {
 	return reflect.TypeOf((*scheduleBetaState)(nil)).Elem()
 }
 
+// ScheduleBetaExists checks whether an existing ScheduleBeta resource with the given ID exists.
+func ScheduleBetaExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ScheduleBetaState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/scheduleBeta:ScheduleBeta", id, state, "", opts...)
+}
+
 type scheduleBetaArgs struct {
 	// Public holidays to show on this schedule. Omit the block entirely to show none.
 	HolidaysPublicConfig *ScheduleBetaHolidaysPublicConfig `pulumi:"holidaysPublicConfig"`

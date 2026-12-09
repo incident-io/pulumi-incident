@@ -137,7 +137,7 @@ class CatalogEntries(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  catalog_entries_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 entries: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['CatalogEntriesEntriesArgs', 'CatalogEntriesEntriesArgsDict']]]]] = None,
+                 entries: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['CatalogEntriesEntriesArgs', 'CatalogEntriesEntriesArgsDict', 'outputs.CatalogEntriesEntries']]]]] = None,
                  managed_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
@@ -214,7 +214,7 @@ class CatalogEntries(pulumi.CustomResource):
             })
         catalog = {str(entry["uid"]): entry for entry in std.jsondecode(input=std.file(input="catalog.json")["result"])["result"]}
         # Define the catalog type, creating attributes that map to the values in the
-        # catalog data source.
+        # catalog function.
         service = incident.CatalogType("service",
             name="Service",
             description="All services that we run at Example Org",
@@ -280,7 +280,7 @@ class CatalogEntries(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] catalog_entries_id: ID of this catalog type
-        :param pulumi.Input[Mapping[str, pulumi.Input[Union['CatalogEntriesEntriesArgs', 'CatalogEntriesEntriesArgsDict']]]] entries: Map of external ID to entry in the catalog.
+        :param pulumi.Input[Mapping[str, pulumi.Input[Union['CatalogEntriesEntriesArgs', 'CatalogEntriesEntriesArgsDict', 'outputs.CatalogEntriesEntries']]]] entries: Map of external ID to entry in the catalog.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] managed_attributes: The set of attributes that are managed by this resource. By default, all attributes are managed by this resource.
         """
         ...
@@ -363,7 +363,7 @@ class CatalogEntries(pulumi.CustomResource):
             })
         catalog = {str(entry["uid"]): entry for entry in std.jsondecode(input=std.file(input="catalog.json")["result"])["result"]}
         # Define the catalog type, creating attributes that map to the values in the
-        # catalog data source.
+        # catalog function.
         service = incident.CatalogType("service",
             name="Service",
             description="All services that we run at Example Org",
@@ -442,7 +442,7 @@ class CatalogEntries(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  catalog_entries_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 entries: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['CatalogEntriesEntriesArgs', 'CatalogEntriesEntriesArgsDict']]]]] = None,
+                 entries: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['CatalogEntriesEntriesArgs', 'CatalogEntriesEntriesArgsDict', 'outputs.CatalogEntriesEntries']]]]] = None,
                  managed_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -471,7 +471,7 @@ class CatalogEntries(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             catalog_entries_id: pulumi.Input[Optional[_builtins.str]] = None,
-            entries: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['CatalogEntriesEntriesArgs', 'CatalogEntriesEntriesArgsDict']]]]] = None,
+            entries: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['CatalogEntriesEntriesArgs', 'CatalogEntriesEntriesArgsDict', 'outputs.CatalogEntriesEntries']]]]] = None,
             managed_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> 'CatalogEntries':
         """
         Get an existing CatalogEntries resource's state with the given name, id, and optional extra
@@ -481,7 +481,7 @@ class CatalogEntries(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] catalog_entries_id: ID of this catalog type
-        :param pulumi.Input[Mapping[str, pulumi.Input[Union['CatalogEntriesEntriesArgs', 'CatalogEntriesEntriesArgsDict']]]] entries: Map of external ID to entry in the catalog.
+        :param pulumi.Input[Mapping[str, pulumi.Input[Union['CatalogEntriesEntriesArgs', 'CatalogEntriesEntriesArgsDict', 'outputs.CatalogEntriesEntries']]]] entries: Map of external ID to entry in the catalog.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] managed_attributes: The set of attributes that are managed by this resource. By default, all attributes are managed by this resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -492,6 +492,18 @@ class CatalogEntries(pulumi.CustomResource):
         __props__.__dict__["entries"] = entries
         __props__.__dict__["managed_attributes"] = managed_attributes
         return CatalogEntries(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            catalog_entries_id: pulumi.Input[Optional[_builtins.str]] = None,
+            entries: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['CatalogEntriesEntriesArgs', 'CatalogEntriesEntriesArgsDict', 'outputs.CatalogEntriesEntries']]]]] = None,
+            managed_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["catalogEntriesId"] = catalog_entries_id
+        __props__["entries"] = entries
+        __props__["managedAttributes"] = managed_attributes
+        return pulumi.runtime.exists_resource(None, 'incident:index/catalogEntries:CatalogEntries', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="catalogEntriesId")

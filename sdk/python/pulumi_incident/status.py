@@ -189,7 +189,7 @@ class Status(pulumi.CustomResource):
 
         # Statuses are ordered by rank within their category, lowest first. Give every status
         # in a category a rank and the order is whatever the config says, rather than the order
-        # Terraform happened to create them in.
+        # Pulumi happened to create them in.
         #
         # Leaving gaps is worth doing: a status can then be slotted between two others without
         # renumbering them.
@@ -237,7 +237,7 @@ class Status(pulumi.CustomResource):
 
         # Statuses are ordered by rank within their category, lowest first. Give every status
         # in a category a rank and the order is whatever the config says, rather than the order
-        # Terraform happened to create them in.
+        # Pulumi happened to create them in.
         #
         # Leaving gaps is worth doing: a status can then be slotted between two others without
         # renumbering them.
@@ -325,6 +325,20 @@ class Status(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["rank"] = rank
         return Status(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            category: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            rank: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["category"] = category
+        __props__["description"] = description
+        __props__["name"] = name
+        __props__["rank"] = rank
+        return pulumi.runtime.exists_resource(None, 'incident:index/status:Status', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

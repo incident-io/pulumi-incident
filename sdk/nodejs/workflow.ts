@@ -178,7 +178,7 @@ import * as utilities from "./utilities";
  * //
  * // Note that building this in the dashboard pre-fills a "status category is
  * // Active" condition, which would stop this workflow ever running, Closed not
- * // being an active category. Terraform writes conditions explicitly so there's
+ * // being an active category. Pulumi writes conditions explicitly so there's
  * // nothing to remove here, but check for that condition if you export a
  * // status-driven workflow from the dashboard.
  * const postmortemWhenClosed = new incident.Workflow("postmortem_when_closed", {
@@ -235,7 +235,7 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as incident from "@incident-io/pulumi";
  *
- * // Users have a data source, so a config doesn't need the ULIDs an export writes
+ * // Users have a function, so a config doesn't need the ULIDs an export writes
  * // for them: look people up by the email address they use with incident.io.
  * const securityLead = incident.getUser({
  *     email: "security-lead@example.com",
@@ -386,7 +386,7 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as incident from "@incident-io/pulumi";
  *
- * // Custom fields and their options both have data sources, so a condition on one
+ * // Custom fields and their options both have functions, so a condition on one
  * // needs no ULIDs: look the field up by name, and each option by its value.
  * const affectedCustomers = incident.getCustomField({
  *     name: "Affected customers",
@@ -494,6 +494,17 @@ export class Workflow extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: WorkflowState, opts?: pulumi.CustomResourceOptions): Workflow {
         return new Workflow(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing Workflow resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: WorkflowState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("incident:index/workflow:Workflow", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */

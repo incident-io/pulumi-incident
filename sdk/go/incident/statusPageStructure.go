@@ -65,7 +65,7 @@ import (
 //				DisplayUptimeMode: pulumi.String("chart_and_percentage"),
 //				Items: incident.StatusPageStructureItemArray{
 //					&incident.StatusPageStructureItemArgs{
-//						ComponentId: website.ID().ToIDOutput().ToStringOutput(),
+//						ComponentId: website.ID(),
 //					},
 //					&incident.StatusPageStructureItemArgs{
 //						Group: &incident.StatusPageStructureItemGroupArgs{
@@ -73,10 +73,10 @@ import (
 //							Description: pulumi.String("The services behind the website"),
 //							Components: incident.StatusPageStructureItemGroupComponentArray{
 //								&incident.StatusPageStructureItemGroupComponentArgs{
-//									ComponentId: api.ID().ToIDOutput().ToStringOutput(),
+//									ComponentId: api.ID(),
 //								},
 //								&incident.StatusPageStructureItemGroupComponentArgs{
-//									ComponentId:   database.ID().ToIDOutput().ToStringOutput(),
+//									ComponentId:   database.ID(),
 //									DisplayUptime: pulumi.Bool(false),
 //								},
 //							},
@@ -179,6 +179,12 @@ type StatusPageStructureState struct {
 
 func (StatusPageStructureState) ElementType() reflect.Type {
 	return reflect.TypeOf((*statusPageStructureState)(nil)).Elem()
+}
+
+// StatusPageStructureExists checks whether an existing StatusPageStructure resource with the given ID exists.
+func StatusPageStructureExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StatusPageStructureState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/statusPageStructure:StatusPageStructure", id, state, "", opts...)
 }
 
 type statusPageStructureArgs struct {

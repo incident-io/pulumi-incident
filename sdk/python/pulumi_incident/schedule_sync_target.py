@@ -186,7 +186,7 @@ class ScheduleSyncTarget(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  add_bot_to_group: pulumi.Input[Optional[_builtins.bool]] = None,
-                 new_slack_user_group: pulumi.Input[Optional[Union['ScheduleSyncTargetNewSlackUserGroupArgs', 'ScheduleSyncTargetNewSlackUserGroupArgsDict']]] = None,
+                 new_slack_user_group: pulumi.Input[Optional[Union['ScheduleSyncTargetNewSlackUserGroupArgs', 'ScheduleSyncTargetNewSlackUserGroupArgsDict', 'outputs.ScheduleSyncTargetNewSlackUserGroup']]] = None,
                  slack_user_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
@@ -217,7 +217,7 @@ class ScheduleSyncTarget(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] add_bot_to_group: Whether the incident.io bot should be added to the group as a member. This is needed for some Slack configurations to let us manage the group's membership.
-        :param pulumi.Input[Union['ScheduleSyncTargetNewSlackUserGroupArgs', 'ScheduleSyncTargetNewSlackUserGroupArgsDict']] new_slack_user_group: Configuration for creating a new Slack user group. Mutually exclusive with `slack_user_group_id`.
+        :param pulumi.Input[Union['ScheduleSyncTargetNewSlackUserGroupArgs', 'ScheduleSyncTargetNewSlackUserGroupArgsDict', 'outputs.ScheduleSyncTargetNewSlackUserGroup']] new_slack_user_group: Configuration for creating a new Slack user group. Mutually exclusive with `slack_user_group_id`.
         :param pulumi.Input[_builtins.str] slack_user_group_id: Slack ID of the user group whose membership is kept in sync. This is the Slack-assigned group ID (starting with 'S'), not the @-handle.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
         """
@@ -267,7 +267,7 @@ class ScheduleSyncTarget(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  add_bot_to_group: pulumi.Input[Optional[_builtins.bool]] = None,
-                 new_slack_user_group: pulumi.Input[Optional[Union['ScheduleSyncTargetNewSlackUserGroupArgs', 'ScheduleSyncTargetNewSlackUserGroupArgsDict']]] = None,
+                 new_slack_user_group: pulumi.Input[Optional[Union['ScheduleSyncTargetNewSlackUserGroupArgs', 'ScheduleSyncTargetNewSlackUserGroupArgsDict', 'outputs.ScheduleSyncTargetNewSlackUserGroup']]] = None,
                  slack_user_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
@@ -297,7 +297,7 @@ class ScheduleSyncTarget(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             add_bot_to_group: pulumi.Input[Optional[_builtins.bool]] = None,
-            new_slack_user_group: pulumi.Input[Optional[Union['ScheduleSyncTargetNewSlackUserGroupArgs', 'ScheduleSyncTargetNewSlackUserGroupArgsDict']]] = None,
+            new_slack_user_group: pulumi.Input[Optional[Union['ScheduleSyncTargetNewSlackUserGroupArgs', 'ScheduleSyncTargetNewSlackUserGroupArgsDict', 'outputs.ScheduleSyncTargetNewSlackUserGroup']]] = None,
             slack_team_id: pulumi.Input[Optional[_builtins.str]] = None,
             slack_user_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None) -> 'ScheduleSyncTarget':
@@ -309,7 +309,7 @@ class ScheduleSyncTarget(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] add_bot_to_group: Whether the incident.io bot should be added to the group as a member. This is needed for some Slack configurations to let us manage the group's membership.
-        :param pulumi.Input[Union['ScheduleSyncTargetNewSlackUserGroupArgs', 'ScheduleSyncTargetNewSlackUserGroupArgsDict']] new_slack_user_group: Configuration for creating a new Slack user group. Mutually exclusive with `slack_user_group_id`.
+        :param pulumi.Input[Union['ScheduleSyncTargetNewSlackUserGroupArgs', 'ScheduleSyncTargetNewSlackUserGroupArgsDict', 'outputs.ScheduleSyncTargetNewSlackUserGroup']] new_slack_user_group: Configuration for creating a new Slack user group. Mutually exclusive with `slack_user_group_id`.
         :param pulumi.Input[_builtins.str] slack_team_id: Slack team (workspace) ID the user group lives in. On Enterprise Grid this identifies which workspace within the org the group belongs to.
         :param pulumi.Input[_builtins.str] slack_user_group_id: Slack ID of the user group whose membership is kept in sync. This is the Slack-assigned group ID (starting with 'S'), not the @-handle.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
@@ -324,6 +324,22 @@ class ScheduleSyncTarget(pulumi.CustomResource):
         __props__.__dict__["slack_user_group_id"] = slack_user_group_id
         __props__.__dict__["unlock_in_dashboard"] = unlock_in_dashboard
         return ScheduleSyncTarget(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            add_bot_to_group: pulumi.Input[Optional[_builtins.bool]] = None,
+            new_slack_user_group: pulumi.Input[Optional[Union['ScheduleSyncTargetNewSlackUserGroupArgs', 'ScheduleSyncTargetNewSlackUserGroupArgsDict', 'outputs.ScheduleSyncTargetNewSlackUserGroup']]] = None,
+            slack_team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            slack_user_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["addBotToGroup"] = add_bot_to_group
+        __props__["newSlackUserGroup"] = new_slack_user_group
+        __props__["slackTeamId"] = slack_team_id
+        __props__["slackUserGroupId"] = slack_user_group_id
+        __props__["unlockInDashboard"] = unlock_in_dashboard
+        return pulumi.runtime.exists_resource(None, 'incident:index/scheduleSyncTarget:ScheduleSyncTarget', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="addBotToGroup")

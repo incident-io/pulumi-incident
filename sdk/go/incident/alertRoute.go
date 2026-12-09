@@ -342,7 +342,7 @@ import (
 //					ConditionGroups:    incident.AlertRouteIncidentConfigConditionGroupArray{},
 //					IncidentTemplate: &incident.AlertRouteIncidentConfigIncidentTemplateArgs{
 //						Value: &incident.AlertRouteIncidentConfigIncidentTemplateValueArgs{
-//							Literal: payments.ID().ToIDOutput().ToStringOutput(),
+//							Literal: payments.ID(),
 //						},
 //					},
 //				},
@@ -601,6 +601,12 @@ type AlertRouteState struct {
 
 func (AlertRouteState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertRouteState)(nil)).Elem()
+}
+
+// AlertRouteExists checks whether an existing AlertRoute resource with the given ID exists.
+func AlertRouteExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AlertRouteState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/alertRoute:AlertRoute", id, state, "", opts...)
 }
 
 type alertRouteArgs struct {

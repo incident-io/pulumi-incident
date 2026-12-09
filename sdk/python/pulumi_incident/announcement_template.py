@@ -184,8 +184,8 @@ class AnnouncementTemplate(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 actions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementTemplateActionArgs', 'AnnouncementTemplateActionArgsDict']]]]] = None,
-                 fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementTemplateFieldArgs', 'AnnouncementTemplateFieldArgsDict']]]]] = None,
+                 actions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementTemplateActionArgs', 'AnnouncementTemplateActionArgsDict', 'outputs.AnnouncementTemplateAction']]]]] = None,
+                 fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementTemplateFieldArgs', 'AnnouncementTemplateFieldArgsDict', 'outputs.AnnouncementTemplateField']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  owning_team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
@@ -253,8 +253,8 @@ class AnnouncementTemplate(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AnnouncementTemplateActionArgs', 'AnnouncementTemplateActionArgsDict']]]] actions: Actions shown on the announcement post, in rank order. Set `actions = []` for a post with no actions.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AnnouncementTemplateFieldArgs', 'AnnouncementTemplateFieldArgsDict']]]] fields: Fields shown on the announcement post, in rank order. Set `fields = []` for a post with no fields.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AnnouncementTemplateActionArgs', 'AnnouncementTemplateActionArgsDict', 'outputs.AnnouncementTemplateAction']]]] actions: Actions shown on the announcement post, in rank order. Set `actions = []` for a post with no actions.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AnnouncementTemplateFieldArgs', 'AnnouncementTemplateFieldArgsDict', 'outputs.AnnouncementTemplateField']]]] fields: Fields shown on the announcement post, in rank order. Set `fields = []` for a post with no fields.
         :param pulumi.Input[_builtins.str] name: Name of this announcement template, unique within the organisation
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] owning_team_ids: IDs of the teams that own this template
         """
@@ -341,8 +341,8 @@ class AnnouncementTemplate(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 actions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementTemplateActionArgs', 'AnnouncementTemplateActionArgsDict']]]]] = None,
-                 fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementTemplateFieldArgs', 'AnnouncementTemplateFieldArgsDict']]]]] = None,
+                 actions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementTemplateActionArgs', 'AnnouncementTemplateActionArgsDict', 'outputs.AnnouncementTemplateAction']]]]] = None,
+                 fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementTemplateFieldArgs', 'AnnouncementTemplateFieldArgsDict', 'outputs.AnnouncementTemplateField']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  owning_team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
@@ -373,8 +373,8 @@ class AnnouncementTemplate(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            actions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementTemplateActionArgs', 'AnnouncementTemplateActionArgsDict']]]]] = None,
-            fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementTemplateFieldArgs', 'AnnouncementTemplateFieldArgsDict']]]]] = None,
+            actions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementTemplateActionArgs', 'AnnouncementTemplateActionArgsDict', 'outputs.AnnouncementTemplateAction']]]]] = None,
+            fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementTemplateFieldArgs', 'AnnouncementTemplateFieldArgsDict', 'outputs.AnnouncementTemplateField']]]]] = None,
             is_default: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             owning_team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> 'AnnouncementTemplate':
@@ -385,8 +385,8 @@ class AnnouncementTemplate(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AnnouncementTemplateActionArgs', 'AnnouncementTemplateActionArgsDict']]]] actions: Actions shown on the announcement post, in rank order. Set `actions = []` for a post with no actions.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AnnouncementTemplateFieldArgs', 'AnnouncementTemplateFieldArgsDict']]]] fields: Fields shown on the announcement post, in rank order. Set `fields = []` for a post with no fields.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AnnouncementTemplateActionArgs', 'AnnouncementTemplateActionArgsDict', 'outputs.AnnouncementTemplateAction']]]] actions: Actions shown on the announcement post, in rank order. Set `actions = []` for a post with no actions.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AnnouncementTemplateFieldArgs', 'AnnouncementTemplateFieldArgsDict', 'outputs.AnnouncementTemplateField']]]] fields: Fields shown on the announcement post, in rank order. Set `fields = []` for a post with no fields.
         :param pulumi.Input[_builtins.bool] is_default: Whether this is the organisation's default template, used by rules that don't choose one
         :param pulumi.Input[_builtins.str] name: Name of this announcement template, unique within the organisation
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] owning_team_ids: IDs of the teams that own this template
@@ -401,6 +401,22 @@ class AnnouncementTemplate(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["owning_team_ids"] = owning_team_ids
         return AnnouncementTemplate(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            actions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementTemplateActionArgs', 'AnnouncementTemplateActionArgsDict', 'outputs.AnnouncementTemplateAction']]]]] = None,
+            fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AnnouncementTemplateFieldArgs', 'AnnouncementTemplateFieldArgsDict', 'outputs.AnnouncementTemplateField']]]]] = None,
+            is_default: pulumi.Input[Optional[_builtins.bool]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            owning_team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["actions"] = actions
+        __props__["fields"] = fields
+        __props__["isDefault"] = is_default
+        __props__["name"] = name
+        __props__["owningTeamIds"] = owning_team_ids
+        return pulumi.runtime.exists_resource(None, 'incident:index/announcementTemplate:AnnouncementTemplate', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

@@ -201,10 +201,10 @@ class IncidentForm(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentFormExpressionArgs', 'IncidentFormExpressionArgsDict']]]]] = None,
+                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentFormExpressionArgs', 'IncidentFormExpressionArgsDict', 'outputs.IncidentFormExpression']]]]] = None,
                  form_type: pulumi.Input[Optional[_builtins.str]] = None,
                  incident_type_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 lifecycle_elements: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentFormLifecycleElementArgs', 'IncidentFormLifecycleElementArgsDict']]]]] = None,
+                 lifecycle_elements: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentFormLifecycleElementArgs', 'IncidentFormLifecycleElementArgsDict', 'outputs.IncidentFormLifecycleElement']]]]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
@@ -500,10 +500,10 @@ class IncidentForm(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentFormExpressionArgs', 'IncidentFormExpressionArgsDict']]]] expressions: Expressions available to every element's conditions and defaults. Referenced by reference, not by ID.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentFormExpressionArgs', 'IncidentFormExpressionArgsDict', 'outputs.IncidentFormExpression']]]] expressions: Expressions available to every element's conditions and defaults. Referenced by reference, not by ID.
         :param pulumi.Input[_builtins.str] form_type: Which form this is. Escalate forms are not part of this API. Possible values are: `declare`, `accept`, `update`, `resolve`, `retrospective`, `custom-fields`. A form's type cannot change, so changing this replaces the form.
         :param pulumi.Input[_builtins.str] incident_type_id: The incident type this form belongs to. Unset for the organisation's default form of this type. A form cannot move to another incident type, so changing this replaces the form.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentFormLifecycleElementArgs', 'IncidentFormLifecycleElementArgsDict']]]] lifecycle_elements: Elements on this form, in display order. List position is the order: there is no separate rank.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentFormLifecycleElementArgs', 'IncidentFormLifecycleElementArgsDict', 'outputs.IncidentFormLifecycleElement']]]] lifecycle_elements: Elements on this form, in display order. List position is the order: there is no separate rank.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
         """
         ...
@@ -818,10 +818,10 @@ class IncidentForm(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentFormExpressionArgs', 'IncidentFormExpressionArgsDict']]]]] = None,
+                 expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentFormExpressionArgs', 'IncidentFormExpressionArgsDict', 'outputs.IncidentFormExpression']]]]] = None,
                  form_type: pulumi.Input[Optional[_builtins.str]] = None,
                  incident_type_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 lifecycle_elements: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentFormLifecycleElementArgs', 'IncidentFormLifecycleElementArgsDict']]]]] = None,
+                 lifecycle_elements: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentFormLifecycleElementArgs', 'IncidentFormLifecycleElementArgsDict', 'outputs.IncidentFormLifecycleElement']]]]] = None,
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -849,10 +849,10 @@ class IncidentForm(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentFormExpressionArgs', 'IncidentFormExpressionArgsDict']]]]] = None,
+            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentFormExpressionArgs', 'IncidentFormExpressionArgsDict', 'outputs.IncidentFormExpression']]]]] = None,
             form_type: pulumi.Input[Optional[_builtins.str]] = None,
             incident_type_id: pulumi.Input[Optional[_builtins.str]] = None,
-            lifecycle_elements: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentFormLifecycleElementArgs', 'IncidentFormLifecycleElementArgsDict']]]]] = None,
+            lifecycle_elements: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentFormLifecycleElementArgs', 'IncidentFormLifecycleElementArgsDict', 'outputs.IncidentFormLifecycleElement']]]]] = None,
             unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None) -> 'IncidentForm':
         """
         Get an existing IncidentForm resource's state with the given name, id, and optional extra
@@ -861,10 +861,10 @@ class IncidentForm(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentFormExpressionArgs', 'IncidentFormExpressionArgsDict']]]] expressions: Expressions available to every element's conditions and defaults. Referenced by reference, not by ID.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentFormExpressionArgs', 'IncidentFormExpressionArgsDict', 'outputs.IncidentFormExpression']]]] expressions: Expressions available to every element's conditions and defaults. Referenced by reference, not by ID.
         :param pulumi.Input[_builtins.str] form_type: Which form this is. Escalate forms are not part of this API. Possible values are: `declare`, `accept`, `update`, `resolve`, `retrospective`, `custom-fields`. A form's type cannot change, so changing this replaces the form.
         :param pulumi.Input[_builtins.str] incident_type_id: The incident type this form belongs to. Unset for the organisation's default form of this type. A form cannot move to another incident type, so changing this replaces the form.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentFormLifecycleElementArgs', 'IncidentFormLifecycleElementArgsDict']]]] lifecycle_elements: Elements on this form, in display order. List position is the order: there is no separate rank.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentFormLifecycleElementArgs', 'IncidentFormLifecycleElementArgsDict', 'outputs.IncidentFormLifecycleElement']]]] lifecycle_elements: Elements on this form, in display order. List position is the order: there is no separate rank.
         :param pulumi.Input[_builtins.bool] unlock_in_dashboard: Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -877,6 +877,22 @@ class IncidentForm(pulumi.CustomResource):
         __props__.__dict__["lifecycle_elements"] = lifecycle_elements
         __props__.__dict__["unlock_in_dashboard"] = unlock_in_dashboard
         return IncidentForm(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentFormExpressionArgs', 'IncidentFormExpressionArgsDict', 'outputs.IncidentFormExpression']]]]] = None,
+            form_type: pulumi.Input[Optional[_builtins.str]] = None,
+            incident_type_id: pulumi.Input[Optional[_builtins.str]] = None,
+            lifecycle_elements: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentFormLifecycleElementArgs', 'IncidentFormLifecycleElementArgsDict', 'outputs.IncidentFormLifecycleElement']]]]] = None,
+            unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["expressions"] = expressions
+        __props__["formType"] = form_type
+        __props__["incidentTypeId"] = incident_type_id
+        __props__["lifecycleElements"] = lifecycle_elements
+        __props__["unlockInDashboard"] = unlock_in_dashboard
+        return pulumi.runtime.exists_resource(None, 'incident:index/incidentForm:IncidentForm', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

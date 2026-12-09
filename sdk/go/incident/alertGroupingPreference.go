@@ -271,6 +271,12 @@ func (AlertGroupingPreferenceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertGroupingPreferenceState)(nil)).Elem()
 }
 
+// AlertGroupingPreferenceExists checks whether an existing AlertGroupingPreference resource with the given ID exists.
+func AlertGroupingPreferenceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AlertGroupingPreferenceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("incident:index/alertGroupingPreference:AlertGroupingPreference", id, state, "", opts...)
+}
+
 type alertGroupingPreferenceArgs struct {
 	// Grouping branches in order. Alert rules group an alert by the first branch whose conditions hold, else by the default. Alert routes only use the default.
 	Branches []AlertGroupingPreferenceBranch `pulumi:"branches"`
