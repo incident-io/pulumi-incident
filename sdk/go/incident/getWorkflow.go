@@ -68,6 +68,8 @@ type LookupWorkflowResult struct {
 	Delay GetWorkflowDelay `pulumi:"delay"`
 	// Expressions that make variables available in the scope
 	Expressions []GetWorkflowExpression `pulumi:"expressions"`
+	// Who we notify when a run of this workflow fails. Null when the workflow uses your organization's defaults.
+	FailureNotificationConfig GetWorkflowFailureNotificationConfig `pulumi:"failureNotificationConfig"`
 	// Folder to display the workflow in
 	Folder string `pulumi:"folder"`
 	// User-configured form fields available in the workflow scope. Allowed on manually-triggered workflows, and on workflows with an `autoRunMode` of `confirmBeforeRunning`.
@@ -143,6 +145,11 @@ func (o LookupWorkflowResultOutput) Delay() GetWorkflowDelayOutput {
 // Expressions that make variables available in the scope
 func (o LookupWorkflowResultOutput) Expressions() GetWorkflowExpressionArrayOutput {
 	return o.ApplyT(func(v LookupWorkflowResult) []GetWorkflowExpression { return v.Expressions }).(GetWorkflowExpressionArrayOutput)
+}
+
+// Who we notify when a run of this workflow fails. Null when the workflow uses your organization's defaults.
+func (o LookupWorkflowResultOutput) FailureNotificationConfig() GetWorkflowFailureNotificationConfigOutput {
+	return o.ApplyT(func(v LookupWorkflowResult) GetWorkflowFailureNotificationConfig { return v.FailureNotificationConfig }).(GetWorkflowFailureNotificationConfigOutput)
 }
 
 // Folder to display the workflow in

@@ -27,7 +27,7 @@ class GetWorkflowResult:
     """
     A collection of values returned by getWorkflow.
     """
-    def __init__(__self__, auto_run_mode=None, condition_groups=None, continue_on_step_error=None, delay=None, expressions=None, folder=None, form_fields=None, id=None, include_private_escalations=None, include_private_incidents=None, name=None, once_fors=None, owning_team_ids=None, private_incident_scope=None, runs_on_incident_modes=None, runs_on_incidents=None, shortform=None, state=None, steps=None, trigger=None, unlock_in_dashboard=None):
+    def __init__(__self__, auto_run_mode=None, condition_groups=None, continue_on_step_error=None, delay=None, expressions=None, failure_notification_config=None, folder=None, form_fields=None, id=None, include_private_escalations=None, include_private_incidents=None, name=None, once_fors=None, owning_team_ids=None, private_incident_scope=None, runs_on_incident_modes=None, runs_on_incidents=None, shortform=None, state=None, steps=None, trigger=None, unlock_in_dashboard=None):
         if auto_run_mode and not isinstance(auto_run_mode, str):
             raise TypeError("Expected argument 'auto_run_mode' to be a str")
         pulumi.set(__self__, "auto_run_mode", auto_run_mode)
@@ -43,6 +43,9 @@ class GetWorkflowResult:
         if expressions and not isinstance(expressions, list):
             raise TypeError("Expected argument 'expressions' to be a list")
         pulumi.set(__self__, "expressions", expressions)
+        if failure_notification_config and not isinstance(failure_notification_config, dict):
+            raise TypeError("Expected argument 'failure_notification_config' to be a dict")
+        pulumi.set(__self__, "failure_notification_config", failure_notification_config)
         if folder and not isinstance(folder, str):
             raise TypeError("Expected argument 'folder' to be a str")
         pulumi.set(__self__, "folder", folder)
@@ -131,6 +134,14 @@ class GetWorkflowResult:
         Expressions that make variables available in the scope
         """
         return pulumi.get(self, "expressions")
+
+    @_builtins.property
+    @pulumi.getter(name="failureNotificationConfig")
+    def failure_notification_config(self) -> 'outputs.GetWorkflowFailureNotificationConfigResult':
+        """
+        Who we notify when a run of this workflow fails. Null when the workflow uses your organization's defaults.
+        """
+        return pulumi.get(self, "failure_notification_config")
 
     @_builtins.property
     @pulumi.getter
@@ -234,6 +245,7 @@ class AwaitableGetWorkflowResult(GetWorkflowResult):
             continue_on_step_error=self.continue_on_step_error,
             delay=self.delay,
             expressions=self.expressions,
+            failure_notification_config=self.failure_notification_config,
             folder=self.folder,
             form_fields=self.form_fields,
             id=self.id,
@@ -282,6 +294,7 @@ def get_workflow(id: Optional[_builtins.str] = None,
         continue_on_step_error=pulumi.get(__ret__, 'continue_on_step_error'),
         delay=pulumi.get(__ret__, 'delay'),
         expressions=pulumi.get(__ret__, 'expressions'),
+        failure_notification_config=pulumi.get(__ret__, 'failure_notification_config'),
         folder=pulumi.get(__ret__, 'folder'),
         form_fields=pulumi.get(__ret__, 'form_fields'),
         id=pulumi.get(__ret__, 'id'),
@@ -327,6 +340,7 @@ def get_workflow_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         continue_on_step_error=pulumi.get(__response__, 'continue_on_step_error'),
         delay=pulumi.get(__response__, 'delay'),
         expressions=pulumi.get(__response__, 'expressions'),
+        failure_notification_config=pulumi.get(__response__, 'failure_notification_config'),
         folder=pulumi.get(__response__, 'folder'),
         form_fields=pulumi.get(__response__, 'form_fields'),
         id=pulumi.get(__response__, 'id'),

@@ -3203,7 +3203,7 @@
             "properties": {
                 "aiEnabled": {
                     "type": "boolean",
-                    "description": "**Beta:** AI alert grouping is in beta, so contact support to get access for your organisation before you set this to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e. Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.\n"
+                    "description": "Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.\n"
                 },
                 "aiInstructions": {
                     "type": "string",
@@ -26050,6 +26050,36 @@
                 "type"
             ]
         },
+        "incident:index/WorkflowFailureNotificationConfig:WorkflowFailureNotificationConfig": {
+            "properties": {
+                "chatChannelIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Slack channel IDs to post to, up to 10. An empty list posts to no channel.\n"
+                },
+                "emailAddresses": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Email addresses to notify, up to 20. Write each address in lowercase.\n"
+                },
+                "notifyAdminsAndOwners": {
+                    "type": "boolean",
+                    "description": "Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "notifyAdminsAndOwners"
+                    ]
+                }
+            }
+        },
         "incident:index/WorkflowFormField:WorkflowFormField": {
             "properties": {
                 "array": {
@@ -48328,6 +48358,39 @@
                 }
             }
         },
+        "incident:index/getWorkflowFailureNotificationConfig:getWorkflowFailureNotificationConfig": {
+            "properties": {
+                "chatChannelIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Slack channel IDs to post to, up to 10. An empty list posts to no channel.\n"
+                },
+                "emailAddresses": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Email addresses to notify, up to 20\n"
+                },
+                "notifyAdminsAndOwners": {
+                    "type": "boolean",
+                    "description": "Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "chatChannelIds",
+                "emailAddresses",
+                "notifyAdminsAndOwners"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "incident:index/getWorkflowFormField:getWorkflowFormField": {
             "properties": {
                 "array": {
@@ -54177,6 +54240,10 @@
                     },
                     "description": "The expressions to be prepared for use by steps and conditions\n"
                 },
+                "failureNotificationConfig": {
+                    "$ref": "#/types/incident:index/WorkflowFailureNotificationConfig:WorkflowFailureNotificationConfig",
+                    "description": "Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.\n"
+                },
                 "folder": {
                     "type": "string",
                     "description": "Folder to display the workflow in\n"
@@ -54297,6 +54364,10 @@
                     },
                     "description": "The expressions to be prepared for use by steps and conditions\n"
                 },
+                "failureNotificationConfig": {
+                    "$ref": "#/types/incident:index/WorkflowFailureNotificationConfig:WorkflowFailureNotificationConfig",
+                    "description": "Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.\n"
+                },
                 "folder": {
                     "type": "string",
                     "description": "Folder to display the workflow in\n"
@@ -54413,6 +54484,10 @@
                             "$ref": "#/types/incident:index/WorkflowExpression:WorkflowExpression"
                         },
                         "description": "The expressions to be prepared for use by steps and conditions\n"
+                    },
+                    "failureNotificationConfig": {
+                        "$ref": "#/types/incident:index/WorkflowFailureNotificationConfig:WorkflowFailureNotificationConfig",
+                        "description": "Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.\n"
                     },
                     "folder": {
                         "type": "string",
@@ -57336,6 +57411,10 @@
                         },
                         "type": "array"
                     },
+                    "failureNotificationConfig": {
+                        "$ref": "#/types/incident:index/getWorkflowFailureNotificationConfig:getWorkflowFailureNotificationConfig",
+                        "description": "Who we notify when a run of this workflow fails. Null when the workflow uses your organization's defaults.\n"
+                    },
                     "folder": {
                         "description": "Folder to display the workflow in\n",
                         "type": "string"
@@ -57410,6 +57489,7 @@
                     "continueOnStepError",
                     "delay",
                     "expressions",
+                    "failureNotificationConfig",
                     "folder",
                     "formFields",
                     "id",

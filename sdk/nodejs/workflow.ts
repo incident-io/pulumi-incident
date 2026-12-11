@@ -542,6 +542,10 @@ export class Workflow extends pulumi.CustomResource {
      */
     declare public readonly expressions: pulumi.Output<outputs.WorkflowExpression[]>;
     /**
+     * Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.
+     */
+    declare public readonly failureNotificationConfig: pulumi.Output<outputs.WorkflowFailureNotificationConfig | undefined>;
+    /**
      * Folder to display the workflow in
      */
     declare public readonly folder: pulumi.Output<string | undefined>;
@@ -622,6 +626,7 @@ export class Workflow extends pulumi.CustomResource {
             resourceInputs["continueOnStepError"] = state?.continueOnStepError;
             resourceInputs["delay"] = state?.delay;
             resourceInputs["expressions"] = state?.expressions;
+            resourceInputs["failureNotificationConfig"] = state?.failureNotificationConfig;
             resourceInputs["folder"] = state?.folder;
             resourceInputs["formFields"] = state?.formFields;
             resourceInputs["includePrivateEscalations"] = state?.includePrivateEscalations;
@@ -671,6 +676,7 @@ export class Workflow extends pulumi.CustomResource {
             resourceInputs["continueOnStepError"] = args?.continueOnStepError;
             resourceInputs["delay"] = args?.delay;
             resourceInputs["expressions"] = args?.expressions;
+            resourceInputs["failureNotificationConfig"] = args?.failureNotificationConfig;
             resourceInputs["folder"] = args?.folder;
             resourceInputs["formFields"] = args?.formFields;
             resourceInputs["includePrivateEscalations"] = args?.includePrivateEscalations;
@@ -716,6 +722,10 @@ export interface WorkflowState {
      * The expressions to be prepared for use by steps and conditions
      */
     expressions?: pulumi.Input<pulumi.Input<inputs.WorkflowExpression>[] | undefined>;
+    /**
+     * Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.
+     */
+    failureNotificationConfig?: pulumi.Input<inputs.WorkflowFailureNotificationConfig | undefined>;
     /**
      * Folder to display the workflow in
      */
@@ -804,6 +814,10 @@ export interface WorkflowArgs {
      * The expressions to be prepared for use by steps and conditions
      */
     expressions: pulumi.Input<pulumi.Input<inputs.WorkflowExpression>[]>;
+    /**
+     * Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.
+     */
+    failureNotificationConfig?: pulumi.Input<inputs.WorkflowFailureNotificationConfig | undefined>;
     /**
      * Folder to display the workflow in
      */

@@ -2583,6 +2583,8 @@ __all__ = [
     'WorkflowExpressionOperationParseArgsDict',
     'WorkflowExpressionOperationParseReturnsArgs',
     'WorkflowExpressionOperationParseReturnsArgsDict',
+    'WorkflowFailureNotificationConfigArgs',
+    'WorkflowFailureNotificationConfigArgsDict',
     'WorkflowFormFieldArgs',
     'WorkflowFormFieldArgsDict',
     'WorkflowStepArgs',
@@ -13697,7 +13699,7 @@ class AlertRouteGroupingConfigDefaultArgsDict(TypedDict):
     """
     ai_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    **Beta:** AI alert grouping is in beta, so contact support to get access for your organisation before you set this to `true`. Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.
+    Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.
     """
     ai_instructions: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -13727,7 +13729,7 @@ class AlertRouteGroupingConfigDefaultArgs:
                  window_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether grouping is enabled
-        :param pulumi.Input[_builtins.bool] ai_enabled: **Beta:** AI alert grouping is in beta, so contact support to get access for your organisation before you set this to `true`. Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.
+        :param pulumi.Input[_builtins.bool] ai_enabled: Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.
         :param pulumi.Input[_builtins.str] ai_instructions: Optional instructions the model follows when AI groups alerts on this route, such as how the systems you run relate to each other. Up to 2000 characters.
         :param pulumi.Input[Sequence[pulumi.Input['AlertRouteGroupingConfigDefaultGroupingKeyArgs']]] grouping_keys: Which attributes should this alert route use to group alerts? Only set when grouping is enabled.
         :param pulumi.Input[_builtins.int] window_seconds: How long the grouping window is, in seconds. Must be between 60 (1 minute) and 172800 (48 hours). Only set when grouping is enabled.
@@ -13761,7 +13763,7 @@ class AlertRouteGroupingConfigDefaultArgs:
     @pulumi.getter(name="aiEnabled")
     def ai_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        **Beta:** AI alert grouping is in beta, so contact support to get access for your organisation before you set this to `true`. Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.
+        Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.
         """
         return pulumi.get(self, "ai_enabled")
 
@@ -89559,6 +89561,75 @@ class WorkflowExpressionOperationParseReturnsArgs:
     @type.setter
     def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
+
+
+class WorkflowFailureNotificationConfigArgsDict(TypedDict):
+    chat_channel_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Slack channel IDs to post to, up to 10. An empty list posts to no channel.
+    """
+    email_addresses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Email addresses to notify, up to 20. Write each address in lowercase.
+    """
+    notify_admins_and_owners: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.
+    """
+
+@pulumi.input_type
+class WorkflowFailureNotificationConfigArgs:
+    def __init__(__self__, *,
+                 chat_channel_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 email_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 notify_admins_and_owners: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] chat_channel_ids: Slack channel IDs to post to, up to 10. An empty list posts to no channel.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] email_addresses: Email addresses to notify, up to 20. Write each address in lowercase.
+        :param pulumi.Input[_builtins.bool] notify_admins_and_owners: Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.
+        """
+        if chat_channel_ids is not None:
+            pulumi.set(__self__, "chat_channel_ids", chat_channel_ids)
+        if email_addresses is not None:
+            pulumi.set(__self__, "email_addresses", email_addresses)
+        if notify_admins_and_owners is not None:
+            pulumi.set(__self__, "notify_admins_and_owners", notify_admins_and_owners)
+
+    @_builtins.property
+    @pulumi.getter(name="chatChannelIds")
+    def chat_channel_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Slack channel IDs to post to, up to 10. An empty list posts to no channel.
+        """
+        return pulumi.get(self, "chat_channel_ids")
+
+    @chat_channel_ids.setter
+    def chat_channel_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "chat_channel_ids", value)
+
+    @_builtins.property
+    @pulumi.getter(name="emailAddresses")
+    def email_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Email addresses to notify, up to 20. Write each address in lowercase.
+        """
+        return pulumi.get(self, "email_addresses")
+
+    @email_addresses.setter
+    def email_addresses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "email_addresses", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notifyAdminsAndOwners")
+    def notify_admins_and_owners(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.
+        """
+        return pulumi.get(self, "notify_admins_and_owners")
+
+    @notify_admins_and_owners.setter
+    def notify_admins_and_owners(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "notify_admins_and_owners", value)
 
 
 class WorkflowFormFieldArgsDict(TypedDict):

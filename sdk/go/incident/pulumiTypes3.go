@@ -13,6 +13,105 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroup struct {
+	// All of these must hold for the group to hold.
+	Conditions []GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupCondition `pulumi:"conditions"`
+}
+
+// GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupInput is an input type that accepts GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArgs and GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput values.
+// You can construct a concrete instance of `GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupInput` via:
+//
+//	GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArgs{...}
+type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupInput interface {
+	pulumi.Input
+
+	ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput
+	ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutputWithContext(context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput
+}
+
+type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArgs struct {
+	// All of these must hold for the group to hold.
+	Conditions GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayInput `pulumi:"conditions"`
+}
+
+func (GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroup)(nil)).Elem()
+}
+
+func (i GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArgs) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput {
+	return i.ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutputWithContext(context.Background())
+}
+
+func (i GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArgs) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutputWithContext(ctx context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput)
+}
+
+// GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayInput is an input type that accepts GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArray and GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput values.
+// You can construct a concrete instance of `GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayInput` via:
+//
+//	GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArray{ GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArgs{...} }
+type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput
+	ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutputWithContext(context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput
+}
+
+type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArray []GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupInput
+
+func (GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroup)(nil)).Elem()
+}
+
+func (i GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArray) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput {
+	return i.ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArray) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutputWithContext(ctx context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput)
+}
+
+type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput struct{ *pulumi.OutputState }
+
+func (GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroup)(nil)).Elem()
+}
+
+func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput {
+	return o
+}
+
+func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutputWithContext(ctx context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput {
+	return o
+}
+
+// All of these must hold for the group to hold.
+func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput) Conditions() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput {
+	return o.ApplyT(func(v GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroup) []GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupCondition {
+		return v.Conditions
+	}).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput)
+}
+
+type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroup)(nil)).Elem()
+}
+
+func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput {
+	return o
+}
+
+func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutputWithContext(ctx context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput {
+	return o
+}
+
+func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput) Index(i pulumi.IntInput) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroup {
+		return vs[0].([]GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroup)[vs[1].(int)]
+	}).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput)
+}
+
 type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupCondition struct {
 	// How the subject is tested.
 	Operation string `pulumi:"operation"`
@@ -52448,146 +52547,9 @@ func (o GetIncidentTemplateExpressionOperationFilterConditionGroupConditionArray
 	}).(GetIncidentTemplateExpressionOperationFilterConditionGroupConditionOutput)
 }
 
-type GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBinding struct {
-	// If array*value is set, this helps render the values
-	ArrayValues    []GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayValue `pulumi:"arrayValues"`
-	ExpressionRef  string                                                                                      `pulumi:"expressionRef"`
-	Value          GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingValue        `pulumi:"value"`
-	ValueLiteral   string                                                                                      `pulumi:"valueLiteral"`
-	ValueReference string                                                                                      `pulumi:"valueReference"`
-	Values         []string                                                                                    `pulumi:"values"`
-}
-
-// GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingInput is an input type that accepts GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArgs and GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput values.
-// You can construct a concrete instance of `GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingInput` via:
-//
-//	GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArgs{...}
-type GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingInput interface {
-	pulumi.Input
-
-	ToGetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput() GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput
-	ToGetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutputWithContext(context.Context) GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput
-}
-
-type GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArgs struct {
-	// If array*value is set, this helps render the values
-	ArrayValues    GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayValueArrayInput `pulumi:"arrayValues"`
-	ExpressionRef  pulumi.StringInput                                                                                  `pulumi:"expressionRef"`
-	Value          GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingValueInput           `pulumi:"value"`
-	ValueLiteral   pulumi.StringInput                                                                                  `pulumi:"valueLiteral"`
-	ValueReference pulumi.StringInput                                                                                  `pulumi:"valueReference"`
-	Values         pulumi.StringArrayInput                                                                             `pulumi:"values"`
-}
-
-func (GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBinding)(nil)).Elem()
-}
-
-func (i GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArgs) ToGetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput() GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput {
-	return i.ToGetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutputWithContext(context.Background())
-}
-
-func (i GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArgs) ToGetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutputWithContext(ctx context.Context) GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput)
-}
-
-// GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayInput is an input type that accepts GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArray and GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutput values.
-// You can construct a concrete instance of `GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayInput` via:
-//
-//	GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArray{ GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArgs{...} }
-type GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayInput interface {
-	pulumi.Input
-
-	ToGetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutput() GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutput
-	ToGetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutputWithContext(context.Context) GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutput
-}
-
-type GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArray []GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingInput
-
-func (GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBinding)(nil)).Elem()
-}
-
-func (i GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArray) ToGetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutput() GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutput {
-	return i.ToGetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutputWithContext(context.Background())
-}
-
-func (i GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArray) ToGetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutputWithContext(ctx context.Context) GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutput)
-}
-
-type GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput struct{ *pulumi.OutputState }
-
-func (GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBinding)(nil)).Elem()
-}
-
-func (o GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput) ToGetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput() GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput {
-	return o
-}
-
-func (o GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput) ToGetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutputWithContext(ctx context.Context) GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput {
-	return o
-}
-
-// If array*value is set, this helps render the values
-func (o GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput) ArrayValues() GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayValueArrayOutput {
-	return o.ApplyT(func(v GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBinding) []GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayValue {
-		return v.ArrayValues
-	}).(GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayValueArrayOutput)
-}
-
-func (o GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput) ExpressionRef() pulumi.StringOutput {
-	return o.ApplyT(func(v GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBinding) string {
-		return v.ExpressionRef
-	}).(pulumi.StringOutput)
-}
-
-func (o GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput) Value() GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingValueOutput {
-	return o.ApplyT(func(v GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBinding) GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingValue {
-		return v.Value
-	}).(GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingValueOutput)
-}
-
-func (o GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput) ValueLiteral() pulumi.StringOutput {
-	return o.ApplyT(func(v GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBinding) string {
-		return v.ValueLiteral
-	}).(pulumi.StringOutput)
-}
-
-func (o GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput) ValueReference() pulumi.StringOutput {
-	return o.ApplyT(func(v GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBinding) string {
-		return v.ValueReference
-	}).(pulumi.StringOutput)
-}
-
-func (o GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput) Values() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBinding) []string {
-		return v.Values
-	}).(pulumi.StringArrayOutput)
-}
-
-type GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutput struct{ *pulumi.OutputState }
-
-func (GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBinding)(nil)).Elem()
-}
-
-func (o GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutput) ToGetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutput() GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutput {
-	return o
-}
-
-func (o GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutput) ToGetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutputWithContext(ctx context.Context) GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutput {
-	return o
-}
-
-func (o GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutput) Index(i pulumi.IntInput) GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBinding {
-		return vs[0].([]GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBinding)[vs[1].(int)]
-	}).(GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupInput)(nil)).Elem(), GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayInput)(nil)).Elem(), GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionInput)(nil)).Elem(), GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayInput)(nil)).Elem(), GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamInput)(nil)).Elem(), GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamArgs{})
@@ -53386,8 +53348,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIncidentTemplateExpressionOperationFilterConditionGroupArrayInput)(nil)).Elem(), GetIncidentTemplateExpressionOperationFilterConditionGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIncidentTemplateExpressionOperationFilterConditionGroupConditionInput)(nil)).Elem(), GetIncidentTemplateExpressionOperationFilterConditionGroupConditionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIncidentTemplateExpressionOperationFilterConditionGroupConditionArrayInput)(nil)).Elem(), GetIncidentTemplateExpressionOperationFilterConditionGroupConditionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingInput)(nil)).Elem(), GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayInput)(nil)).Elem(), GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArray{})
+	pulumi.RegisterOutputType(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput{})
+	pulumi.RegisterOutputType(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionOutput{})
 	pulumi.RegisterOutputType(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionParamOutput{})
@@ -54186,6 +54148,4 @@ func init() {
 	pulumi.RegisterOutputType(GetIncidentTemplateExpressionOperationFilterConditionGroupArrayOutput{})
 	pulumi.RegisterOutputType(GetIncidentTemplateExpressionOperationFilterConditionGroupConditionOutput{})
 	pulumi.RegisterOutputType(GetIncidentTemplateExpressionOperationFilterConditionGroupConditionArrayOutput{})
-	pulumi.RegisterOutputType(GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingOutput{})
-	pulumi.RegisterOutputType(GetIncidentTemplateExpressionOperationFilterConditionGroupConditionParamBindingArrayOutput{})
 }

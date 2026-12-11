@@ -703,6 +703,8 @@ type Workflow struct {
 	Delay WorkflowDelayPtrOutput `pulumi:"delay"`
 	// The expressions to be prepared for use by steps and conditions
 	Expressions WorkflowExpressionArrayOutput `pulumi:"expressions"`
+	// Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.
+	FailureNotificationConfig WorkflowFailureNotificationConfigPtrOutput `pulumi:"failureNotificationConfig"`
 	// Folder to display the workflow in
 	Folder pulumi.StringPtrOutput `pulumi:"folder"`
 	// User-configured form fields available in the workflow scope. Allowed on manually-triggered workflows, and on workflows with an `autoRunMode` of `confirmBeforeRunning`.
@@ -804,6 +806,8 @@ type workflowState struct {
 	Delay *WorkflowDelay `pulumi:"delay"`
 	// The expressions to be prepared for use by steps and conditions
 	Expressions []WorkflowExpression `pulumi:"expressions"`
+	// Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.
+	FailureNotificationConfig *WorkflowFailureNotificationConfig `pulumi:"failureNotificationConfig"`
 	// Folder to display the workflow in
 	Folder *string `pulumi:"folder"`
 	// User-configured form fields available in the workflow scope. Allowed on manually-triggered workflows, and on workflows with an `autoRunMode` of `confirmBeforeRunning`.
@@ -849,6 +853,8 @@ type WorkflowState struct {
 	Delay WorkflowDelayPtrInput
 	// The expressions to be prepared for use by steps and conditions
 	Expressions WorkflowExpressionArrayInput
+	// Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.
+	FailureNotificationConfig WorkflowFailureNotificationConfigPtrInput
 	// Folder to display the workflow in
 	Folder pulumi.StringPtrInput
 	// User-configured form fields available in the workflow scope. Allowed on manually-triggered workflows, and on workflows with an `autoRunMode` of `confirmBeforeRunning`.
@@ -904,6 +910,8 @@ type workflowArgs struct {
 	Delay *WorkflowDelay `pulumi:"delay"`
 	// The expressions to be prepared for use by steps and conditions
 	Expressions []WorkflowExpression `pulumi:"expressions"`
+	// Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.
+	FailureNotificationConfig *WorkflowFailureNotificationConfig `pulumi:"failureNotificationConfig"`
 	// Folder to display the workflow in
 	Folder *string `pulumi:"folder"`
 	// User-configured form fields available in the workflow scope. Allowed on manually-triggered workflows, and on workflows with an `autoRunMode` of `confirmBeforeRunning`.
@@ -950,6 +958,8 @@ type WorkflowArgs struct {
 	Delay WorkflowDelayPtrInput
 	// The expressions to be prepared for use by steps and conditions
 	Expressions WorkflowExpressionArrayInput
+	// Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.
+	FailureNotificationConfig WorkflowFailureNotificationConfigPtrInput
 	// Folder to display the workflow in
 	Folder pulumi.StringPtrInput
 	// User-configured form fields available in the workflow scope. Allowed on manually-triggered workflows, and on workflows with an `autoRunMode` of `confirmBeforeRunning`.
@@ -1094,6 +1104,11 @@ func (o WorkflowOutput) Delay() WorkflowDelayPtrOutput {
 // The expressions to be prepared for use by steps and conditions
 func (o WorkflowOutput) Expressions() WorkflowExpressionArrayOutput {
 	return o.ApplyT(func(v *Workflow) WorkflowExpressionArrayOutput { return v.Expressions }).(WorkflowExpressionArrayOutput)
+}
+
+// Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.
+func (o WorkflowOutput) FailureNotificationConfig() WorkflowFailureNotificationConfigPtrOutput {
+	return o.ApplyT(func(v *Workflow) WorkflowFailureNotificationConfigPtrOutput { return v.FailureNotificationConfig }).(WorkflowFailureNotificationConfigPtrOutput)
 }
 
 // Folder to display the workflow in

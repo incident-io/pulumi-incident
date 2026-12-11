@@ -32,6 +32,7 @@ class WorkflowArgs:
                  trigger: pulumi.Input[_builtins.str],
                  auto_run_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  delay: pulumi.Input[Optional['WorkflowDelayArgs']] = None,
+                 failure_notification_config: pulumi.Input[Optional['WorkflowFailureNotificationConfigArgs']] = None,
                  folder: pulumi.Input[Optional[_builtins.str]] = None,
                  form_fields: pulumi.Input[Optional[Sequence[pulumi.Input['WorkflowFormFieldArgs']]]] = None,
                  include_private_escalations: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -55,6 +56,7 @@ class WorkflowArgs:
         :param pulumi.Input[_builtins.str] trigger: Unique name of the trigger
         :param pulumi.Input[_builtins.str] auto_run_mode: Whether the workflow runs immediately, or asks for confirmation in the incident channel first. Defaults to `run_automatically` on create. If omitted on update, the workflow keeps its current mode. Possible values are: `run_automatically`, `confirm_before_running`.
         :param pulumi.Input['WorkflowDelayArgs'] delay: Configuration controlling workflow delay behaviour
+        :param pulumi.Input['WorkflowFailureNotificationConfigArgs'] failure_notification_config: Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.
         :param pulumi.Input[_builtins.str] folder: Folder to display the workflow in
         :param pulumi.Input[Sequence[pulumi.Input['WorkflowFormFieldArgs']]] form_fields: User-configured form fields available in the workflow scope. Allowed on manually-triggered workflows, and on workflows with an `auto_run_mode` of `confirm_before_running`.
         :param pulumi.Input[_builtins.bool] include_private_escalations: Whether to include private escalations
@@ -78,6 +80,8 @@ class WorkflowArgs:
             pulumi.set(__self__, "auto_run_mode", auto_run_mode)
         if delay is not None:
             pulumi.set(__self__, "delay", delay)
+        if failure_notification_config is not None:
+            pulumi.set(__self__, "failure_notification_config", failure_notification_config)
         if folder is not None:
             pulumi.set(__self__, "folder", folder)
         if form_fields is not None:
@@ -233,6 +237,18 @@ class WorkflowArgs:
         pulumi.set(self, "delay", value)
 
     @_builtins.property
+    @pulumi.getter(name="failureNotificationConfig")
+    def failure_notification_config(self) -> pulumi.Input[Optional['WorkflowFailureNotificationConfigArgs']]:
+        """
+        Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.
+        """
+        return pulumi.get(self, "failure_notification_config")
+
+    @failure_notification_config.setter
+    def failure_notification_config(self, value: pulumi.Input[Optional['WorkflowFailureNotificationConfigArgs']]):
+        pulumi.set(self, "failure_notification_config", value)
+
+    @_builtins.property
     @pulumi.getter
     def folder(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -350,6 +366,7 @@ class _WorkflowState:
                  continue_on_step_error: pulumi.Input[Optional[_builtins.bool]] = None,
                  delay: pulumi.Input[Optional['WorkflowDelayArgs']] = None,
                  expressions: pulumi.Input[Optional[Sequence[pulumi.Input['WorkflowExpressionArgs']]]] = None,
+                 failure_notification_config: pulumi.Input[Optional['WorkflowFailureNotificationConfigArgs']] = None,
                  folder: pulumi.Input[Optional[_builtins.str]] = None,
                  form_fields: pulumi.Input[Optional[Sequence[pulumi.Input['WorkflowFormFieldArgs']]]] = None,
                  include_private_escalations: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -373,6 +390,7 @@ class _WorkflowState:
         :param pulumi.Input[_builtins.bool] continue_on_step_error: Whether to continue executing the workflow if a step fails
         :param pulumi.Input['WorkflowDelayArgs'] delay: Configuration controlling workflow delay behaviour
         :param pulumi.Input[Sequence[pulumi.Input['WorkflowExpressionArgs']]] expressions: The expressions to be prepared for use by steps and conditions
+        :param pulumi.Input['WorkflowFailureNotificationConfigArgs'] failure_notification_config: Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.
         :param pulumi.Input[_builtins.str] folder: Folder to display the workflow in
         :param pulumi.Input[Sequence[pulumi.Input['WorkflowFormFieldArgs']]] form_fields: User-configured form fields available in the workflow scope. Allowed on manually-triggered workflows, and on workflows with an `auto_run_mode` of `confirm_before_running`.
         :param pulumi.Input[_builtins.bool] include_private_escalations: Whether to include private escalations
@@ -399,6 +417,8 @@ class _WorkflowState:
             pulumi.set(__self__, "delay", delay)
         if expressions is not None:
             pulumi.set(__self__, "expressions", expressions)
+        if failure_notification_config is not None:
+            pulumi.set(__self__, "failure_notification_config", failure_notification_config)
         if folder is not None:
             pulumi.set(__self__, "folder", folder)
         if form_fields is not None:
@@ -492,6 +512,18 @@ class _WorkflowState:
     @expressions.setter
     def expressions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['WorkflowExpressionArgs']]]]):
         pulumi.set(self, "expressions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="failureNotificationConfig")
+    def failure_notification_config(self) -> pulumi.Input[Optional['WorkflowFailureNotificationConfigArgs']]:
+        """
+        Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.
+        """
+        return pulumi.get(self, "failure_notification_config")
+
+    @failure_notification_config.setter
+    def failure_notification_config(self, value: pulumi.Input[Optional['WorkflowFailureNotificationConfigArgs']]):
+        pulumi.set(self, "failure_notification_config", value)
 
     @_builtins.property
     @pulumi.getter
@@ -686,6 +718,7 @@ class Workflow(pulumi.CustomResource):
                  continue_on_step_error: pulumi.Input[Optional[_builtins.bool]] = None,
                  delay: pulumi.Input[Optional[Union['WorkflowDelayArgs', 'WorkflowDelayArgsDict', 'outputs.WorkflowDelay']]] = None,
                  expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowExpressionArgs', 'WorkflowExpressionArgsDict', 'outputs.WorkflowExpression']]]]] = None,
+                 failure_notification_config: pulumi.Input[Optional[Union['WorkflowFailureNotificationConfigArgs', 'WorkflowFailureNotificationConfigArgsDict', 'outputs.WorkflowFailureNotificationConfig']]] = None,
                  folder: pulumi.Input[Optional[_builtins.str]] = None,
                  form_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowFormFieldArgs', 'WorkflowFormFieldArgsDict', 'outputs.WorkflowFormField']]]]] = None,
                  include_private_escalations: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1154,6 +1187,7 @@ class Workflow(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] continue_on_step_error: Whether to continue executing the workflow if a step fails
         :param pulumi.Input[Union['WorkflowDelayArgs', 'WorkflowDelayArgsDict', 'outputs.WorkflowDelay']] delay: Configuration controlling workflow delay behaviour
         :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowExpressionArgs', 'WorkflowExpressionArgsDict', 'outputs.WorkflowExpression']]]] expressions: The expressions to be prepared for use by steps and conditions
+        :param pulumi.Input[Union['WorkflowFailureNotificationConfigArgs', 'WorkflowFailureNotificationConfigArgsDict', 'outputs.WorkflowFailureNotificationConfig']] failure_notification_config: Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.
         :param pulumi.Input[_builtins.str] folder: Folder to display the workflow in
         :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowFormFieldArgs', 'WorkflowFormFieldArgsDict', 'outputs.WorkflowFormField']]]] form_fields: User-configured form fields available in the workflow scope. Allowed on manually-triggered workflows, and on workflows with an `auto_run_mode` of `confirm_before_running`.
         :param pulumi.Input[_builtins.bool] include_private_escalations: Whether to include private escalations
@@ -1641,6 +1675,7 @@ class Workflow(pulumi.CustomResource):
                  continue_on_step_error: pulumi.Input[Optional[_builtins.bool]] = None,
                  delay: pulumi.Input[Optional[Union['WorkflowDelayArgs', 'WorkflowDelayArgsDict', 'outputs.WorkflowDelay']]] = None,
                  expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowExpressionArgs', 'WorkflowExpressionArgsDict', 'outputs.WorkflowExpression']]]]] = None,
+                 failure_notification_config: pulumi.Input[Optional[Union['WorkflowFailureNotificationConfigArgs', 'WorkflowFailureNotificationConfigArgsDict', 'outputs.WorkflowFailureNotificationConfig']]] = None,
                  folder: pulumi.Input[Optional[_builtins.str]] = None,
                  form_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowFormFieldArgs', 'WorkflowFormFieldArgsDict', 'outputs.WorkflowFormField']]]]] = None,
                  include_private_escalations: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1676,6 +1711,7 @@ class Workflow(pulumi.CustomResource):
             if expressions is None and not opts.urn:
                 raise TypeError("Missing required property 'expressions'")
             __props__.__dict__["expressions"] = expressions
+            __props__.__dict__["failure_notification_config"] = failure_notification_config
             __props__.__dict__["folder"] = folder
             __props__.__dict__["form_fields"] = form_fields
             __props__.__dict__["include_private_escalations"] = include_private_escalations
@@ -1718,6 +1754,7 @@ class Workflow(pulumi.CustomResource):
             continue_on_step_error: pulumi.Input[Optional[_builtins.bool]] = None,
             delay: pulumi.Input[Optional[Union['WorkflowDelayArgs', 'WorkflowDelayArgsDict', 'outputs.WorkflowDelay']]] = None,
             expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowExpressionArgs', 'WorkflowExpressionArgsDict', 'outputs.WorkflowExpression']]]]] = None,
+            failure_notification_config: pulumi.Input[Optional[Union['WorkflowFailureNotificationConfigArgs', 'WorkflowFailureNotificationConfigArgsDict', 'outputs.WorkflowFailureNotificationConfig']]] = None,
             folder: pulumi.Input[Optional[_builtins.str]] = None,
             form_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowFormFieldArgs', 'WorkflowFormFieldArgsDict', 'outputs.WorkflowFormField']]]]] = None,
             include_private_escalations: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1745,6 +1782,7 @@ class Workflow(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] continue_on_step_error: Whether to continue executing the workflow if a step fails
         :param pulumi.Input[Union['WorkflowDelayArgs', 'WorkflowDelayArgsDict', 'outputs.WorkflowDelay']] delay: Configuration controlling workflow delay behaviour
         :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowExpressionArgs', 'WorkflowExpressionArgsDict', 'outputs.WorkflowExpression']]]] expressions: The expressions to be prepared for use by steps and conditions
+        :param pulumi.Input[Union['WorkflowFailureNotificationConfigArgs', 'WorkflowFailureNotificationConfigArgsDict', 'outputs.WorkflowFailureNotificationConfig']] failure_notification_config: Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.
         :param pulumi.Input[_builtins.str] folder: Folder to display the workflow in
         :param pulumi.Input[Sequence[pulumi.Input[Union['WorkflowFormFieldArgs', 'WorkflowFormFieldArgsDict', 'outputs.WorkflowFormField']]]] form_fields: User-configured form fields available in the workflow scope. Allowed on manually-triggered workflows, and on workflows with an `auto_run_mode` of `confirm_before_running`.
         :param pulumi.Input[_builtins.bool] include_private_escalations: Whether to include private escalations
@@ -1770,6 +1808,7 @@ class Workflow(pulumi.CustomResource):
         __props__.__dict__["continue_on_step_error"] = continue_on_step_error
         __props__.__dict__["delay"] = delay
         __props__.__dict__["expressions"] = expressions
+        __props__.__dict__["failure_notification_config"] = failure_notification_config
         __props__.__dict__["folder"] = folder
         __props__.__dict__["form_fields"] = form_fields
         __props__.__dict__["include_private_escalations"] = include_private_escalations
@@ -1795,6 +1834,7 @@ class Workflow(pulumi.CustomResource):
             continue_on_step_error: pulumi.Input[Optional[_builtins.bool]] = None,
             delay: pulumi.Input[Optional[Union['WorkflowDelayArgs', 'WorkflowDelayArgsDict', 'outputs.WorkflowDelay']]] = None,
             expressions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowExpressionArgs', 'WorkflowExpressionArgsDict', 'outputs.WorkflowExpression']]]]] = None,
+            failure_notification_config: pulumi.Input[Optional[Union['WorkflowFailureNotificationConfigArgs', 'WorkflowFailureNotificationConfigArgsDict', 'outputs.WorkflowFailureNotificationConfig']]] = None,
             folder: pulumi.Input[Optional[_builtins.str]] = None,
             form_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WorkflowFormFieldArgs', 'WorkflowFormFieldArgsDict', 'outputs.WorkflowFormField']]]]] = None,
             include_private_escalations: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1816,6 +1856,7 @@ class Workflow(pulumi.CustomResource):
         __props__["continueOnStepError"] = continue_on_step_error
         __props__["delay"] = delay
         __props__["expressions"] = expressions
+        __props__["failureNotificationConfig"] = failure_notification_config
         __props__["folder"] = folder
         __props__["formFields"] = form_fields
         __props__["includePrivateEscalations"] = include_private_escalations
@@ -1872,6 +1913,14 @@ class Workflow(pulumi.CustomResource):
         The expressions to be prepared for use by steps and conditions
         """
         return pulumi.get(self, "expressions")
+
+    @_builtins.property
+    @pulumi.getter(name="failureNotificationConfig")
+    def failure_notification_config(self) -> pulumi.Output[Optional['outputs.WorkflowFailureNotificationConfig']]:
+        """
+        Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner.
+        """
+        return pulumi.get(self, "failure_notification_config")
 
     @_builtins.property
     @pulumi.getter

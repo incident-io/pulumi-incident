@@ -64,6 +64,10 @@ export interface GetWorkflowResult {
      */
     readonly expressions: outputs.GetWorkflowExpression[];
     /**
+     * Who we notify when a run of this workflow fails. Null when the workflow uses your organization's defaults.
+     */
+    readonly failureNotificationConfig: outputs.GetWorkflowFailureNotificationConfig;
+    /**
      * Folder to display the workflow in
      */
     readonly folder: string;

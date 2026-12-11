@@ -2257,7 +2257,7 @@ export interface AlertRouteGroupingConfig {
 
 export interface AlertRouteGroupingConfigDefault {
     /**
-     * **Beta:** AI alert grouping is in beta, so contact support to get access for your organisation before you set this to `true`. Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.
+     * Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.
      */
     aiEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -30966,6 +30966,21 @@ export interface WorkflowExpressionOperationParseReturns {
      * Expected return type of this expression (what to try casting the result to)
      */
     type: pulumi.Input<string>;
+}
+
+export interface WorkflowFailureNotificationConfig {
+    /**
+     * Slack channel IDs to post to, up to 10. An empty list posts to no channel.
+     */
+    chatChannelIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Email addresses to notify, up to 20. Write each address in lowercase.
+     */
+    emailAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.
+     */
+    notifyAdminsAndOwners?: pulumi.Input<boolean | undefined>;
 }
 
 export interface WorkflowFormField {

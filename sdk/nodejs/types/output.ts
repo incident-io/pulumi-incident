@@ -2257,7 +2257,7 @@ export interface AlertRouteGroupingConfig {
 
 export interface AlertRouteGroupingConfigDefault {
     /**
-     * **Beta:** AI alert grouping is in beta, so contact support to get access for your organisation before you set this to `true`. Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.
+     * Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.
      */
     aiEnabled: boolean;
     /**
@@ -25920,6 +25920,21 @@ export interface GetWorkflowExpressionOperationParseReturns {
     type: string;
 }
 
+export interface GetWorkflowFailureNotificationConfig {
+    /**
+     * Slack channel IDs to post to, up to 10. An empty list posts to no channel.
+     */
+    chatChannelIds: string[];
+    /**
+     * Email addresses to notify, up to 20
+     */
+    emailAddresses: string[];
+    /**
+     * Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.
+     */
+    notifyAdminsAndOwners: boolean;
+}
+
 export interface GetWorkflowFormField {
     /**
      * Whether this field holds a list of values rather than a single value
@@ -29443,6 +29458,21 @@ export interface WorkflowExpressionOperationParseReturns {
      * Expected return type of this expression (what to try casting the result to)
      */
     type: string;
+}
+
+export interface WorkflowFailureNotificationConfig {
+    /**
+     * Slack channel IDs to post to, up to 10. An empty list posts to no channel.
+     */
+    chatChannelIds?: string[];
+    /**
+     * Email addresses to notify, up to 20. Write each address in lowercase.
+     */
+    emailAddresses?: string[];
+    /**
+     * Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.
+     */
+    notifyAdminsAndOwners: boolean;
 }
 
 export interface WorkflowFormField {

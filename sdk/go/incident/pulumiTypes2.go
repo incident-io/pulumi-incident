@@ -40498,6 +40498,181 @@ func (o WorkflowExpressionOperationParseReturnsPtrOutput) Type() pulumi.StringPt
 	}).(pulumi.StringPtrOutput)
 }
 
+type WorkflowFailureNotificationConfig struct {
+	// Slack channel IDs to post to, up to 10. An empty list posts to no channel.
+	ChatChannelIds []string `pulumi:"chatChannelIds"`
+	// Email addresses to notify, up to 20. Write each address in lowercase.
+	EmailAddresses []string `pulumi:"emailAddresses"`
+	// Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.
+	NotifyAdminsAndOwners *bool `pulumi:"notifyAdminsAndOwners"`
+}
+
+// WorkflowFailureNotificationConfigInput is an input type that accepts WorkflowFailureNotificationConfigArgs and WorkflowFailureNotificationConfigOutput values.
+// You can construct a concrete instance of `WorkflowFailureNotificationConfigInput` via:
+//
+//	WorkflowFailureNotificationConfigArgs{...}
+type WorkflowFailureNotificationConfigInput interface {
+	pulumi.Input
+
+	ToWorkflowFailureNotificationConfigOutput() WorkflowFailureNotificationConfigOutput
+	ToWorkflowFailureNotificationConfigOutputWithContext(context.Context) WorkflowFailureNotificationConfigOutput
+}
+
+type WorkflowFailureNotificationConfigArgs struct {
+	// Slack channel IDs to post to, up to 10. An empty list posts to no channel.
+	ChatChannelIds pulumi.StringArrayInput `pulumi:"chatChannelIds"`
+	// Email addresses to notify, up to 20. Write each address in lowercase.
+	EmailAddresses pulumi.StringArrayInput `pulumi:"emailAddresses"`
+	// Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.
+	NotifyAdminsAndOwners pulumi.BoolPtrInput `pulumi:"notifyAdminsAndOwners"`
+}
+
+func (WorkflowFailureNotificationConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkflowFailureNotificationConfig)(nil)).Elem()
+}
+
+func (i WorkflowFailureNotificationConfigArgs) ToWorkflowFailureNotificationConfigOutput() WorkflowFailureNotificationConfigOutput {
+	return i.ToWorkflowFailureNotificationConfigOutputWithContext(context.Background())
+}
+
+func (i WorkflowFailureNotificationConfigArgs) ToWorkflowFailureNotificationConfigOutputWithContext(ctx context.Context) WorkflowFailureNotificationConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkflowFailureNotificationConfigOutput)
+}
+
+func (i WorkflowFailureNotificationConfigArgs) ToWorkflowFailureNotificationConfigPtrOutput() WorkflowFailureNotificationConfigPtrOutput {
+	return i.ToWorkflowFailureNotificationConfigPtrOutputWithContext(context.Background())
+}
+
+func (i WorkflowFailureNotificationConfigArgs) ToWorkflowFailureNotificationConfigPtrOutputWithContext(ctx context.Context) WorkflowFailureNotificationConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkflowFailureNotificationConfigOutput).ToWorkflowFailureNotificationConfigPtrOutputWithContext(ctx)
+}
+
+// WorkflowFailureNotificationConfigPtrInput is an input type that accepts WorkflowFailureNotificationConfigArgs, WorkflowFailureNotificationConfigPtr and WorkflowFailureNotificationConfigPtrOutput values.
+// You can construct a concrete instance of `WorkflowFailureNotificationConfigPtrInput` via:
+//
+//	        WorkflowFailureNotificationConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkflowFailureNotificationConfigPtrInput interface {
+	pulumi.Input
+
+	ToWorkflowFailureNotificationConfigPtrOutput() WorkflowFailureNotificationConfigPtrOutput
+	ToWorkflowFailureNotificationConfigPtrOutputWithContext(context.Context) WorkflowFailureNotificationConfigPtrOutput
+}
+
+type workflowFailureNotificationConfigPtrType WorkflowFailureNotificationConfigArgs
+
+func WorkflowFailureNotificationConfigPtr(v *WorkflowFailureNotificationConfigArgs) WorkflowFailureNotificationConfigPtrInput {
+	return (*workflowFailureNotificationConfigPtrType)(v)
+}
+
+func (*workflowFailureNotificationConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkflowFailureNotificationConfig)(nil)).Elem()
+}
+
+func (i *workflowFailureNotificationConfigPtrType) ToWorkflowFailureNotificationConfigPtrOutput() WorkflowFailureNotificationConfigPtrOutput {
+	return i.ToWorkflowFailureNotificationConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *workflowFailureNotificationConfigPtrType) ToWorkflowFailureNotificationConfigPtrOutputWithContext(ctx context.Context) WorkflowFailureNotificationConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkflowFailureNotificationConfigPtrOutput)
+}
+
+type WorkflowFailureNotificationConfigOutput struct{ *pulumi.OutputState }
+
+func (WorkflowFailureNotificationConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkflowFailureNotificationConfig)(nil)).Elem()
+}
+
+func (o WorkflowFailureNotificationConfigOutput) ToWorkflowFailureNotificationConfigOutput() WorkflowFailureNotificationConfigOutput {
+	return o
+}
+
+func (o WorkflowFailureNotificationConfigOutput) ToWorkflowFailureNotificationConfigOutputWithContext(ctx context.Context) WorkflowFailureNotificationConfigOutput {
+	return o
+}
+
+func (o WorkflowFailureNotificationConfigOutput) ToWorkflowFailureNotificationConfigPtrOutput() WorkflowFailureNotificationConfigPtrOutput {
+	return o.ToWorkflowFailureNotificationConfigPtrOutputWithContext(context.Background())
+}
+
+func (o WorkflowFailureNotificationConfigOutput) ToWorkflowFailureNotificationConfigPtrOutputWithContext(ctx context.Context) WorkflowFailureNotificationConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkflowFailureNotificationConfig) *WorkflowFailureNotificationConfig {
+		return &v
+	}).(WorkflowFailureNotificationConfigPtrOutput)
+}
+
+// Slack channel IDs to post to, up to 10. An empty list posts to no channel.
+func (o WorkflowFailureNotificationConfigOutput) ChatChannelIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WorkflowFailureNotificationConfig) []string { return v.ChatChannelIds }).(pulumi.StringArrayOutput)
+}
+
+// Email addresses to notify, up to 20. Write each address in lowercase.
+func (o WorkflowFailureNotificationConfigOutput) EmailAddresses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WorkflowFailureNotificationConfig) []string { return v.EmailAddresses }).(pulumi.StringArrayOutput)
+}
+
+// Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.
+func (o WorkflowFailureNotificationConfigOutput) NotifyAdminsAndOwners() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WorkflowFailureNotificationConfig) *bool { return v.NotifyAdminsAndOwners }).(pulumi.BoolPtrOutput)
+}
+
+type WorkflowFailureNotificationConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkflowFailureNotificationConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkflowFailureNotificationConfig)(nil)).Elem()
+}
+
+func (o WorkflowFailureNotificationConfigPtrOutput) ToWorkflowFailureNotificationConfigPtrOutput() WorkflowFailureNotificationConfigPtrOutput {
+	return o
+}
+
+func (o WorkflowFailureNotificationConfigPtrOutput) ToWorkflowFailureNotificationConfigPtrOutputWithContext(ctx context.Context) WorkflowFailureNotificationConfigPtrOutput {
+	return o
+}
+
+func (o WorkflowFailureNotificationConfigPtrOutput) Elem() WorkflowFailureNotificationConfigOutput {
+	return o.ApplyT(func(v *WorkflowFailureNotificationConfig) WorkflowFailureNotificationConfig {
+		if v != nil {
+			return *v
+		}
+		var ret WorkflowFailureNotificationConfig
+		return ret
+	}).(WorkflowFailureNotificationConfigOutput)
+}
+
+// Slack channel IDs to post to, up to 10. An empty list posts to no channel.
+func (o WorkflowFailureNotificationConfigPtrOutput) ChatChannelIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WorkflowFailureNotificationConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ChatChannelIds
+	}).(pulumi.StringArrayOutput)
+}
+
+// Email addresses to notify, up to 20. Write each address in lowercase.
+func (o WorkflowFailureNotificationConfigPtrOutput) EmailAddresses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WorkflowFailureNotificationConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailAddresses
+	}).(pulumi.StringArrayOutput)
+}
+
+// Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.
+func (o WorkflowFailureNotificationConfigPtrOutput) NotifyAdminsAndOwners() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WorkflowFailureNotificationConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.NotifyAdminsAndOwners
+	}).(pulumi.BoolPtrOutput)
+}
+
 type WorkflowFormField struct {
 	// Whether this field holds a list of values rather than a single value
 	Array bool `pulumi:"array"`
@@ -62813,105 +62988,6 @@ func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionArrayOutput
 	}).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionOutput)
 }
 
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroup struct {
-	// All of these must hold for the group to hold.
-	Conditions []GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupCondition `pulumi:"conditions"`
-}
-
-// GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupInput is an input type that accepts GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArgs and GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput values.
-// You can construct a concrete instance of `GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupInput` via:
-//
-//	GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArgs{...}
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupInput interface {
-	pulumi.Input
-
-	ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput
-	ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutputWithContext(context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput
-}
-
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArgs struct {
-	// All of these must hold for the group to hold.
-	Conditions GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayInput `pulumi:"conditions"`
-}
-
-func (GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroup)(nil)).Elem()
-}
-
-func (i GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArgs) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput {
-	return i.ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutputWithContext(context.Background())
-}
-
-func (i GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArgs) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutputWithContext(ctx context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput)
-}
-
-// GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayInput is an input type that accepts GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArray and GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput values.
-// You can construct a concrete instance of `GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayInput` via:
-//
-//	GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArray{ GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArgs{...} }
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayInput interface {
-	pulumi.Input
-
-	ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput
-	ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutputWithContext(context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput
-}
-
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArray []GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupInput
-
-func (GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroup)(nil)).Elem()
-}
-
-func (i GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArray) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput {
-	return i.ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutputWithContext(context.Background())
-}
-
-func (i GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArray) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutputWithContext(ctx context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput)
-}
-
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput struct{ *pulumi.OutputState }
-
-func (GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroup)(nil)).Elem()
-}
-
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput {
-	return o
-}
-
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutputWithContext(ctx context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput {
-	return o
-}
-
-// All of these must hold for the group to hold.
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput) Conditions() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput {
-	return o.ApplyT(func(v GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroup) []GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupCondition {
-		return v.Conditions
-	}).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupConditionArrayOutput)
-}
-
-type GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroup)(nil)).Elem()
-}
-
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput() GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput {
-	return o
-}
-
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput) ToGetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutputWithContext(ctx context.Context) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput {
-	return o
-}
-
-func (o GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput) Index(i pulumi.IntInput) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroup {
-		return vs[0].([]GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroup)[vs[1].(int)]
-	}).(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*EscalationPathTemplateExpressionOperationBranchesBranchResultInput)(nil)).Elem(), EscalationPathTemplateExpressionOperationBranchesBranchResultArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EscalationPathTemplateExpressionOperationBranchesBranchResultArrayValueInput)(nil)).Elem(), EscalationPathTemplateExpressionOperationBranchesBranchResultArrayValueArgs{})
@@ -63475,6 +63551,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowExpressionOperationParsePtrInput)(nil)).Elem(), WorkflowExpressionOperationParseArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowExpressionOperationParseReturnsInput)(nil)).Elem(), WorkflowExpressionOperationParseReturnsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowExpressionOperationParseReturnsPtrInput)(nil)).Elem(), WorkflowExpressionOperationParseReturnsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowFailureNotificationConfigInput)(nil)).Elem(), WorkflowFailureNotificationConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowFailureNotificationConfigPtrInput)(nil)).Elem(), WorkflowFailureNotificationConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowFormFieldInput)(nil)).Elem(), WorkflowFormFieldArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowFormFieldArrayInput)(nil)).Elem(), WorkflowFormFieldArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowStepInput)(nil)).Elem(), WorkflowStepArgs{})
@@ -63819,8 +63897,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfPtrInput)(nil)).Elem(), GetAlertSourceAttributeBetaNamedExpressionFallbackIfArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionInput)(nil)).Elem(), GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionArrayInput)(nil)).Elem(), GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupInput)(nil)).Elem(), GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayInput)(nil)).Elem(), GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArray{})
 	pulumi.RegisterOutputType(EscalationPathTemplateExpressionOperationBranchesBranchResultOutput{})
 	pulumi.RegisterOutputType(EscalationPathTemplateExpressionOperationBranchesBranchResultArrayValueOutput{})
 	pulumi.RegisterOutputType(EscalationPathTemplateExpressionOperationBranchesBranchResultArrayValueArrayOutput{})
@@ -64383,6 +64459,8 @@ func init() {
 	pulumi.RegisterOutputType(WorkflowExpressionOperationParsePtrOutput{})
 	pulumi.RegisterOutputType(WorkflowExpressionOperationParseReturnsOutput{})
 	pulumi.RegisterOutputType(WorkflowExpressionOperationParseReturnsPtrOutput{})
+	pulumi.RegisterOutputType(WorkflowFailureNotificationConfigOutput{})
+	pulumi.RegisterOutputType(WorkflowFailureNotificationConfigPtrOutput{})
 	pulumi.RegisterOutputType(WorkflowFormFieldOutput{})
 	pulumi.RegisterOutputType(WorkflowFormFieldArrayOutput{})
 	pulumi.RegisterOutputType(WorkflowStepOutput{})
@@ -64727,6 +64805,4 @@ func init() {
 	pulumi.RegisterOutputType(GetAlertSourceAttributeBetaNamedExpressionFallbackIfPtrOutput{})
 	pulumi.RegisterOutputType(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionOutput{})
 	pulumi.RegisterOutputType(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionArrayOutput{})
-	pulumi.RegisterOutputType(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupOutput{})
-	pulumi.RegisterOutputType(GetAlertSourceAttributeBetaNamedExpressionFallbackIfConditionGroupArrayOutput{})
 }

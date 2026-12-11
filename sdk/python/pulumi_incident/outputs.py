@@ -1300,6 +1300,7 @@ __all__ = [
     'WorkflowExpressionOperationNavigate',
     'WorkflowExpressionOperationParse',
     'WorkflowExpressionOperationParseReturns',
+    'WorkflowFailureNotificationConfig',
     'WorkflowFormField',
     'WorkflowStep',
     'WorkflowStepParamBinding',
@@ -2106,6 +2107,7 @@ __all__ = [
     'GetWorkflowExpressionOperationNavigateResult',
     'GetWorkflowExpressionOperationParseResult',
     'GetWorkflowExpressionOperationParseReturnsResult',
+    'GetWorkflowFailureNotificationConfigResult',
     'GetWorkflowFormFieldResult',
     'GetWorkflowStepResult',
     'GetWorkflowStepParamBindingResult',
@@ -9725,7 +9727,7 @@ class AlertRouteGroupingConfigDefault(dict):
                  window_type: Optional[_builtins.str] = None):
         """
         :param _builtins.bool enabled: Whether grouping is enabled
-        :param _builtins.bool ai_enabled: **Beta:** AI alert grouping is in beta, so contact support to get access for your organisation before you set this to `true`. Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.
+        :param _builtins.bool ai_enabled: Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.
         :param _builtins.str ai_instructions: Optional instructions the model follows when AI groups alerts on this route, such as how the systems you run relate to each other. Up to 2000 characters.
         :param Sequence['AlertRouteGroupingConfigDefaultGroupingKeyArgs'] grouping_keys: Which attributes should this alert route use to group alerts? Only set when grouping is enabled.
         :param _builtins.int window_seconds: How long the grouping window is, in seconds. Must be between 60 (1 minute) and 172800 (48 hours). Only set when grouping is enabled.
@@ -9755,7 +9757,7 @@ class AlertRouteGroupingConfigDefault(dict):
     @pulumi.getter(name="aiEnabled")
     def ai_enabled(self) -> Optional[_builtins.bool]:
         """
-        **Beta:** AI alert grouping is in beta, so contact support to get access for your organisation before you set this to `true`. Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.
+        Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.
         """
         return pulumi.get(self, "ai_enabled")
 
@@ -66027,6 +66029,70 @@ class WorkflowExpressionOperationParseReturns(dict):
 
 
 @pulumi.output_type
+class WorkflowFailureNotificationConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "chatChannelIds":
+            suggest = "chat_channel_ids"
+        elif key == "emailAddresses":
+            suggest = "email_addresses"
+        elif key == "notifyAdminsAndOwners":
+            suggest = "notify_admins_and_owners"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in WorkflowFailureNotificationConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        WorkflowFailureNotificationConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        WorkflowFailureNotificationConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 chat_channel_ids: Optional[Sequence[_builtins.str]] = None,
+                 email_addresses: Optional[Sequence[_builtins.str]] = None,
+                 notify_admins_and_owners: Optional[_builtins.bool] = None):
+        """
+        :param Sequence[_builtins.str] chat_channel_ids: Slack channel IDs to post to, up to 10. An empty list posts to no channel.
+        :param Sequence[_builtins.str] email_addresses: Email addresses to notify, up to 20. Write each address in lowercase.
+        :param _builtins.bool notify_admins_and_owners: Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.
+        """
+        if chat_channel_ids is not None:
+            pulumi.set(__self__, "chat_channel_ids", chat_channel_ids)
+        if email_addresses is not None:
+            pulumi.set(__self__, "email_addresses", email_addresses)
+        if notify_admins_and_owners is not None:
+            pulumi.set(__self__, "notify_admins_and_owners", notify_admins_and_owners)
+
+    @_builtins.property
+    @pulumi.getter(name="chatChannelIds")
+    def chat_channel_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Slack channel IDs to post to, up to 10. An empty list posts to no channel.
+        """
+        return pulumi.get(self, "chat_channel_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="emailAddresses")
+    def email_addresses(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Email addresses to notify, up to 20. Write each address in lowercase.
+        """
+        return pulumi.get(self, "email_addresses")
+
+    @_builtins.property
+    @pulumi.getter(name="notifyAdminsAndOwners")
+    def notify_admins_and_owners(self) -> Optional[_builtins.bool]:
+        """
+        Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.
+        """
+        return pulumi.get(self, "notify_admins_and_owners")
+
+
+@pulumi.output_type
 class WorkflowFormField(dict):
     def __init__(__self__, *,
                  array: _builtins.bool,
@@ -96058,6 +96124,46 @@ class GetWorkflowExpressionOperationParseReturnsResult(dict):
         Expected return type of this expression (what to try casting the result to)
         """
         return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetWorkflowFailureNotificationConfigResult(dict):
+    def __init__(__self__, *,
+                 chat_channel_ids: Sequence[_builtins.str],
+                 email_addresses: Sequence[_builtins.str],
+                 notify_admins_and_owners: _builtins.bool):
+        """
+        :param Sequence[_builtins.str] chat_channel_ids: Slack channel IDs to post to, up to 10. An empty list posts to no channel.
+        :param Sequence[_builtins.str] email_addresses: Email addresses to notify, up to 20
+        :param _builtins.bool notify_admins_and_owners: Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.
+        """
+        pulumi.set(__self__, "chat_channel_ids", chat_channel_ids)
+        pulumi.set(__self__, "email_addresses", email_addresses)
+        pulumi.set(__self__, "notify_admins_and_owners", notify_admins_and_owners)
+
+    @_builtins.property
+    @pulumi.getter(name="chatChannelIds")
+    def chat_channel_ids(self) -> Sequence[_builtins.str]:
+        """
+        Slack channel IDs to post to, up to 10. An empty list posts to no channel.
+        """
+        return pulumi.get(self, "chat_channel_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="emailAddresses")
+    def email_addresses(self) -> Sequence[_builtins.str]:
+        """
+        Email addresses to notify, up to 20
+        """
+        return pulumi.get(self, "email_addresses")
+
+    @_builtins.property
+    @pulumi.getter(name="notifyAdminsAndOwners")
+    def notify_admins_and_owners(self) -> _builtins.bool:
+        """
+        Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.
+        """
+        return pulumi.get(self, "notify_admins_and_owners")
 
 
 @pulumi.output_type

@@ -5473,6 +5473,16 @@
                             }
                         }
                     },
+                    "failure_notification_config": {
+                        "fields": {
+                            "chat_channel_ids": {
+                                "maxItemsOne": false
+                            },
+                            "email_addresses": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
                     "form_fields": {
                         "maxItemsOne": false
                     },
@@ -8972,6 +8982,16 @@
                                         }
                                     }
                                 }
+                            }
+                        }
+                    },
+                    "failure_notification_config": {
+                        "fields": {
+                            "chat_channel_ids": {
+                                "maxItemsOne": false
+                            },
+                            "email_addresses": {
+                                "maxItemsOne": false
                             }
                         }
                     },
