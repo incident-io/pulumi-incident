@@ -532,6 +532,8 @@ class AlertRoute(pulumi.CustomResource):
                  unlock_in_dashboard: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
+        Moving to alert rules? Replace each route with a `removed` block that doesn't destroy it, as Migrating from alert routes to alert rules describes.
+
         Configure your alert routes in incident.io.
 
         Alert routes define how alerts from different sources are processed, grouped, and routed to the right teams and people.
@@ -864,6 +866,8 @@ class AlertRoute(pulumi.CustomResource):
                  args: AlertRouteArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        Moving to alert rules? Replace each route with a `removed` block that doesn't destroy it, as Migrating from alert routes to alert rules describes.
+
         Configure your alert routes in incident.io.
 
         Alert routes define how alerts from different sources are processed, grouped, and routed to the right teams and people.

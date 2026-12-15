@@ -94,7 +94,7 @@ class GetCatalogEntryResult:
     @pulumi.getter
     def identifier(self) -> _builtins.str:
         """
-        The identifier to use for finding the catalog entry. This can be a name, external ID, or alias.
+        The identifier to use for finding the catalog entry: its external ID or one of its aliases, or its name when the catalog type has `use_name_as_identifier` turned on.
         """
         return pulumi.get(self, "identifier")
 
@@ -138,11 +138,11 @@ def get_catalog_entry(catalog_type_id: Optional[_builtins.str] = None,
     This data source provides information about a catalog entry.
     It can be used to look up a catalog entry by providing the catalog_type_id and an identifier.
 
-    The API will automatically match the identifier against names, external IDs, and aliases.
+    The identifier must exactly match the entry's external ID or one of its aliases. It matches the entry's name only when the catalog type references entries by name ("Reference entries by name" in the dashboard, or `use_name_as_identifier` on `CatalogType`).
 
 
     :param _builtins.str catalog_type_id: ID of this catalog type
-    :param _builtins.str identifier: The identifier to use for finding the catalog entry. This can be a name, external ID, or alias.
+    :param _builtins.str identifier: The identifier to use for finding the catalog entry: its external ID or one of its aliases, or its name when the catalog type has `use_name_as_identifier` turned on.
     """
     __args__ = dict()
     __args__['catalogTypeId'] = catalog_type_id
@@ -166,11 +166,11 @@ def get_catalog_entry_output(catalog_type_id: pulumi.Input[Optional[_builtins.st
     This data source provides information about a catalog entry.
     It can be used to look up a catalog entry by providing the catalog_type_id and an identifier.
 
-    The API will automatically match the identifier against names, external IDs, and aliases.
+    The identifier must exactly match the entry's external ID or one of its aliases. It matches the entry's name only when the catalog type references entries by name ("Reference entries by name" in the dashboard, or `use_name_as_identifier` on `CatalogType`).
 
 
     :param _builtins.str catalog_type_id: ID of this catalog type
-    :param _builtins.str identifier: The identifier to use for finding the catalog entry. This can be a name, external ID, or alias.
+    :param _builtins.str identifier: The identifier to use for finding the catalog entry: its external ID or one of its aliases, or its name when the catalog type has `use_name_as_identifier` turned on.
     """
     __args__ = dict()
     __args__['catalogTypeId'] = catalog_type_id

@@ -10,7 +10,7 @@ import * as utilities from "./utilities";
  * This data source provides information about a catalog entry.
  * It can be used to look up a catalog entry by providing the catalogTypeId and an identifier.
  *
- * The API will automatically match the identifier against names, external IDs, and aliases.
+ * The identifier must exactly match the entry's external ID or one of its aliases. It matches the entry's name only when the catalog type references entries by name ("Reference entries by name" in the dashboard, or `useNameAsIdentifier` on `incident.CatalogType`).
  */
 export function getCatalogEntry(args: GetCatalogEntryArgs, opts?: pulumi.InvokeOptions): Promise<GetCatalogEntryResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -29,7 +29,7 @@ export interface GetCatalogEntryArgs {
      */
     catalogTypeId: string;
     /**
-     * The identifier to use for finding the catalog entry. This can be a name, external ID, or alias.
+     * The identifier to use for finding the catalog entry: its external ID or one of its aliases, or its name when the catalog type has `useNameAsIdentifier` turned on.
      */
     identifier: string;
 }
@@ -56,7 +56,7 @@ export interface GetCatalogEntryResult {
      */
     readonly id: string;
     /**
-     * The identifier to use for finding the catalog entry. This can be a name, external ID, or alias.
+     * The identifier to use for finding the catalog entry: its external ID or one of its aliases, or its name when the catalog type has `useNameAsIdentifier` turned on.
      */
     readonly identifier: string;
     /**
@@ -72,7 +72,7 @@ export interface GetCatalogEntryResult {
  * This data source provides information about a catalog entry.
  * It can be used to look up a catalog entry by providing the catalogTypeId and an identifier.
  *
- * The API will automatically match the identifier against names, external IDs, and aliases.
+ * The identifier must exactly match the entry's external ID or one of its aliases. It matches the entry's name only when the catalog type references entries by name ("Reference entries by name" in the dashboard, or `useNameAsIdentifier` on `incident.CatalogType`).
  */
 export function getCatalogEntryOutput(args: GetCatalogEntryOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetCatalogEntryResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -91,7 +91,7 @@ export interface GetCatalogEntryOutputArgs {
      */
     catalogTypeId: pulumi.Input<string>;
     /**
-     * The identifier to use for finding the catalog entry. This can be a name, external ID, or alias.
+     * The identifier to use for finding the catalog entry: its external ID or one of its aliases, or its name when the catalog type has `useNameAsIdentifier` turned on.
      */
     identifier: pulumi.Input<string>;
 }

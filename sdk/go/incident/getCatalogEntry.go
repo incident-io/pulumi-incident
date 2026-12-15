@@ -14,7 +14,7 @@ import (
 // This data source provides information about a catalog entry.
 // It can be used to look up a catalog entry by providing the catalogTypeId and an identifier.
 //
-// The API will automatically match the identifier against names, external IDs, and aliases.
+// The identifier must exactly match the entry's external ID or one of its aliases. It matches the entry's name only when the catalog type references entries by name ("Reference entries by name" in the dashboard, or `useNameAsIdentifier` on `CatalogType`).
 func LookupCatalogEntry(ctx *pulumi.Context, args *LookupCatalogEntryArgs, opts ...pulumi.InvokeOption) (*LookupCatalogEntryResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupCatalogEntryResult
@@ -29,7 +29,7 @@ func LookupCatalogEntry(ctx *pulumi.Context, args *LookupCatalogEntryArgs, opts 
 type LookupCatalogEntryArgs struct {
 	// ID of this catalog type
 	CatalogTypeId string `pulumi:"catalogTypeId"`
-	// The identifier to use for finding the catalog entry. This can be a name, external ID, or alias.
+	// The identifier to use for finding the catalog entry: its external ID or one of its aliases, or its name when the catalog type has `useNameAsIdentifier` turned on.
 	Identifier string `pulumi:"identifier"`
 }
 
@@ -44,7 +44,7 @@ type LookupCatalogEntryResult struct {
 	ExternalId string `pulumi:"externalId"`
 	// The ID of the catalog entry
 	Id string `pulumi:"id"`
-	// The identifier to use for finding the catalog entry. This can be a name, external ID, or alias.
+	// The identifier to use for finding the catalog entry: its external ID or one of its aliases, or its name when the catalog type has `useNameAsIdentifier` turned on.
 	Identifier string `pulumi:"identifier"`
 	// Name is the human readable name of this entry
 	Name string `pulumi:"name"`
@@ -61,7 +61,7 @@ func LookupCatalogEntryOutput(ctx *pulumi.Context, args LookupCatalogEntryOutput
 type LookupCatalogEntryOutputArgs struct {
 	// ID of this catalog type
 	CatalogTypeId pulumi.StringInput `pulumi:"catalogTypeId"`
-	// The identifier to use for finding the catalog entry. This can be a name, external ID, or alias.
+	// The identifier to use for finding the catalog entry: its external ID or one of its aliases, or its name when the catalog type has `useNameAsIdentifier` turned on.
 	Identifier pulumi.StringInput `pulumi:"identifier"`
 }
 
@@ -108,7 +108,7 @@ func (o LookupCatalogEntryResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCatalogEntryResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The identifier to use for finding the catalog entry. This can be a name, external ID, or alias.
+// The identifier to use for finding the catalog entry: its external ID or one of its aliases, or its name when the catalog type has `useNameAsIdentifier` turned on.
 func (o LookupCatalogEntryResultOutput) Identifier() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCatalogEntryResult) string { return v.Identifier }).(pulumi.StringOutput)
 }

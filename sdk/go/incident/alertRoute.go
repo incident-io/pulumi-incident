@@ -12,6 +12,8 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// Moving to alert rules? Replace each route with a `removed` block that doesn't destroy it, as Migrating from alert routes to alert rules describes.
+//
 // Configure your alert routes in incident.io.
 //
 // Alert routes define how alerts from different sources are processed, grouped, and routed to the right teams and people.

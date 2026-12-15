@@ -31,7 +31,7 @@ class AlertRulesArgs:
         The set of arguments for constructing a AlertRules resource.
 
         :param pulumi.Input[_builtins.str] kind: Which set this is. Required rules run for every alert. Team rules run for the alert's team. Default rules run when no team's rules ran. Possible values are: `required`, `team`, `default`. A set's kind cannot change.
-        :param pulumi.Input[Sequence[pulumi.Input['AlertRulesBlockArgs']]] blocks: The blocks of rules, in order. Every block runs for an alert.
+        :param pulumi.Input[Sequence[pulumi.Input['AlertRulesBlockArgs']]] blocks: The blocks of rules, in order. Every enabled block runs for an alert.
         :param pulumi.Input['AlertRulesMessageTemplateArgs'] message_template: The alert message template for blocks without their own: its ID, or a reference. Leave it out to post the default message.
         :param pulumi.Input[Sequence[pulumi.Input['AlertRulesNamedExpressionArgs']]] named_expressions: An expression this resource owns, addressed by name.
         :param pulumi.Input[_builtins.str] team_id: The catalog entry ID of the team, set only for team rules, and required for them.
@@ -65,7 +65,7 @@ class AlertRulesArgs:
     @pulumi.getter
     def blocks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlertRulesBlockArgs']]]]:
         """
-        The blocks of rules, in order. Every block runs for an alert.
+        The blocks of rules, in order. Every enabled block runs for an alert.
         """
         return pulumi.get(self, "blocks")
 
@@ -135,7 +135,7 @@ class _AlertRulesState:
         """
         Input properties used for looking up and filtering AlertRules resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input['AlertRulesBlockArgs']]] blocks: The blocks of rules, in order. Every block runs for an alert.
+        :param pulumi.Input[Sequence[pulumi.Input['AlertRulesBlockArgs']]] blocks: The blocks of rules, in order. Every enabled block runs for an alert.
         :param pulumi.Input[_builtins.str] kind: Which set this is. Required rules run for every alert. Team rules run for the alert's team. Default rules run when no team's rules ran. Possible values are: `required`, `team`, `default`. A set's kind cannot change.
         :param pulumi.Input['AlertRulesMessageTemplateArgs'] message_template: The alert message template for blocks without their own: its ID, or a reference. Leave it out to post the default message.
         :param pulumi.Input[Sequence[pulumi.Input['AlertRulesNamedExpressionArgs']]] named_expressions: An expression this resource owns, addressed by name.
@@ -162,7 +162,7 @@ class _AlertRulesState:
     @pulumi.getter
     def blocks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlertRulesBlockArgs']]]]:
         """
-        The blocks of rules, in order. Every block runs for an alert.
+        The blocks of rules, in order. Every enabled block runs for an alert.
         """
         return pulumi.get(self, "blocks")
 
@@ -273,9 +273,9 @@ class AlertRules(pulumi.CustomResource):
         Writing alert rules needs your organisation to have moved to alert rules. Until then the API refuses to
         create, update or delete a set, and this resource fails at apply with that message.
 
-        ## Import
+        #### Required
 
-        Import is supported using an `import` block or the `pulumi import` command:
+        - `id` (String) The ID of this resource.
 
         The `pulumi import` command can be used, for example:
 
@@ -294,7 +294,7 @@ class AlertRules(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRulesBlockArgs', 'AlertRulesBlockArgsDict', 'outputs.AlertRulesBlock']]]] blocks: The blocks of rules, in order. Every block runs for an alert.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRulesBlockArgs', 'AlertRulesBlockArgsDict', 'outputs.AlertRulesBlock']]]] blocks: The blocks of rules, in order. Every enabled block runs for an alert.
         :param pulumi.Input[_builtins.str] kind: Which set this is. Required rules run for every alert. Team rules run for the alert's team. Default rules run when no team's rules ran. Possible values are: `required`, `team`, `default`. A set's kind cannot change.
         :param pulumi.Input[Union['AlertRulesMessageTemplateArgs', 'AlertRulesMessageTemplateArgsDict', 'outputs.AlertRulesMessageTemplate']] message_template: The alert message template for blocks without their own: its ID, or a reference. Leave it out to post the default message.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRulesNamedExpressionArgs', 'AlertRulesNamedExpressionArgsDict', 'outputs.AlertRulesNamedExpression']]]] named_expressions: An expression this resource owns, addressed by name.
@@ -324,9 +324,9 @@ class AlertRules(pulumi.CustomResource):
         Writing alert rules needs your organisation to have moved to alert rules. Until then the API refuses to
         create, update or delete a set, and this resource fails at apply with that message.
 
-        ## Import
+        #### Required
 
-        Import is supported using an `import` block or the `pulumi import` command:
+        - `id` (String) The ID of this resource.
 
         The `pulumi import` command can be used, for example:
 
@@ -406,7 +406,7 @@ class AlertRules(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRulesBlockArgs', 'AlertRulesBlockArgsDict', 'outputs.AlertRulesBlock']]]] blocks: The blocks of rules, in order. Every block runs for an alert.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRulesBlockArgs', 'AlertRulesBlockArgsDict', 'outputs.AlertRulesBlock']]]] blocks: The blocks of rules, in order. Every enabled block runs for an alert.
         :param pulumi.Input[_builtins.str] kind: Which set this is. Required rules run for every alert. Team rules run for the alert's team. Default rules run when no team's rules ran. Possible values are: `required`, `team`, `default`. A set's kind cannot change.
         :param pulumi.Input[Union['AlertRulesMessageTemplateArgs', 'AlertRulesMessageTemplateArgsDict', 'outputs.AlertRulesMessageTemplate']] message_template: The alert message template for blocks without their own: its ID, or a reference. Leave it out to post the default message.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AlertRulesNamedExpressionArgs', 'AlertRulesNamedExpressionArgsDict', 'outputs.AlertRulesNamedExpression']]]] named_expressions: An expression this resource owns, addressed by name.
@@ -451,7 +451,7 @@ class AlertRules(pulumi.CustomResource):
     @pulumi.getter
     def blocks(self) -> pulumi.Output[Optional[Sequence['outputs.AlertRulesBlock']]]:
         """
-        The blocks of rules, in order. Every block runs for an alert.
+        The blocks of rules, in order. Every enabled block runs for an alert.
         """
         return pulumi.get(self, "blocks")
 

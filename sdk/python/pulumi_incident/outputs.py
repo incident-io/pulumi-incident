@@ -14178,15 +14178,19 @@ class AlertRulesBlock(dict):
     def __init__(__self__, *,
                  id: _builtins.str,
                  branches: Optional[Sequence['outputs.AlertRulesBlockBranch']] = None,
+                 enabled: Optional[_builtins.bool] = None,
                  message_template: Optional['outputs.AlertRulesBlockMessageTemplate'] = None):
         """
         :param _builtins.str id: Identifier for this block, unique within the set. Choose a readable key and send the same one on every update, so the block keeps its identity.
         :param Sequence['AlertRulesBlockBranchArgs'] branches: One or two branches: an if branch, and optionally an else branch with no condition groups
+        :param _builtins.bool enabled: Whether the block runs. A disabled block is kept, but never matches an alert. A new block starts enabled. Removing `enabled` from the config does not re-enable a block: set `enabled = true` to turn it back on.
         :param 'AlertRulesBlockMessageTemplateArgs' message_template: The alert message template for this block, in place of the set's: its ID, or a reference. Leave it out to use the set's template.
         """
         pulumi.set(__self__, "id", id)
         if branches is not None:
             pulumi.set(__self__, "branches", branches)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
         if message_template is not None:
             pulumi.set(__self__, "message_template", message_template)
 
@@ -14205,6 +14209,14 @@ class AlertRulesBlock(dict):
         One or two branches: an if branch, and optionally an else branch with no condition groups
         """
         return pulumi.get(self, "branches")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the block runs. A disabled block is kept, but never matches an alert. A new block starts enabled. Removing `enabled` from the config does not re-enable a block: set `enabled = true` to turn it back on.
+        """
+        return pulumi.get(self, "enabled")
 
     @_builtins.property
     @pulumi.getter(name="messageTemplate")
@@ -14317,7 +14329,7 @@ class AlertRulesBlockBranchAction(dict):
                  post_microsoft_teams: Optional['outputs.AlertRulesBlockBranchActionPostMicrosoftTeams'] = None,
                  post_slack: Optional['outputs.AlertRulesBlockBranchActionPostSlack'] = None):
         """
-        :param _builtins.str type: Which action to take. Set the attribute of the same name with its parameters. `investigate` has none. Possible values are: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`, `investigate`.
+        :param _builtins.str type: Which action to take. Set the attribute of the same name with its parameters. Possible values are: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`.
         :param 'AlertRulesBlockBranchActionCreateIncidentArgs' create_incident: Create an incident from the alert, or attach it to the incident its group already has. Set when type is `create_incident`.
         :param 'AlertRulesBlockBranchActionEscalateArgs' escalate: Page escalation paths or users about the alert. Set escalation_paths, users, or both. Set when type is `escalate`.
         :param _builtins.str id: Identifier for this action, unique within the set. Leave it out and the server assigns a new one on every apply, which Terraform doesn't store.
@@ -14340,7 +14352,7 @@ class AlertRulesBlockBranchAction(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Which action to take. Set the attribute of the same name with its parameters. `investigate` has none. Possible values are: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`, `investigate`.
+        Which action to take. Set the attribute of the same name with its parameters. Possible values are: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`.
         """
         return pulumi.get(self, "type")
 
@@ -14802,6 +14814,8 @@ class AlertRulesBlockBranchActionEscalate(dict):
             suggest = "escalation_paths"
         elif key == "gracePeriodSeconds":
             suggest = "grace_period_seconds"
+        elif key == "isPrivate":
+            suggest = "is_private"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in AlertRulesBlockBranchActionEscalate. Access the value via the '{suggest}' property getter instead.")
@@ -14818,6 +14832,7 @@ class AlertRulesBlockBranchActionEscalate(dict):
                  auto_cancel: Optional[_builtins.bool] = None,
                  escalation_paths: Optional['outputs.AlertRulesBlockBranchActionEscalateEscalationPaths'] = None,
                  grace_period_seconds: Optional[_builtins.int] = None,
+                 is_private: Optional[_builtins.bool] = None,
                  mode: Optional[_builtins.str] = None,
                  urgency: Optional['outputs.AlertRulesBlockBranchActionEscalateUrgency'] = None,
                  users: Optional['outputs.AlertRulesBlockBranchActionEscalateUsers'] = None):
@@ -14825,6 +14840,7 @@ class AlertRulesBlockBranchActionEscalate(dict):
         :param _builtins.bool auto_cancel: Cancel the escalation when the alert resolves, or when every alert in its group resolves. Defaults to false.
         :param 'AlertRulesBlockBranchActionEscalateEscalationPathsArgs' escalation_paths: The escalation paths to page: escalation path IDs in `values`, or an `expression_ref` that finds them, such as from the alert's team.
         :param _builtins.int grace_period_seconds: How long an alert that joins a group with a live page waits before it pages. 0, the default, pages at once. Only used with on*each*new*alert. Allowed with on*priority_increase, which ignores it.
+        :param _builtins.bool is_private: Whether to page privately. A private escalation notifies only private Slack channels. Only the people it pages, and people who can see its private incident, can see it. A private alert always pages privately. A later escalation linked to a public incident is public. Defaults to `false`. The provider always sends this value: if you leave `is_private` out, or remove it, the escalation pages publicly, even if someone made it private in the dashboard.
         :param _builtins.str mode: How an alert that joins a group pages. on*each*new*alert pages for every alert. on*priority*increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on*each*new*alert. Possible values are: `on_priority_increase`, `on_each_new_alert`.
         :param 'AlertRulesBlockBranchActionEscalateUrgencyArgs' urgency: The urgency to page at: the ID of an escalation urgency catalog entry, or a reference. Leave it out to page at the alert priority's default urgency.
         :param 'AlertRulesBlockBranchActionEscalateUsersArgs' users: The users to page: user IDs in `values`, or a reference.
@@ -14835,6 +14851,8 @@ class AlertRulesBlockBranchActionEscalate(dict):
             pulumi.set(__self__, "escalation_paths", escalation_paths)
         if grace_period_seconds is not None:
             pulumi.set(__self__, "grace_period_seconds", grace_period_seconds)
+        if is_private is not None:
+            pulumi.set(__self__, "is_private", is_private)
         if mode is not None:
             pulumi.set(__self__, "mode", mode)
         if urgency is not None:
@@ -14865,6 +14883,14 @@ class AlertRulesBlockBranchActionEscalate(dict):
         How long an alert that joins a group with a live page waits before it pages. 0, the default, pages at once. Only used with on*each*new*alert. Allowed with on*priority_increase, which ignores it.
         """
         return pulumi.get(self, "grace_period_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="isPrivate")
+    def is_private(self) -> Optional[_builtins.bool]:
+        """
+        Whether to page privately. A private escalation notifies only private Slack channels. Only the people it pages, and people who can see its private incident, can see it. A private alert always pages privately. A later escalation linked to a public incident is public. Defaults to `false`. The provider always sends this value: if you leave `is_private` out, or remove it, the escalation pages publicly, even if someone made it private in the dashboard.
+        """
+        return pulumi.get(self, "is_private")
 
     @_builtins.property
     @pulumi.getter
@@ -15917,7 +15943,7 @@ class AlertRulesBlockBranchBranchAction(dict):
                  post_microsoft_teams: Optional['outputs.AlertRulesBlockBranchBranchActionPostMicrosoftTeams'] = None,
                  post_slack: Optional['outputs.AlertRulesBlockBranchBranchActionPostSlack'] = None):
         """
-        :param _builtins.str type: Which action to take. Set the attribute of the same name with its parameters. `investigate` has none. Possible values are: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`, `investigate`.
+        :param _builtins.str type: Which action to take. Set the attribute of the same name with its parameters. Possible values are: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`.
         :param 'AlertRulesBlockBranchBranchActionCreateIncidentArgs' create_incident: Create an incident from the alert, or attach it to the incident its group already has. Set when type is `create_incident`.
         :param 'AlertRulesBlockBranchBranchActionEscalateArgs' escalate: Page escalation paths or users about the alert. Set escalation_paths, users, or both. Set when type is `escalate`.
         :param _builtins.str id: Identifier for this action, unique within the set. Leave it out and the server assigns a new one on every apply, which Terraform doesn't store.
@@ -15940,7 +15966,7 @@ class AlertRulesBlockBranchBranchAction(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Which action to take. Set the attribute of the same name with its parameters. `investigate` has none. Possible values are: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`, `investigate`.
+        Which action to take. Set the attribute of the same name with its parameters. Possible values are: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`.
         """
         return pulumi.get(self, "type")
 
@@ -16402,6 +16428,8 @@ class AlertRulesBlockBranchBranchActionEscalate(dict):
             suggest = "escalation_paths"
         elif key == "gracePeriodSeconds":
             suggest = "grace_period_seconds"
+        elif key == "isPrivate":
+            suggest = "is_private"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in AlertRulesBlockBranchBranchActionEscalate. Access the value via the '{suggest}' property getter instead.")
@@ -16418,6 +16446,7 @@ class AlertRulesBlockBranchBranchActionEscalate(dict):
                  auto_cancel: Optional[_builtins.bool] = None,
                  escalation_paths: Optional['outputs.AlertRulesBlockBranchBranchActionEscalateEscalationPaths'] = None,
                  grace_period_seconds: Optional[_builtins.int] = None,
+                 is_private: Optional[_builtins.bool] = None,
                  mode: Optional[_builtins.str] = None,
                  urgency: Optional['outputs.AlertRulesBlockBranchBranchActionEscalateUrgency'] = None,
                  users: Optional['outputs.AlertRulesBlockBranchBranchActionEscalateUsers'] = None):
@@ -16425,6 +16454,7 @@ class AlertRulesBlockBranchBranchActionEscalate(dict):
         :param _builtins.bool auto_cancel: Cancel the escalation when the alert resolves, or when every alert in its group resolves. Defaults to false.
         :param 'AlertRulesBlockBranchBranchActionEscalateEscalationPathsArgs' escalation_paths: The escalation paths to page: escalation path IDs in `values`, or an `expression_ref` that finds them, such as from the alert's team.
         :param _builtins.int grace_period_seconds: How long an alert that joins a group with a live page waits before it pages. 0, the default, pages at once. Only used with on*each*new*alert. Allowed with on*priority_increase, which ignores it.
+        :param _builtins.bool is_private: Whether to page privately. A private escalation notifies only private Slack channels. Only the people it pages, and people who can see its private incident, can see it. A private alert always pages privately. A later escalation linked to a public incident is public. Defaults to `false`. The provider always sends this value: if you leave `is_private` out, or remove it, the escalation pages publicly, even if someone made it private in the dashboard.
         :param _builtins.str mode: How an alert that joins a group pages. on*each*new*alert pages for every alert. on*priority*increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on*each*new*alert. Possible values are: `on_priority_increase`, `on_each_new_alert`.
         :param 'AlertRulesBlockBranchBranchActionEscalateUrgencyArgs' urgency: The urgency to page at: the ID of an escalation urgency catalog entry, or a reference. Leave it out to page at the alert priority's default urgency.
         :param 'AlertRulesBlockBranchBranchActionEscalateUsersArgs' users: The users to page: user IDs in `values`, or a reference.
@@ -16435,6 +16465,8 @@ class AlertRulesBlockBranchBranchActionEscalate(dict):
             pulumi.set(__self__, "escalation_paths", escalation_paths)
         if grace_period_seconds is not None:
             pulumi.set(__self__, "grace_period_seconds", grace_period_seconds)
+        if is_private is not None:
+            pulumi.set(__self__, "is_private", is_private)
         if mode is not None:
             pulumi.set(__self__, "mode", mode)
         if urgency is not None:
@@ -16465,6 +16497,14 @@ class AlertRulesBlockBranchBranchActionEscalate(dict):
         How long an alert that joins a group with a live page waits before it pages. 0, the default, pages at once. Only used with on*each*new*alert. Allowed with on*priority_increase, which ignores it.
         """
         return pulumi.get(self, "grace_period_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="isPrivate")
+    def is_private(self) -> Optional[_builtins.bool]:
+        """
+        Whether to page privately. A private escalation notifies only private Slack channels. Only the people it pages, and people who can see its private incident, can see it. A private alert always pages privately. A later escalation linked to a public incident is public. Defaults to `false`. The provider always sends this value: if you leave `is_private` out, or remove it, the escalation pages publicly, even if someone made it private in the dashboard.
+        """
+        return pulumi.get(self, "is_private")
 
     @_builtins.property
     @pulumi.getter

@@ -23,9 +23,9 @@ import * as utilities from "./utilities";
  * Writing alert rules needs your organisation to have moved to alert rules. Until then the API refuses to
  * create, update or delete a set, and this resource fails at apply with that message.
  *
- * ## Import
+ * #### Required
  *
- * Import is supported using an `import` block or the `pulumi import` command:
+ * - `id` (String) The ID of this resource.
  *
  * The `pulumi import` command can be used, for example:
  *
@@ -81,7 +81,7 @@ export class AlertRules extends pulumi.CustomResource {
     }
 
     /**
-     * The blocks of rules, in order. Every block runs for an alert.
+     * The blocks of rules, in order. Every enabled block runs for an alert.
      */
     declare public readonly blocks: pulumi.Output<outputs.AlertRulesBlock[] | undefined>;
     /**
@@ -152,7 +152,7 @@ export class AlertRules extends pulumi.CustomResource {
  */
 export interface AlertRulesState {
     /**
-     * The blocks of rules, in order. Every block runs for an alert.
+     * The blocks of rules, in order. Every enabled block runs for an alert.
      */
     blocks?: pulumi.Input<pulumi.Input<inputs.AlertRulesBlock>[] | undefined>;
     /**
@@ -186,7 +186,7 @@ export interface AlertRulesState {
  */
 export interface AlertRulesArgs {
     /**
-     * The blocks of rules, in order. Every block runs for an alert.
+     * The blocks of rules, in order. Every enabled block runs for an alert.
      */
     blocks?: pulumi.Input<pulumi.Input<inputs.AlertRulesBlock>[] | undefined>;
     /**

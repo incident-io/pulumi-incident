@@ -28,9 +28,9 @@ import (
 // Writing alert rules needs your organisation to have moved to alert rules. Until then the API refuses to
 // create, update or delete a set, and this resource fails at apply with that message.
 //
-// ## Import
+// #### Required
 //
-// Import is supported using an `import` block or the `pulumi import` command:
+// - `id` (String) The ID of this resource.
 //
 // The `pulumi import` command can be used, for example:
 //
@@ -48,7 +48,7 @@ import (
 type AlertRules struct {
 	pulumi.CustomResourceState
 
-	// The blocks of rules, in order. Every block runs for an alert.
+	// The blocks of rules, in order. Every enabled block runs for an alert.
 	Blocks AlertRulesBlockArrayOutput `pulumi:"blocks"`
 	// Which set this is. Required rules run for every alert. Team rules run for the alert's team. Default rules run when no team's rules ran. Possible values are: `required`, `team`, `default`. A set's kind cannot change.
 	Kind pulumi.StringOutput `pulumi:"kind"`
@@ -97,7 +97,7 @@ func GetAlertRules(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AlertRules resources.
 type alertRulesState struct {
-	// The blocks of rules, in order. Every block runs for an alert.
+	// The blocks of rules, in order. Every enabled block runs for an alert.
 	Blocks []AlertRulesBlock `pulumi:"blocks"`
 	// Which set this is. Required rules run for every alert. Team rules run for the alert's team. Default rules run when no team's rules ran. Possible values are: `required`, `team`, `default`. A set's kind cannot change.
 	Kind *string `pulumi:"kind"`
@@ -114,7 +114,7 @@ type alertRulesState struct {
 }
 
 type AlertRulesState struct {
-	// The blocks of rules, in order. Every block runs for an alert.
+	// The blocks of rules, in order. Every enabled block runs for an alert.
 	Blocks AlertRulesBlockArrayInput
 	// Which set this is. Required rules run for every alert. Team rules run for the alert's team. Default rules run when no team's rules ran. Possible values are: `required`, `team`, `default`. A set's kind cannot change.
 	Kind pulumi.StringPtrInput
@@ -141,7 +141,7 @@ func AlertRulesExists(ctx *pulumi.Context,
 }
 
 type alertRulesArgs struct {
-	// The blocks of rules, in order. Every block runs for an alert.
+	// The blocks of rules, in order. Every enabled block runs for an alert.
 	Blocks []AlertRulesBlock `pulumi:"blocks"`
 	// Which set this is. Required rules run for every alert. Team rules run for the alert's team. Default rules run when no team's rules ran. Possible values are: `required`, `team`, `default`. A set's kind cannot change.
 	Kind string `pulumi:"kind"`
@@ -157,7 +157,7 @@ type alertRulesArgs struct {
 
 // The set of arguments for constructing a AlertRules resource.
 type AlertRulesArgs struct {
-	// The blocks of rules, in order. Every block runs for an alert.
+	// The blocks of rules, in order. Every enabled block runs for an alert.
 	Blocks AlertRulesBlockArrayInput
 	// Which set this is. Required rules run for every alert. Team rules run for the alert's team. Default rules run when no team's rules ran. Possible values are: `required`, `team`, `default`. A set's kind cannot change.
 	Kind pulumi.StringInput
@@ -258,7 +258,7 @@ func (o AlertRulesOutput) ToAlertRulesOutputWithContext(ctx context.Context) Ale
 	return o
 }
 
-// The blocks of rules, in order. Every block runs for an alert.
+// The blocks of rules, in order. Every enabled block runs for an alert.
 func (o AlertRulesOutput) Blocks() AlertRulesBlockArrayOutput {
 	return o.ApplyT(func(v *AlertRules) AlertRulesBlockArrayOutput { return v.Blocks }).(AlertRulesBlockArrayOutput)
 }

@@ -105,9 +105,9 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
- * ## Import
+ * #### Required
  *
- * Import is supported using an `import` block or the `pulumi import` command:
+ * - `id` (String) The ID of this resource.
  *
  * The `pulumi import` command can be used, for example:
  *

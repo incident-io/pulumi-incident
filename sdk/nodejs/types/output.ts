@@ -3540,6 +3540,10 @@ export interface AlertRulesBlock {
      */
     branches?: outputs.AlertRulesBlockBranch[];
     /**
+     * Whether the block runs. A disabled block is kept, but never matches an alert. A new block starts enabled. Removing `enabled` from the config does not re-enable a block: set `enabled = true` to turn it back on.
+     */
+    enabled: boolean;
+    /**
      * Identifier for this block, unique within the set. Choose a readable key and send the same one on every update, so the block keeps its identity.
      */
     id: string;
@@ -3590,7 +3594,7 @@ export interface AlertRulesBlockBranchAction {
      */
     postSlack?: outputs.AlertRulesBlockBranchActionPostSlack;
     /**
-     * Which action to take. Set the attribute of the same name with its parameters. `investigate` has none. Possible values are: `escalate`, `postSlack`, `postMicrosoftTeams`, `createIncident`, `investigate`.
+     * Which action to take. Set the attribute of the same name with its parameters. Possible values are: `escalate`, `postSlack`, `postMicrosoftTeams`, `createIncident`.
      */
     type: string;
 }
@@ -3725,6 +3729,10 @@ export interface AlertRulesBlockBranchActionEscalate {
      * How long an alert that joins a group with a live page waits before it pages. 0, the default, pages at once. Only used with on*each*new*alert. Allowed with on*priority_increase, which ignores it.
      */
     gracePeriodSeconds: number;
+    /**
+     * Whether to page privately. A private escalation notifies only private Slack channels. Only the people it pages, and people who can see its private incident, can see it. A private alert always pages privately. A later escalation linked to a public incident is public. Defaults to `false`. The provider always sends this value: if you leave `isPrivate` out, or remove it, the escalation pages publicly, even if someone made it private in the dashboard.
+     */
+    isPrivate: boolean;
     /**
      * How an alert that joins a group pages. on*each*new*alert pages for every alert. on*priority*increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on*each*new*alert. Possible values are: `onPriorityIncrease`, `onEachNewAlert`.
      */
@@ -4051,7 +4059,7 @@ export interface AlertRulesBlockBranchBranchAction {
      */
     postSlack?: outputs.AlertRulesBlockBranchBranchActionPostSlack;
     /**
-     * Which action to take. Set the attribute of the same name with its parameters. `investigate` has none. Possible values are: `escalate`, `postSlack`, `postMicrosoftTeams`, `createIncident`, `investigate`.
+     * Which action to take. Set the attribute of the same name with its parameters. Possible values are: `escalate`, `postSlack`, `postMicrosoftTeams`, `createIncident`.
      */
     type: string;
 }
@@ -4186,6 +4194,10 @@ export interface AlertRulesBlockBranchBranchActionEscalate {
      * How long an alert that joins a group with a live page waits before it pages. 0, the default, pages at once. Only used with on*each*new*alert. Allowed with on*priority_increase, which ignores it.
      */
     gracePeriodSeconds: number;
+    /**
+     * Whether to page privately. A private escalation notifies only private Slack channels. Only the people it pages, and people who can see its private incident, can see it. A private alert always pages privately. A later escalation linked to a public incident is public. Defaults to `false`. The provider always sends this value: if you leave `isPrivate` out, or remove it, the escalation pages publicly, even if someone made it private in the dashboard.
+     */
+    isPrivate: boolean;
     /**
      * How an alert that joins a group pages. on*each*new*alert pages for every alert. on*priority*increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on*each*new*alert. Possible values are: `onPriorityIncrease`, `onEachNewAlert`.
      */

@@ -35421,6 +35421,8 @@ func (o AlertRouteMessageTemplateValuePtrOutput) Reference() pulumi.StringPtrOut
 type AlertRulesBlock struct {
 	// One or two branches: an if branch, and optionally an else branch with no condition groups
 	Branches []AlertRulesBlockBranch `pulumi:"branches"`
+	// Whether the block runs. A disabled block is kept, but never matches an alert. A new block starts enabled. Removing `enabled` from the config does not re-enable a block: set `enabled = true` to turn it back on.
+	Enabled *bool `pulumi:"enabled"`
 	// Identifier for this block, unique within the set. Choose a readable key and send the same one on every update, so the block keeps its identity.
 	Id string `pulumi:"id"`
 	// The alert message template for this block, in place of the set's: its ID, or a reference. Leave it out to use the set's template.
@@ -35441,6 +35443,8 @@ type AlertRulesBlockInput interface {
 type AlertRulesBlockArgs struct {
 	// One or two branches: an if branch, and optionally an else branch with no condition groups
 	Branches AlertRulesBlockBranchArrayInput `pulumi:"branches"`
+	// Whether the block runs. A disabled block is kept, but never matches an alert. A new block starts enabled. Removing `enabled` from the config does not re-enable a block: set `enabled = true` to turn it back on.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 	// Identifier for this block, unique within the set. Choose a readable key and send the same one on every update, so the block keeps its identity.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The alert message template for this block, in place of the set's: its ID, or a reference. Leave it out to use the set's template.
@@ -35501,6 +35505,11 @@ func (o AlertRulesBlockOutput) ToAlertRulesBlockOutputWithContext(ctx context.Co
 // One or two branches: an if branch, and optionally an else branch with no condition groups
 func (o AlertRulesBlockOutput) Branches() AlertRulesBlockBranchArrayOutput {
 	return o.ApplyT(func(v AlertRulesBlock) []AlertRulesBlockBranch { return v.Branches }).(AlertRulesBlockBranchArrayOutput)
+}
+
+// Whether the block runs. A disabled block is kept, but never matches an alert. A new block starts enabled. Removing `enabled` from the config does not re-enable a block: set `enabled = true` to turn it back on.
+func (o AlertRulesBlockOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AlertRulesBlock) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
 
 // Identifier for this block, unique within the set. Choose a readable key and send the same one on every update, so the block keeps its identity.
@@ -35668,7 +35677,7 @@ type AlertRulesBlockBranchAction struct {
 	PostMicrosoftTeams *AlertRulesBlockBranchActionPostMicrosoftTeams `pulumi:"postMicrosoftTeams"`
 	// Post the alert to Slack channels. Set when type is `postSlack`.
 	PostSlack *AlertRulesBlockBranchActionPostSlack `pulumi:"postSlack"`
-	// Which action to take. Set the attribute of the same name with its parameters. `investigate` has none. Possible values are: `escalate`, `postSlack`, `postMicrosoftTeams`, `createIncident`, `investigate`.
+	// Which action to take. Set the attribute of the same name with its parameters. Possible values are: `escalate`, `postSlack`, `postMicrosoftTeams`, `createIncident`.
 	Type string `pulumi:"type"`
 }
 
@@ -35694,7 +35703,7 @@ type AlertRulesBlockBranchActionArgs struct {
 	PostMicrosoftTeams AlertRulesBlockBranchActionPostMicrosoftTeamsPtrInput `pulumi:"postMicrosoftTeams"`
 	// Post the alert to Slack channels. Set when type is `postSlack`.
 	PostSlack AlertRulesBlockBranchActionPostSlackPtrInput `pulumi:"postSlack"`
-	// Which action to take. Set the attribute of the same name with its parameters. `investigate` has none. Possible values are: `escalate`, `postSlack`, `postMicrosoftTeams`, `createIncident`, `investigate`.
+	// Which action to take. Set the attribute of the same name with its parameters. Possible values are: `escalate`, `postSlack`, `postMicrosoftTeams`, `createIncident`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -35778,7 +35787,7 @@ func (o AlertRulesBlockBranchActionOutput) PostSlack() AlertRulesBlockBranchActi
 	return o.ApplyT(func(v AlertRulesBlockBranchAction) *AlertRulesBlockBranchActionPostSlack { return v.PostSlack }).(AlertRulesBlockBranchActionPostSlackPtrOutput)
 }
 
-// Which action to take. Set the attribute of the same name with its parameters. `investigate` has none. Possible values are: `escalate`, `postSlack`, `postMicrosoftTeams`, `createIncident`, `investigate`.
+// Which action to take. Set the attribute of the same name with its parameters. Possible values are: `escalate`, `postSlack`, `postMicrosoftTeams`, `createIncident`.
 func (o AlertRulesBlockBranchActionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertRulesBlockBranchAction) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -37006,6 +37015,8 @@ type AlertRulesBlockBranchActionEscalate struct {
 	EscalationPaths *AlertRulesBlockBranchActionEscalateEscalationPaths `pulumi:"escalationPaths"`
 	// How long an alert that joins a group with a live page waits before it pages. 0, the default, pages at once. Only used with on*each*new*alert. Allowed with on*priority_increase, which ignores it.
 	GracePeriodSeconds *int `pulumi:"gracePeriodSeconds"`
+	// Whether to page privately. A private escalation notifies only private Slack channels. Only the people it pages, and people who can see its private incident, can see it. A private alert always pages privately. A later escalation linked to a public incident is public. Defaults to `false`. The provider always sends this value: if you leave `isPrivate` out, or remove it, the escalation pages publicly, even if someone made it private in the dashboard.
+	IsPrivate *bool `pulumi:"isPrivate"`
 	// How an alert that joins a group pages. on*each*new*alert pages for every alert. on*priority*increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on*each*new*alert. Possible values are: `onPriorityIncrease`, `onEachNewAlert`.
 	Mode *string `pulumi:"mode"`
 	// The urgency to page at: the ID of an escalation urgency catalog entry, or a reference. Leave it out to page at the alert priority's default urgency.
@@ -37032,6 +37043,8 @@ type AlertRulesBlockBranchActionEscalateArgs struct {
 	EscalationPaths AlertRulesBlockBranchActionEscalateEscalationPathsPtrInput `pulumi:"escalationPaths"`
 	// How long an alert that joins a group with a live page waits before it pages. 0, the default, pages at once. Only used with on*each*new*alert. Allowed with on*priority_increase, which ignores it.
 	GracePeriodSeconds pulumi.IntPtrInput `pulumi:"gracePeriodSeconds"`
+	// Whether to page privately. A private escalation notifies only private Slack channels. Only the people it pages, and people who can see its private incident, can see it. A private alert always pages privately. A later escalation linked to a public incident is public. Defaults to `false`. The provider always sends this value: if you leave `isPrivate` out, or remove it, the escalation pages publicly, even if someone made it private in the dashboard.
+	IsPrivate pulumi.BoolPtrInput `pulumi:"isPrivate"`
 	// How an alert that joins a group pages. on*each*new*alert pages for every alert. on*priority*increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on*each*new*alert. Possible values are: `onPriorityIncrease`, `onEachNewAlert`.
 	Mode pulumi.StringPtrInput `pulumi:"mode"`
 	// The urgency to page at: the ID of an escalation urgency catalog entry, or a reference. Leave it out to page at the alert priority's default urgency.
@@ -37134,6 +37147,11 @@ func (o AlertRulesBlockBranchActionEscalateOutput) GracePeriodSeconds() pulumi.I
 	return o.ApplyT(func(v AlertRulesBlockBranchActionEscalate) *int { return v.GracePeriodSeconds }).(pulumi.IntPtrOutput)
 }
 
+// Whether to page privately. A private escalation notifies only private Slack channels. Only the people it pages, and people who can see its private incident, can see it. A private alert always pages privately. A later escalation linked to a public incident is public. Defaults to `false`. The provider always sends this value: if you leave `isPrivate` out, or remove it, the escalation pages publicly, even if someone made it private in the dashboard.
+func (o AlertRulesBlockBranchActionEscalateOutput) IsPrivate() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AlertRulesBlockBranchActionEscalate) *bool { return v.IsPrivate }).(pulumi.BoolPtrOutput)
+}
+
 // How an alert that joins a group pages. on*each*new*alert pages for every alert. on*priority*increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on*each*new*alert. Possible values are: `onPriorityIncrease`, `onEachNewAlert`.
 func (o AlertRulesBlockBranchActionEscalateOutput) Mode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRulesBlockBranchActionEscalate) *string { return v.Mode }).(pulumi.StringPtrOutput)
@@ -37203,6 +37221,16 @@ func (o AlertRulesBlockBranchActionEscalatePtrOutput) GracePeriodSeconds() pulum
 		}
 		return v.GracePeriodSeconds
 	}).(pulumi.IntPtrOutput)
+}
+
+// Whether to page privately. A private escalation notifies only private Slack channels. Only the people it pages, and people who can see its private incident, can see it. A private alert always pages privately. A later escalation linked to a public incident is public. Defaults to `false`. The provider always sends this value: if you leave `isPrivate` out, or remove it, the escalation pages publicly, even if someone made it private in the dashboard.
+func (o AlertRulesBlockBranchActionEscalatePtrOutput) IsPrivate() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AlertRulesBlockBranchActionEscalate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsPrivate
+	}).(pulumi.BoolPtrOutput)
 }
 
 // How an alert that joins a group pages. on*each*new*alert pages for every alert. on*priority*increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on*each*new*alert. Possible values are: `onPriorityIncrease`, `onEachNewAlert`.
@@ -40207,7 +40235,7 @@ type AlertRulesBlockBranchBranchAction struct {
 	PostMicrosoftTeams *AlertRulesBlockBranchBranchActionPostMicrosoftTeams `pulumi:"postMicrosoftTeams"`
 	// Post the alert to Slack channels. Set when type is `postSlack`.
 	PostSlack *AlertRulesBlockBranchBranchActionPostSlack `pulumi:"postSlack"`
-	// Which action to take. Set the attribute of the same name with its parameters. `investigate` has none. Possible values are: `escalate`, `postSlack`, `postMicrosoftTeams`, `createIncident`, `investigate`.
+	// Which action to take. Set the attribute of the same name with its parameters. Possible values are: `escalate`, `postSlack`, `postMicrosoftTeams`, `createIncident`.
 	Type string `pulumi:"type"`
 }
 
@@ -40233,7 +40261,7 @@ type AlertRulesBlockBranchBranchActionArgs struct {
 	PostMicrosoftTeams AlertRulesBlockBranchBranchActionPostMicrosoftTeamsPtrInput `pulumi:"postMicrosoftTeams"`
 	// Post the alert to Slack channels. Set when type is `postSlack`.
 	PostSlack AlertRulesBlockBranchBranchActionPostSlackPtrInput `pulumi:"postSlack"`
-	// Which action to take. Set the attribute of the same name with its parameters. `investigate` has none. Possible values are: `escalate`, `postSlack`, `postMicrosoftTeams`, `createIncident`, `investigate`.
+	// Which action to take. Set the attribute of the same name with its parameters. Possible values are: `escalate`, `postSlack`, `postMicrosoftTeams`, `createIncident`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -40321,7 +40349,7 @@ func (o AlertRulesBlockBranchBranchActionOutput) PostSlack() AlertRulesBlockBran
 	}).(AlertRulesBlockBranchBranchActionPostSlackPtrOutput)
 }
 
-// Which action to take. Set the attribute of the same name with its parameters. `investigate` has none. Possible values are: `escalate`, `postSlack`, `postMicrosoftTeams`, `createIncident`, `investigate`.
+// Which action to take. Set the attribute of the same name with its parameters. Possible values are: `escalate`, `postSlack`, `postMicrosoftTeams`, `createIncident`.
 func (o AlertRulesBlockBranchBranchActionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertRulesBlockBranchBranchAction) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -41565,6 +41593,8 @@ type AlertRulesBlockBranchBranchActionEscalate struct {
 	EscalationPaths *AlertRulesBlockBranchBranchActionEscalateEscalationPaths `pulumi:"escalationPaths"`
 	// How long an alert that joins a group with a live page waits before it pages. 0, the default, pages at once. Only used with on*each*new*alert. Allowed with on*priority_increase, which ignores it.
 	GracePeriodSeconds *int `pulumi:"gracePeriodSeconds"`
+	// Whether to page privately. A private escalation notifies only private Slack channels. Only the people it pages, and people who can see its private incident, can see it. A private alert always pages privately. A later escalation linked to a public incident is public. Defaults to `false`. The provider always sends this value: if you leave `isPrivate` out, or remove it, the escalation pages publicly, even if someone made it private in the dashboard.
+	IsPrivate *bool `pulumi:"isPrivate"`
 	// How an alert that joins a group pages. on*each*new*alert pages for every alert. on*priority*increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on*each*new*alert. Possible values are: `onPriorityIncrease`, `onEachNewAlert`.
 	Mode *string `pulumi:"mode"`
 	// The urgency to page at: the ID of an escalation urgency catalog entry, or a reference. Leave it out to page at the alert priority's default urgency.
@@ -41591,6 +41621,8 @@ type AlertRulesBlockBranchBranchActionEscalateArgs struct {
 	EscalationPaths AlertRulesBlockBranchBranchActionEscalateEscalationPathsPtrInput `pulumi:"escalationPaths"`
 	// How long an alert that joins a group with a live page waits before it pages. 0, the default, pages at once. Only used with on*each*new*alert. Allowed with on*priority_increase, which ignores it.
 	GracePeriodSeconds pulumi.IntPtrInput `pulumi:"gracePeriodSeconds"`
+	// Whether to page privately. A private escalation notifies only private Slack channels. Only the people it pages, and people who can see its private incident, can see it. A private alert always pages privately. A later escalation linked to a public incident is public. Defaults to `false`. The provider always sends this value: if you leave `isPrivate` out, or remove it, the escalation pages publicly, even if someone made it private in the dashboard.
+	IsPrivate pulumi.BoolPtrInput `pulumi:"isPrivate"`
 	// How an alert that joins a group pages. on*each*new*alert pages for every alert. on*priority*increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on*each*new*alert. Possible values are: `onPriorityIncrease`, `onEachNewAlert`.
 	Mode pulumi.StringPtrInput `pulumi:"mode"`
 	// The urgency to page at: the ID of an escalation urgency catalog entry, or a reference. Leave it out to page at the alert priority's default urgency.
@@ -41693,6 +41725,11 @@ func (o AlertRulesBlockBranchBranchActionEscalateOutput) GracePeriodSeconds() pu
 	return o.ApplyT(func(v AlertRulesBlockBranchBranchActionEscalate) *int { return v.GracePeriodSeconds }).(pulumi.IntPtrOutput)
 }
 
+// Whether to page privately. A private escalation notifies only private Slack channels. Only the people it pages, and people who can see its private incident, can see it. A private alert always pages privately. A later escalation linked to a public incident is public. Defaults to `false`. The provider always sends this value: if you leave `isPrivate` out, or remove it, the escalation pages publicly, even if someone made it private in the dashboard.
+func (o AlertRulesBlockBranchBranchActionEscalateOutput) IsPrivate() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AlertRulesBlockBranchBranchActionEscalate) *bool { return v.IsPrivate }).(pulumi.BoolPtrOutput)
+}
+
 // How an alert that joins a group pages. on*each*new*alert pages for every alert. on*priority*increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on*each*new*alert. Possible values are: `onPriorityIncrease`, `onEachNewAlert`.
 func (o AlertRulesBlockBranchBranchActionEscalateOutput) Mode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRulesBlockBranchBranchActionEscalate) *string { return v.Mode }).(pulumi.StringPtrOutput)
@@ -41764,6 +41801,16 @@ func (o AlertRulesBlockBranchBranchActionEscalatePtrOutput) GracePeriodSeconds()
 		}
 		return v.GracePeriodSeconds
 	}).(pulumi.IntPtrOutput)
+}
+
+// Whether to page privately. A private escalation notifies only private Slack channels. Only the people it pages, and people who can see its private incident, can see it. A private alert always pages privately. A later escalation linked to a public incident is public. Defaults to `false`. The provider always sends this value: if you leave `isPrivate` out, or remove it, the escalation pages publicly, even if someone made it private in the dashboard.
+func (o AlertRulesBlockBranchBranchActionEscalatePtrOutput) IsPrivate() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AlertRulesBlockBranchBranchActionEscalate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsPrivate
+	}).(pulumi.BoolPtrOutput)
 }
 
 // How an alert that joins a group pages. on*each*new*alert pages for every alert. on*priority*increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on*each*new*alert. Possible values are: `onPriorityIncrease`, `onEachNewAlert`.
