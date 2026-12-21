@@ -22,6 +22,7 @@ on:
 permissions:
   contents: write # commit the bump, push the tag, create the release
   issues: write # report a failed run or a refused major bump
+  id-token: write # publish to npm with trusted publishing, no token
 
 concurrency:
   group: sync
@@ -362,27 +363,22 @@ jobs:
         with:
           language: python
 
-      # Writes the .npmrc that NODE_AUTH_TOKEN plugs into. Without it the publish
-      # fails with ENEEDAUTH. No node-version: mise already installed node.
-      - name: Set up npm auth
-        if: steps.upstream.outputs.changed == 'true' && !inputs.dry_run
-        uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6
-        with:
-          registry-url: https://registry.npmjs.org
-
       # The same action and the same sdk list publish.yml uses, so the packaging
       # rules stay in one place. The action only knows dotnet, java, nodejs and
       # python, so this publishes Node and Python; Go is handled below.
+      #
+      # npm authenticates with GitHub's OIDC token. No actions/setup-node: its
+      # placeholder NODE_AUTH_TOKEN makes the publisher refuse OIDC.
       - name: Publish the Node and Python SDKs
         if: steps.upstream.outputs.changed == 'true' && !inputs.dry_run
-        uses: pulumi/pulumi-package-publisher@3ec1409d3e894142b9825c7859be8e57d362762a # v0.0.23
+        uses: pulumi/pulumi-package-publisher@e47e5774883636d95e2f0eadcd8a8c4522b7d328 # v0.2.0
         with:
           sdk: all,!java,!dotnet
           version: ${{ steps.version.outputs.next_bare }}
+          npmTrustedPublishing: true
         env:
           PYPI_USERNAME: __token__
           PYPI_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       # Pushes a commit plus an `sdk/vX.Y.Z` tag, which is what the Go module
       # proxy resolves. base-ref is the commit we just pushed, not github.sha,
